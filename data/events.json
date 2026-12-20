@@ -97,6 +97,48 @@
       "description": "",
       "link": "",
       "members": []
+    },
+    {
+      "id": "Voting  Golden Disc Award",
+      "published": true,
+      "title": "Rookie Popular Artist at Disc Award",
+      "category": "vote_deadline",
+      "start": "2026-12-08",
+      "end": "2027-01-03T23:30:00+09:00",
+      "all_day": false,
+      "important": true,
+      "location": "",
+      "description": "",
+      "link": "https://www.choeaedol.com/",
+      "members": []
+    },
+    {
+      "id": "Voting D Awards",
+      "published": true,
+      "title": "Best Rising Star Female",
+      "category": "official",
+      "start": "2026-12-20",
+      "end": "2026-12-22T16:00:00+09:00",
+      "all_day": false,
+      "important": true,
+      "location": "",
+      "description": "",
+      "link": "https://play.google.com/store/apps/details?id=kr.donga.kiwingAOS&hl=fr",
+      "members": []
+    },
+    {
+      "id": "Voting MKMA Award",
+      "published": true,
+      "title": "pre-round 2 MKMA ( target: top ten)",
+      "category": "official",
+      "start": "2026-12-20",
+      "end": "2027-01-07T12:00:00+09:00",
+      "all_day": false,
+      "important": true,
+      "location": "",
+      "description": "",
+      "link": "",
+      "members": []
     }
   ]
 }
