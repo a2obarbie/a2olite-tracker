@@ -1,16 +1,28 @@
 {
- "notices": [
-  {
-   "id": "site-v2",
-   "kind": "notice",
-   "title": "LITE Tracker update",
-   "body": "New: side menu, Support hub (to-do, voting, status, streaming, goals, album), Choose Your Bias, search and install as an app.",
-   "link": "#support",
-   "link_label": "Open Support",
-   "date": "2026-12-20T12:00:00+09:00",
-   "expires": "",
-   "pinned": false,
-   "published": true
-  }
- ]
+  "notices": [
+    {
+      "id": "site-v2",
+      "published": true,
+      "kind": "notice",
+      "title": "LITE Tracker update",
+      "body": "New: side menu, Support hub (to-do, voting, status, streaming, goals, album), Choose Your Bias, search and install as an app.",
+      "link": "#support",
+      "link_label": "Open Support",
+      "date": "2026-12-20T12:00:00+09:00",
+      "expires": "",
+      "pinned": false
+    },
+    {
+      "id": "Contact",
+      "published": true,
+      "kind": "notice",
+      "title": "Contact",
+      "body": "Questions, issues, or collab inquiries? Message me on X: @a2obarbie",
+      "link": "",
+      "link_label": "",
+      "date": "2026-12-20",
+      "expires": "",
+      "pinned": true
+    }
+  ]
 }
