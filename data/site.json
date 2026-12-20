@@ -1,64 +1,70 @@
 {
- "group": {
-  "name": "A2O LITE",
-  "tagline": "Unofficial fan-made platform for A2O LITE",
-  "agency": "A2O Entertainment",
-  "debut_date": "2026-10-13",
-  "debut_song": "NEON",
-  "fandom_name": "",
-  "search_terms": [
-   "A2O LITE",
-   "A2OLITE",
-   "에이투오 라이트",
-   "에이투오라이트"
-  ]
- },
- "hero_image": "",
- "hero_credit": "",
- "socials": [
-  {
-   "platform": "x",
-   "label": "X (Twitter)",
-   "url": ""
+  "group": {
+    "name": "A2O LITE",
+    "tagline": "Unofficial fan-made platform for A2O LITE",
+    "agency": "A2O Entertainment",
+    "debut_date": "2026-10-13",
+    "debut_song": "NEON",
+    "fandom_name": "",
+    "search_terms": [
+      "A2O LITE",
+      "A2OLITE",
+      "에이투오 라이트",
+      "에이투오라이트"
+    ]
   },
-  {
-   "platform": "instagram",
-   "label": "Instagram",
-   "url": ""
-  },
-  {
-   "platform": "tiktok",
-   "label": "TikTok",
-   "url": ""
-  },
-  {
-   "platform": "youtube",
-   "label": "YouTube",
-   "url": ""
-  }
- ],
- "youtube": {
-  "channels": [
-   {
-    "label": "A2O LITE (official)",
-    "handle": "",
-    "channel_id": "",
-    "type": "official"
-   }
+  "hero_image": "/assets/uploads/pasted-image-1797743390304.png",
+  "hero_credit": "",
+  "socials": [
+    {
+      "platform": "x",
+      "label": "X (Twitter)",
+      "url": "https://x.com/A2O_LITE"
+    },
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/a2o.lite/"
+    },
+    {
+      "platform": "tiktok",
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@a2o.lite"
+    },
+    {
+      "platform": "youtube",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/channel/UCw98hcIDLRffhOC1_ttd4Zg"
+    }
   ],
-  "fancam_every_hours": 6,
-  "fancam_days": 30
- },
- "feeds": [],
- "site_url": "",
- "donate_url": "",
- "home": {
-  "featured_video": "",
-  "show_on_this_day": true,
-  "alert_bar": true
- },
- "analytics": {
-  "endpoint": "",
-  "timezone": "Asia/Seoul"
- }
+  "youtube": {
+    "channels": [
+      {
+        "label": "A2O LITE (official)",
+        "handle": "",
+        "channel_id": "UCw98hcIDLRffhOC1_ttd4Zg",
+        "type": "official"
+      },
+      {
+        "label": "A2O WORLD (official)",
+        "handle": "",
+        "channel_id": "UCn-SYb1TUz-1itK_uz4imUA",
+        "type": "company"
+      }
+    ],
+    "fancam_every_hours": 6,
+    "fancam_days": 30
+  },
+  "feeds": [],
+  "home": {
+    "alert_bar": true,
+    "show_on_this_day": true,
+    "featured_video": ""
+  },
+  "analytics": {
+    "endpoint": "",
+    "timezone": "Asia/Seoul"
+  },
+  "site_url": "",
+  "donate_url": ""
 }
