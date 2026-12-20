@@ -1,3 +1,22 @@
 {
- "goals": []
+  "goals": [
+    {
+      "id": "neon-mv",
+      "published": true,
+      "song": "NEON",
+      "platform": "youtube",
+      "metric": "total",
+      "unit": "views",
+      "target": 100000000,
+      "youtube_id": "D968qfUZMUE",
+      "current": null,
+      "current_date": "",
+      "deadline": "",
+      "priority": true,
+      "status": "active",
+      "note": "",
+      "link": "",
+      "button_label": ""
+    }
+  ]
 }
