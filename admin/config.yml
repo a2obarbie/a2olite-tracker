@@ -4,15 +4,15 @@
 
 backend:
   name: github
-  repo: YOUR-GITHUB-NAME/a2olite-tracker
+  repo: a2obarbie/a2olite-tracker
   branch: main
   commit_messages:
     update: "Admin: update {{collection}} “{{slug}}”"
 
 media_folder: assets/uploads
 public_folder: assets/uploads
-site_url: https://YOUR-GITHUB-NAME.github.io/a2olite-tracker/
-display_url: https://YOUR-GITHUB-NAME.github.io/a2olite-tracker/
+site_url: https://a2obarbie.github.io/a2olite-tracker/
+display_url: https://a2obarbie.github.io/a2olite-tracker/
 
 collections:
   # ------------------------------------------------------------------ MEMBERS
