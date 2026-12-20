@@ -1,80 +1,62 @@
 {
- "tasks": [
-  {
-   "id": "stream-neon-melon",
-   "title": "Stream “NEON” on Melon",
-   "category": "streaming",
-   "platform": "melon",
-   "logo": "",
-   "frequency": "daily",
-   "priority": "high",
-   "order": 1,
-   "description": "Starter task — edit or delete it in the admin space.",
-   "instructions": [
-    "Open Melon and search for A2O LITE “NEON”.",
-    "Play the full song with the sound on.",
-    "Mix in other songs between plays."
-   ],
-   "deadline": "",
-   "link": "https://www.melon.com/search/total/index.htm?q=A2O+LITE+NEON",
-   "button_label": "Open Melon",
-   "active": true
-  },
-  {
-   "id": "stream-neon-spotify",
-   "title": "Stream “NEON” on Spotify",
-   "category": "spotify",
-   "platform": "spotify",
-   "logo": "",
-   "frequency": "daily",
-   "priority": "medium",
-   "order": 2,
-   "description": "Starter task — edit or delete it in the admin space.",
-   "instructions": [
-    "Search for A2O LITE “NEON” on Spotify.",
-    "Listen to the full song while logged in."
-   ],
-   "deadline": "",
-   "link": "https://open.spotify.com/search/A2O%20LITE%20NEON",
-   "button_label": "Open Spotify",
-   "active": true
-  },
-  {
-   "id": "watch-neon-mv",
-   "title": "Watch the “NEON” music video",
-   "category": "mv",
-   "platform": "youtube",
-   "logo": "",
-   "frequency": "daily",
-   "priority": "medium",
-   "order": 3,
-   "description": "Starter task — edit or delete it in the admin space.",
-   "instructions": [
-    "Search for A2O LITE “NEON” M/V on YouTube.",
-    "Watch until the end, logged in, without skipping ads."
-   ],
-   "deadline": "",
-   "link": "https://www.youtube.com/results?search_query=A2O+LITE+NEON+MV",
-   "button_label": "Open YouTube",
-   "active": true
-  },
-  {
-   "id": "playlist-neon",
-   "title": "Add “NEON” to your playlists",
-   "category": "streaming",
-   "platform": "spotify",
-   "logo": "",
-   "frequency": "once",
-   "priority": "low",
-   "order": 4,
-   "description": "Starter task — edit or delete it in the admin space.",
-   "instructions": [
-    "Add the song to at least one of your playlists on each app you use."
-   ],
-   "deadline": "",
-   "link": "https://open.spotify.com/search/A2O%20LITE%20NEON",
-   "button_label": "Open Spotify",
-   "active": true
-  }
- ]
+  "tasks": [
+    {
+      "id": "stream-neon-melon",
+      "active": true,
+      "title": "Stream “NEON” on Melon",
+      "category": "streaming",
+      "platform": "melon",
+      "logo": "",
+      "frequency": "daily",
+      "priority": "high",
+      "order": 1,
+      "description": "Starter task — edit or delete it in the admin space.",
+      "instructions": [
+        "Open Melon and search for A2O LITE “NEON”.",
+        "Play the full song with the sound on.",
+        "Mix in other songs between plays."
+      ],
+      "deadline": "",
+      "link": "https://www.melon.com/search/total/index.htm?q=A2O+LITE+NEON",
+      "button_label": "Open Melon"
+    },
+    {
+      "id": "stream-neon-spotify",
+      "active": true,
+      "title": "Stream “NEON” on Spotify",
+      "category": "spotify",
+      "platform": "spotify",
+      "logo": "",
+      "frequency": "daily",
+      "priority": "medium",
+      "order": 2,
+      "description": "Starter task — edit or delete it in the admin space.",
+      "instructions": [
+        "Search for A2O LITE “NEON” on Spotify.",
+        "Listen to the full song while logged in."
+      ],
+      "deadline": "",
+      "link": "https://open.spotify.com/search/A2O%20LITE%20NEON",
+      "button_label": "Open Spotify"
+    },
+    {
+      "id": "watch-neon-mv",
+      "active": true,
+      "title": "Watch the “NEON” music video",
+      "category": "mv",
+      "platform": "youtube",
+      "logo": "",
+      "frequency": "daily",
+      "priority": "medium",
+      "order": 3,
+      "description": "Starter task — edit or delete it in the admin space.",
+      "instructions": [
+        "Search for A2O LITE “NEON” M/V on YouTube.",
+        "Watch until the end, logged in, without skipping ads."
+      ],
+      "deadline": "",
+      "link": "https://www.youtube.com/results?search_query=A2O+LITE+NEON+MV",
+      "button_label": "Open YouTube"
+    }
+  ]
 }
