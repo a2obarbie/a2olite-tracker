@@ -47,6 +47,30 @@
       "app_store_url": "",
       "google_play_url": "",
       "guide": ""
+    },
+    {
+      "id": "d-awards-2027",
+      "published": true,
+      "type": "award",
+      "show": "D-Awards 2027",
+      "title": "Best Rising Star-Female",
+      "logo": "",
+      "app": "Kiwing",
+      "app_id": "other",
+      "vote_type": "Final Round",
+      "opens": "2026-12-09T11:00:00+09:00",
+      "closes": "2026-12-22T04:00:00+09:00",
+      "daily": true,
+      "votes_allowed": "",
+      "priority": "high",
+      "instructions": [
+        "Go to the Collect tab to earn free Daily PICKs through daily attendance check-ins (5 PICKs) and watching up to 20 video ads per day (1 PICK per ad, plus 2 bonus Star PICKs upon completing all 20). Note: Daily PICKs expire at 11:59 PM KST each day, so spend them before the daily reset"
+      ],
+      "vote_url": "https://play.google.com/store/apps/details?id=kr.donga.kiwingAOS",
+      "download_url": "https://play.google.com/store/apps/details?id=kr.donga.kiwingAOS",
+      "app_store_url": "",
+      "google_play_url": "",
+      "guide": ""
     }
   ],
   "shows": [
