@@ -1,1 +1,12 @@
-{ "videos": [] }
+{
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=I77AFHKf7uc&t=1599s",
+      "category": "interview",
+      "members": [],
+      "title": "핫클립/SUB] A2O LITE 갓기들의 첫 라디오 나들이💚 9인 9색 매력 분석 중~📻 | A2O LITE | 정오의 희망곡 김신영입니다",
+      "channel": "아이돌 라디오 유니버스 IDOL RADIO UNIVERSE",
+      "published": "2026-10-21"
+    }
+  ]
+}
