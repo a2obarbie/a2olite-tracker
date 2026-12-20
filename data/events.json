@@ -1,0 +1,43 @@
+{
+  "events": [
+    {
+      "id": "debut-show-2026",
+      "title": "Global debut show — WELCOME TO SOULITE From A2O SOUL A2O LITE",
+      "category": "official",
+      "start": "2026-10-12T18:00:00+09:00",
+      "end": "",
+      "all_day": false,
+      "important": false,
+      "location": "KINTEX, Goyang (Gyeonggi)",
+      "description": "Joint global debut show of A2O SOUL and A2O LITE, streamed on M2 and Mnet Plus. Start time to confirm.",
+      "link": "",
+      "members": []
+    },
+    {
+      "id": "neon-release",
+      "title": "Debut digital single “NEON” released",
+      "category": "release",
+      "start": "2026-10-13T18:00:00+09:00",
+      "end": "",
+      "all_day": false,
+      "important": true,
+      "location": "",
+      "description": "A2O LITE's debut single, released on music platforms at 6 PM KST.",
+      "link": "",
+      "members": []
+    },
+    {
+      "id": "mcountdown-debut-stage",
+      "title": "Music show debut stage — M Countdown",
+      "category": "musicshow",
+      "start": "2026-10-15T18:00:00+09:00",
+      "end": "",
+      "all_day": false,
+      "important": false,
+      "location": "Mnet",
+      "description": "First music show stage of “NEON”. Air time to confirm.",
+      "link": "",
+      "members": []
+    }
+  ]
+}

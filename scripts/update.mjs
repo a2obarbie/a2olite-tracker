@@ -1,0 +1,193 @@
+// Hourly data update (run by GitHub Actions — see .github/workflows/update.yml).
+// - YouTube: official channel uploads, A2O LITE videos from agency / music show / media channels,
+//   fancams per member, and details for videos added by link in the admin space.
+// - RSS feeds listed in data/site.json (optional).
+// - calendar.ics for calendar subscriptions.
+// Each part fails on its own: if a source breaks, the previous data for that part is kept.
+import fs from 'node:fs/promises';
+import { XMLParser } from 'fast-xml-parser';
+
+const KEY = process.env.YT_API_KEY;
+const read = async (f, fb) => { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { return fb; } };
+const write = (f, d) => fs.writeFile(f, JSON.stringify(d, null, 1) + '\n');
+const log = (...a) => console.log('[update]', ...a);
+const hour = new Date().getUTCHours();
+
+const site = await read('data/site.json', {});
+const members = (await read('data/members.json', { members: [] })).members;
+const manual = (await read('data/videos_manual.json', { videos: [] })).videos;
+const prev = await read('data/videos.json', { videos: [] });
+
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const groupRe = new RegExp((site.group?.search_terms || ['A2O LITE']).map(escRe).join('|'), 'i');
+const memberRes = members.map(m => ({ id: m.id, re: new RegExp(`(^|[^\\p{L}])(${(m.search_names?.length ? m.search_names : [m.stage_name]).map(escRe).join('|')})(?=$|[^\\p{L}])`, 'iu') }));
+const decode = s => String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const isoDur = s => { const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(s || '') || []; return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0); };
+const ytId = u => (String(u || '').match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || [])[1] || '';
+
+async function yt(path, params) {
+  const u = new URL('https://www.googleapis.com/youtube/v3/' + path);
+  Object.entries({ ...params, key: KEY }).forEach(([k, v]) => u.searchParams.set(k, v));
+  const r = await fetch(u);
+  if (!r.ok) throw new Error(`YouTube ${path} ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return r.json();
+}
+async function details(ids) {
+  const out = {};
+  for (let i = 0; i < ids.length; i += 50) {
+    const r = await yt('videos', { part: 'snippet,statistics,contentDetails', id: ids.slice(i, i + 50).join(',') });
+    r.items.forEach(v => out[v.id] = v);
+  }
+  return out;
+}
+
+// Category from title + channel type. Admin can override any video from the "Add videos" list.
+function classify(title, seconds, chType, memberIds) {
+  const t = title.toLowerCase();
+  if (/fancam|직캠|facecam|페이스캠|focus ?cam|\bcam\b/.test(t)) return memberIds.length === 1 && !/full ?cam|풀캠|group|단체/.test(t) ? 'fancam' : 'groupcam';
+  if (/#shorts/.test(t) || (seconds && seconds <= 60)) return 'shorts';
+  if (/dance practice|안무 ?연습|practice/.test(t)) return 'practice';
+  if (/\bm\/?v\b|music video|official video|뮤직비디오/.test(t)) return 'mv';
+  if (/interview|인터뷰/.test(t)) return 'interview';
+  if (/behind|비하인드|making|메이킹|vlog|log\b|recording/.test(t)) return 'behind';
+  if (chType === 'musicshow' || /m ?countdown|music bank|inkigayo|show champion|music core|the show|엠카|뮤직뱅크|인기가요|음악중심|쇼챔/.test(t)) return 'musicshow';
+  if (/performance|stage|live|choreography|무대|special clip/.test(t)) return 'performance';
+  if (/reality|variety|game|challenge|ep\.?\s?\d|episode|예능|reaction/.test(t)) return 'entertainment';
+  return 'other';
+}
+const membersIn = title => memberRes.filter(m => m.re.test(title)).map(m => m.id);
+function toVideo(v, chType, extra = {}) {
+  const title = decode(v.snippet.title), sec = isoDur(v.contentDetails?.duration), mem = extra.members || membersIn(title);
+  return { id: v.id, title, published: v.snippet.publishedAt, channel: v.snippet.channelTitle, channel_type: chType,
+    thumb: v.snippet.thumbnails?.high?.url || v.snippet.thumbnails?.medium?.url || '', seconds: sec,
+    views: +v.statistics?.viewCount || 0, members: mem, category: extra.category || classify(title, sec, chType, mem) };
+}
+
+async function channelVideoIds(ch, pages) {
+  const p = ch.channel_id ? { id: ch.channel_id } : { forHandle: ch.handle };
+  const r = await yt('channels', { part: 'contentDetails,snippet', ...p });
+  if (!r.items?.length) throw new Error(`Channel not found: ${ch.label} (${ch.handle || ch.channel_id})`);
+  const ids = []; let pageToken = '';
+  for (let i = 0; i < pages; i++) {
+    const pl = await yt('playlistItems', { part: 'contentDetails', playlistId: r.items[0].contentDetails.relatedPlaylists.uploads, maxResults: 50, ...(pageToken && { pageToken }) });
+    pl.items.forEach(x => ids.push(x.contentDetails.videoId));
+    if (!(pageToken = pl.nextPageToken)) break;
+  }
+  return ids;
+}
+
+async function updateVideos() {
+  if (!KEY) { log('No YT_API_KEY secret: YouTube skipped.'); return prev.videos; }
+  const map = new Map(prev.videos.map(v => [v.id, v]));
+  for (const ch of (site.youtube?.channels || []).filter(c => c.handle || c.channel_id)) {
+    try {
+      const official = ch.type === 'official';
+      const ids = await channelVideoIds(ch, official ? 6 : 1); // official: up to 300 videos, others: latest 50
+      const det = await details(ids);
+      let n = 0;
+      Object.values(det).forEach(v => { if (official || groupRe.test(v.snippet.title)) { map.set(v.id, { ...map.get(v.id), ...toVideo(v, ch.type) }); n++; } });
+      log(`${ch.label}: ${n} videos kept`);
+    } catch (e) { log('Channel failed:', e.message); }
+  }
+  // fancams (search costs 100 units per call: only every N hours)
+  if (hour % (site.youtube?.fancam_every_hours || 6) === 0) {
+    const since = new Date(Date.now() - (site.youtube?.fancam_days || 30) * 864e5).toISOString();
+    const term = site.group?.search_terms?.[0] || 'A2O LITE';
+    const found = new Map();
+    for (const m of members) {
+      try {
+        const r = await yt('search', { part: 'snippet', type: 'video', order: 'date', maxResults: 15, publishedAfter: since, q: `${term} ${m.stage_name} fancam` });
+        r.items.filter(i => groupRe.test(decode(i.snippet.title)) && membersIn(decode(i.snippet.title)).includes(m.id)).forEach(i => found.set(i.id.videoId, [m.id]));
+      } catch (e) { log('Fancam search failed', m.id, e.message); }
+    }
+    try {
+      const r = await yt('search', { part: 'snippet', type: 'video', order: 'date', maxResults: 15, publishedAfter: since, q: `${term} fancam` });
+      r.items.filter(i => groupRe.test(decode(i.snippet.title))).forEach(i => { if (!found.has(i.id.videoId)) found.set(i.id.videoId, null); });
+    } catch (e) { log('Group fancam search failed', e.message); }
+    const det = await details([...found.keys()]);
+    Object.values(det).forEach(v => {
+      const mem = found.get(v.id) || membersIn(decode(v.snippet.title));
+      const vid = toVideo(v, 'search', { members: mem });
+      if (!['fancam', 'groupcam'].includes(vid.category)) vid.category = mem.length === 1 ? 'fancam' : 'groupcam';
+      map.set(v.id, vid);
+    });
+    log('Fancams found:', found.size);
+  }
+  // videos added by link in the admin space: fill title / channel / date / thumbnail
+  const missing = manual.map(m => ytId(m.url)).filter(id => id && !map.has(id));
+  if (missing.length) { const det = await details(missing); Object.values(det).forEach(v => map.set(v.id, toVideo(v, 'manual'))); log('Manual videos filled:', Object.keys(det).length); }
+  return [...map.values()].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 1500);
+}
+
+async function updateFeed() {
+  const feeds = (site.feeds || []).filter(f => f.url);
+  const old = await read('data/feed.json', { items: [] });
+  if (!feeds.length) return old;
+  const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@' });
+  const items = [];
+  for (const f of feeds) {
+    try {
+      const doc = parser.parse(await (await fetch(f.url, { headers: { 'user-agent': 'LITE-Tracker/1.0' } })).text());
+      [].concat(doc.rss?.channel?.item || doc.feed?.entry || []).slice(0, 30).forEach(it => {
+        const link = typeof it.link === 'string' ? it.link : it.link?.['@href'] || [].concat(it.link || [])[0]?.['@href'] || '';
+        const img = it.enclosure?.['@url'] || it['media:content']?.['@url'] || it['media:thumbnail']?.['@url'] || (String(it.description || '').match(/<img[^>]+src="([^"]+)"/) || [])[1] || '';
+        const title = decode(String(it.title?.['#text'] ?? it.title ?? '').replace(/<[^>]+>/g, '')).slice(0, 500);
+        if (link) items.push({ platform: f.platform || '', link, title, image: img, date: new Date(it.pubDate || it.published || it.updated || Date.now()).toISOString() });
+      });
+    } catch (e) { log('Feed failed', f.url, e.message); }
+  }
+  const seen = new Set(), all = [...items, ...old.items].filter(i => !seen.has(i.link) && seen.add(i.link));
+  return { items: all.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 300) };
+}
+
+async function writeCalendar() {
+  const { events = [] } = await read('data/events.json', {});
+  const z = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const e = s => String(s || '').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LITE Tracker//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:A2O LITE', 'REFRESH-INTERVAL;VALUE=DURATION:PT1H'];
+  const allDay = (id, title, day, endDay = day) => { const nx = new Date(endDay + 'T00:00:00Z'); nx.setUTCDate(nx.getUTCDate() + 1);
+    L.push('BEGIN:VEVENT', `UID:${id}@lite-tracker`, `DTSTAMP:${z(Date.now())}`, `DTSTART;VALUE=DATE:${day.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${nx.toISOString().slice(0, 10).replace(/-/g, '')}`, `SUMMARY:${e(title)}`, 'END:VEVENT'); };
+  events.forEach(ev => {
+    if (!ev.start) return;
+    if (ev.all_day || /^\d{4}-\d{2}-\d{2}$/.test(ev.start)) return allDay(ev.id, 'A2O LITE · ' + ev.title, ev.start.slice(0, 10), (ev.end || ev.start).slice(0, 10));
+    const end = ev.end ? new Date(ev.end) : new Date(new Date(ev.start).getTime() + 36e5);
+    L.push('BEGIN:VEVENT', `UID:${ev.id}@lite-tracker`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(ev.start)}`, `DTEND:${z(end)}`, `SUMMARY:${e('A2O LITE · ' + ev.title)}`,
+      ...(ev.location ? [`LOCATION:${e(ev.location)}`] : []), ...(ev.description ? [`DESCRIPTION:${e(ev.description)}`] : []), ...(ev.link ? [`URL:${ev.link}`] : []), 'END:VEVENT');
+  });
+  const y = new Date().getUTCFullYear();
+  members.filter(m => /^\d{4}-\d{2}-\d{2}$/.test(m.birthday || '')).forEach(m => { for (const yy of [y, y + 1]) allDay(`bday-${m.id}-${yy}`, `${m.stage_name}'s birthday 🎂`, `${yy}${m.birthday.slice(4)}`); });
+  const d = site.group?.debut_date;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d || '')) for (let n = 1; n <= 5; n++) allDay(`anniv-${n}`, `A2O LITE debut anniversary #${n}`, `${+d.slice(0, 4) + n}${d.slice(4)}`);
+  L.push('END:VCALENDAR');
+  await fs.writeFile('calendar.ics', L.join('\r\n') + '\r\n');
+}
+
+// Daily view history for MVs, songs (Status) and YouTube goals — one point per day (KST), overwritten each hour.
+async function updateHistory(videos) {
+  const hist = await read('data/youtube_history.json', {});
+  if (!KEY) return hist;
+  const stats = (await read('data/stats.json', { songs: [] })).songs, goals = (await read('data/goals.json', { goals: [] })).goals;
+  const ids = new Set(videos.filter(v => v.category === 'mv').map(v => v.id));
+  stats.forEach(s => s.youtube_id && ids.add(s.youtube_id)); goals.forEach(g => g.youtube_id && ids.add(g.youtube_id));
+  const known = new Map(videos.map(v => [v.id, v]));
+  const missing = [...ids].filter(id => !known.has(id));
+  if (missing.length) Object.values(await details(missing)).forEach(v => known.set(v.id, { id: v.id, title: decode(v.snippet.title), views: +v.statistics?.viewCount || 0 }));
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+  ids.forEach(id => { const v = known.get(id); if (!v || !v.views) return;
+    const h = hist[id] ||= { title: v.title, points: [] }; h.title = v.title;
+    const last = h.points.at(-1); if (last?.d === day) last.v = v.views; else h.points.push({ d: day, v: v.views });
+    if (h.points.length > 1100) h.points.splice(0, h.points.length - 1100); });
+  log('View history:', ids.size, 'videos');
+  return hist;
+}
+
+const safe = async (name, fn, fb) => { try { return await fn(); } catch (e) { console.error(`[update] ${name} failed:`, e.message); return fb; } };
+const videos = await safe('videos', updateVideos, prev.videos);
+const feed = await safe('feed', updateFeed, await read('data/feed.json', { items: [] }));
+await safe('calendar', writeCalendar);
+const history = await safe('history', () => updateHistory(videos), await read('data/youtube_history.json', {}));
+await write('data/youtube_history.json', history);
+await write('data/videos.json', { videos });
+await write('data/feed.json', feed);
+await write('data/meta.json', { updatedAt: new Date().toISOString() });
+log('Done.');

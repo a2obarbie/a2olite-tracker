@@ -1,0 +1,29 @@
+{
+ "albums": [
+  {
+   "id": "neon",
+   "title": "NEON",
+   "type": "Digital single",
+   "release_date": "2026-10-13",
+   "release_time": "18:00 KST",
+   "status": "released",
+   "cover": "",
+   "description": "A2O LITE's debut digital single.",
+   "versions": [],
+   "tracklist": [
+    {
+     "title": "NEON",
+     "title_track": true
+    }
+   ],
+   "listen_links": [],
+   "buy_links": [],
+   "preorder_until": "",
+   "sales": [],
+   "sales_goal": "",
+   "comeback_info": "",
+   "guide": "",
+   "published": true
+  }
+ ]
+}

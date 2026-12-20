@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LITE Tracker — Visitor statistics</title>
+<style>
+  :root{color-scheme:dark;--bg:#07080a;--card:#111418;--line:#20262d;--ink:#f2f6f1;--mute:#8d978f;--neon:#39ff14}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:24px 16px}
+  main{max-width:900px;margin:0 auto}h1{font-size:1.6rem;margin:0 0 6px}p{color:var(--mute);margin:0 0 16px}
+  form,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+  label{display:block;font-size:.8rem;color:var(--mute);margin:8px 0 4px}input,select{width:100%;min-height:44px;background:#0d0f12;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px}
+  button{margin-top:12px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--neon);color:#041204;font-weight:700;font-size:15px;cursor:pointer}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.kpi b{display:block;font-size:1.6rem;color:var(--neon)}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px;border-top:1px solid var(--line)}td.n,th.n{text-align:right}
+  .bar{height:8px;border-radius:99px;background:var(--neon)}.err{color:#ff6b8f}
+</style>
+</head>
+<body><main>
+  <h1>Visitor statistics</h1>
+  <p>Unique visitors per day (no cookies, no IP stored). Days reset at midnight in the counter’s time zone.</p>
+  <form id="f">
+    <label for="ep">Counter address</label><input id="ep" placeholder="https://lite-tracker-counter.your-name.workers.dev" required>
+    <label for="key">Admin key</label><input id="key" type="password" autocomplete="current-password" required>
+    <label for="days">Period</label><select id="days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
+    <button>Show statistics</button> <span id="msg"></span>
+  </form>
+  <div id="out"></div>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  fetch('../data/site.json').then(r => r.json()).then(s => { if (s.analytics?.endpoint) $('ep').value = s.analytics.endpoint; }).catch(() => {});
+  try { $('key').value = sessionStorage.getItem('lt.adminkey') || ''; } catch {}
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault(); $('msg').textContent = 'Loading…'; $('msg').className = '';
+    try { sessionStorage.setItem('lt.adminkey', $('key').value); } catch {}
+    try {
+      const r = await fetch(`${$('ep').value.replace(/\/$/, '')}/stats?days=${$('days').value}`, { headers: { authorization: `Bearer ${$('key').value}` } });
+      if (r.status === 401) throw new Error('Wrong admin key.');
+      if (!r.ok) throw new Error('Counter not reachable (' + r.status + ').');
+      const d = await r.json(), rows = d.days || [];
+      const total = rows.reduce((a, x) => a + (x.uniques || 0), 0), views = rows.reduce((a, x) => a + (x.views || 0), 0), max = Math.max(1, ...rows.map(x => x.uniques || 0));
+      const best = rows.reduce((a, x) => (x.uniques || 0) > (a?.uniques || 0) ? x : a, null);
+      $('out').innerHTML = `<div class="card kpis"><div class="kpi"><span>Today</span><b>${(rows.at(-1)?.uniques || 0).toLocaleString('en-US')}</b></div>
+        <div class="kpi"><span>Daily average</span><b>${rows.length ? Math.round(total / rows.length).toLocaleString('en-US') : 0}</b></div>
+        <div class="kpi"><span>Best day</span><b>${best ? best.uniques.toLocaleString('en-US') : 0}</b><small>${best ? esc(best.day) : ''}</small></div>
+        <div class="kpi"><span>Page loads</span><b>${views.toLocaleString('en-US')}</b></div></div>
+        <div class="card"><table><thead><tr><th>Day (${esc(d.timezone)})</th><th class="n">Unique visitors</th><th class="n">Page loads</th><th style="width:40%"></th></tr></thead><tbody>
+        ${rows.slice().reverse().map(x => `<tr><td>${esc(x.day)}</td><td class="n">${(x.uniques || 0).toLocaleString('en-US')}</td><td class="n">${(x.views || 0).toLocaleString('en-US')}</td><td><div class="bar" style="width:${(x.uniques || 0) / max * 100}%"></div></td></tr>`).join('') || '<tr><td colspan="4">No visits recorded yet.</td></tr>'}
+        </tbody></table></div>`;
+      $('msg').textContent = '';
+    } catch (err) { $('msg').textContent = err.message; $('msg').className = 'err'; }
+  });
+}
+</script>
+</body>
+</html>

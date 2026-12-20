@@ -1,0 +1,116 @@
+{
+ "_note": "Votes shown in Support > Voting. Status (Upcoming/Open/Closed) is computed from opens/closes. Set published=false to keep a vote as a draft.",
+ "votes": [],
+ "shows": [
+  {
+   "id": "theshow",
+   "name": "THE SHOW",
+   "channel": "SBS M",
+   "day": "Tuesday",
+   "vote_app": "",
+   "vote_app_url": "",
+   "platforms": "",
+   "weights": {
+    "digital": "",
+    "album": "",
+    "votes": "",
+    "video": "",
+    "broadcast": "",
+    "other": ""
+   },
+   "note": ""
+  },
+  {
+   "id": "showchampion",
+   "name": "Show Champion",
+   "channel": "MBC M",
+   "day": "Wednesday",
+   "vote_app": "",
+   "vote_app_url": "",
+   "platforms": "",
+   "weights": {
+    "digital": "",
+    "album": "",
+    "votes": "",
+    "video": "",
+    "broadcast": "",
+    "other": ""
+   },
+   "note": ""
+  },
+  {
+   "id": "mcountdown",
+   "name": "M Countdown",
+   "channel": "Mnet",
+   "day": "Thursday",
+   "vote_app": "",
+   "vote_app_url": "",
+   "platforms": "",
+   "weights": {
+    "digital": "",
+    "album": "",
+    "votes": "",
+    "video": "",
+    "broadcast": "",
+    "other": ""
+   },
+   "note": ""
+  },
+  {
+   "id": "musicbank",
+   "name": "Music Bank",
+   "channel": "KBS2",
+   "day": "Friday",
+   "vote_app": "",
+   "vote_app_url": "",
+   "platforms": "",
+   "weights": {
+    "digital": "",
+    "album": "",
+    "votes": "",
+    "video": "",
+    "broadcast": "",
+    "other": ""
+   },
+   "note": ""
+  },
+  {
+   "id": "musiccore",
+   "name": "Show! Music Core",
+   "channel": "MBC",
+   "day": "Saturday",
+   "vote_app": "",
+   "vote_app_url": "",
+   "platforms": "",
+   "weights": {
+    "digital": "",
+    "album": "",
+    "votes": "",
+    "video": "",
+    "broadcast": "",
+    "other": ""
+   },
+   "note": ""
+  },
+  {
+   "id": "inkigayo",
+   "name": "Inkigayo",
+   "channel": "SBS",
+   "day": "Sunday",
+   "vote_app": "",
+   "vote_app_url": "",
+   "platforms": "",
+   "weights": {
+    "digital": "",
+    "album": "",
+    "votes": "",
+    "video": "",
+    "broadcast": "",
+    "other": ""
+   },
+   "note": ""
+  }
+ ],
+ "weights_checked": "",
+ "weights_source": ""
+}

@@ -1,0 +1,113 @@
+{
+ "focus_song": "NEON",
+ "platforms": [
+  {
+   "id": "spotify",
+   "name": "Spotify",
+   "color": "#1db954",
+   "stream_url": "https://open.spotify.com/search/A2O%20LITE%20NEON",
+   "songs": [
+    {
+     "title": "NEON",
+     "url": "https://open.spotify.com/search/A2O%20LITE%20NEON"
+    }
+   ],
+   "playlists": [],
+   "mvs": [],
+   "tips": [
+    "Stream while logged in, with the sound on.",
+    "Let each song play to the end.",
+    "Add the songs to your own playlists and to your Liked Songs."
+   ],
+   "guide": "",
+   "published": true
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "color": "#ff0033",
+   "stream_url": "https://www.youtube.com/results?search_query=A2O+LITE+NEON+MV",
+   "songs": [],
+   "playlists": [],
+   "mvs": [
+    {
+     "title": "NEON M/V",
+     "url": "https://www.youtube.com/results?search_query=A2O+LITE+NEON+MV"
+    }
+   ],
+   "tips": [
+    "Watch while logged in, from the official channel.",
+    "Watch to the end and don't skip the ads.",
+    "Don't loop the same video non-stop: mix in other videos."
+   ],
+   "guide": "",
+   "published": true
+  },
+  {
+   "id": "applemusic",
+   "name": "Apple Music",
+   "color": "#fa2d48",
+   "stream_url": "https://music.apple.com/search?term=A2O%20LITE%20NEON",
+   "songs": [
+    {
+     "title": "NEON",
+     "url": "https://music.apple.com/search?term=A2O%20LITE%20NEON"
+    }
+   ],
+   "playlists": [],
+   "mvs": [],
+   "tips": [
+    "Stream with a paid subscription, logged in.",
+    "Add the song to your library."
+   ],
+   "guide": "",
+   "published": true
+  },
+  {
+   "id": "ytmusic",
+   "name": "YouTube Music",
+   "color": "#ff4e45",
+   "stream_url": "https://music.youtube.com/search?q=A2O+LITE+NEON",
+   "songs": [
+    {
+     "title": "NEON",
+     "url": "https://music.youtube.com/search?q=A2O+LITE+NEON"
+    }
+   ],
+   "playlists": [],
+   "mvs": [],
+   "tips": [
+    "Play the official song (audio), not only the video."
+   ],
+   "guide": "",
+   "published": true
+  },
+  {
+   "id": "melon",
+   "name": "Melon",
+   "color": "#00b33c",
+   "stream_url": "https://www.melon.com/search/total/index.htm?q=A2O+LITE+NEON",
+   "songs": [
+    {
+     "title": "NEON",
+     "url": "https://www.melon.com/search/total/index.htm?q=A2O+LITE+NEON"
+    }
+   ],
+   "playlists": [],
+   "mvs": [],
+   "tips": [
+    "Counts for Korean charts and music show digital scores.",
+    "Requires a streaming pass."
+   ],
+   "guide": "",
+   "published": true
+  }
+ ],
+ "playlist": {
+  "title": "Daily streaming playlist",
+  "note": "Edit this list in the admin space.",
+  "tracks": [
+   "NEON"
+  ]
+ }
+}

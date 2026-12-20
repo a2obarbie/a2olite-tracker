@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LITE Tracker — A2O LITE fan platform</title>
+<meta name="claude:search" content="Unofficial fan platform for the K-pop girl group A2O LITE. Fans browse member profiles in a swipeable carousel, pick a favourite member, tick off voting and streaming tasks, follow votes, streaming goals and stats, and filter videos, fancams and social posts. Dark interface with neon green accents and a side menu, similar to a K-pop fan tracker.">
+<meta name="description" content="Unofficial fan-made platform for A2O LITE: members, support hub, voting, streaming goals, calendar, videos, fancams, social posts and guides.">
+<meta name="theme-color" content="#07080a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LITE Tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="Site menu"></aside>
+  <div class="side-scrim" id="sideScrim" hidden></div>
+  <div class="col">
+    <header class="topbar" id="topbar"></header>
+    <main id="main" tabindex="-1"><div class="boot">Loading…</div></main>
+    <footer class="footer" id="footer"></footer>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Quick navigation"></nav>
+<div class="panel" id="panel" hidden></div>
+<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Search"></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+ "_note": "Songs tracked in Support > Status. YouTube MV views are collected automatically every day (youtube_history.json). Spotify totals are entered here by hand with their source, because Spotify offers no public API for play counts.",
+ "source_note": "",
+ "songs": [
+  {
+   "id": "neon",
+   "title": "NEON",
+   "release_date": "2026-10-13",
+   "youtube_id": "",
+   "spotify_url": "",
+   "spotify": []
+  }
+ ]
+}

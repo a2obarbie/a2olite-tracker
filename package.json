@@ -1,0 +1,7 @@
+{
+  "name": "a2olite-tracker",
+  "private": true,
+  "type": "module",
+  "scripts": { "update": "node scripts/update.mjs", "dev": "python3 -m http.server 8000" },
+  "dependencies": { "fast-xml-parser": "^4.4.1" }
+}

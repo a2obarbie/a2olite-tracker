@@ -1,0 +1,616 @@
+# LITE Tracker — admin configuration (Sveltia CMS, compatible with Decap CMS).
+# 1) Replace YOUR-GITHUB-NAME below with your GitHub user name.
+# 2) Open https://YOUR-GITHUB-NAME.github.io/a2olite-tracker/admin/ and sign in (see README, step 3).
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-NAME/a2olite-tracker
+  branch: main
+  commit_messages:
+    update: "Admin: update {{collection}} “{{slug}}”"
+
+media_folder: assets/uploads
+public_folder: assets/uploads
+site_url: https://YOUR-GITHUB-NAME.github.io/a2olite-tracker/
+display_url: https://YOUR-GITHUB-NAME.github.io/a2olite-tracker/
+
+collections:
+  # ------------------------------------------------------------------ MEMBERS
+  - name: members
+    label: Members
+    files:
+      - name: members
+        label: Member profiles
+        file: data/members.json
+        format: json
+        fields:
+          - name: members
+            label: Members
+            widget: list
+            allow_add: false
+            summary: "{{fields.stage_name}}"
+            fields:
+              - { name: id, label: "ID (do not change)", widget: string }
+              - { name: stage_name, label: Stage name, widget: string }
+              - { name: native_name, label: "Native name (e.g. Korean)", widget: string, required: false }
+              - { name: full_name, label: Full name, widget: string, required: false }
+              - { name: birthday, label: "Birth date (YYYY-MM-DD)", widget: string, required: false, pattern: ['^(\d{4}-\d{2}-\d{2})?$', "Format: 2008-10-27"] }
+              - { name: nationality, label: Nationality, widget: string, required: false }
+              - { name: position, label: Position, widget: string, required: false }
+              - { name: position_confirmed, label: "Position officially confirmed?", widget: boolean, default: false, hint: "The position is only shown when this is on." }
+              - { name: color, label: "Accent colour (hex)", widget: string, required: false }
+              - { name: photo, label: "Profile photo (carousel, portrait 3:4)", widget: image, required: false }
+              - { name: cover, label: "Large profile photo (optional)", widget: image, required: false }
+              - { name: signature, label: Signature, widget: image, required: false }
+              - { name: bio, label: Biography, widget: text, required: false }
+              - name: facts
+                label: Facts & trivia
+                widget: list
+                required: false
+                fields:
+                  - { name: text, label: Fact, widget: string }
+                  - { name: source, label: Source, widget: string, required: false }
+              - name: gallery
+                label: Photos
+                widget: list
+                required: false
+                fields:
+                  - { name: image, label: Photo, widget: image }
+                  - { name: caption, label: Caption, widget: string, required: false }
+                  - { name: source, label: "Source / credit", widget: string, required: false }
+              - name: photocards
+                label: Photocards
+                widget: list
+                required: false
+                fields:
+                  - { name: image, label: Photocard, widget: image }
+                  - { name: name, label: "Name (e.g. NEON ver. A)", widget: string, required: false }
+                  - { name: release, label: "Album / release", widget: string, required: false }
+              - { name: search_names, label: "Names used to find her videos", widget: list, required: false, hint: "Stage name, Korean name… one per line" }
+
+  # ------------------------------------------------------------------ CALENDAR
+  - name: events
+    label: Calendar
+    files:
+      - name: events
+        label: Events
+        file: data/events.json
+        format: json
+        fields:
+          - name: events
+            label: Events
+            widget: list
+            summary: "{{fields.start}} — {{fields.title}}"
+            fields:
+              - { name: id, label: "ID (unique, e.g. musicbank-1225)", widget: string }
+              - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
+              - { name: title, label: Title, widget: string }
+              - name: category
+                label: Category
+                widget: select
+                options:
+                  - { label: Release, value: release }
+                  - { label: Comeback, value: comeback }
+                  - { label: Music show, value: musicshow }
+                  - { label: Voting period, value: voting }
+                  - { label: Vote deadline, value: vote_deadline }
+                  - { label: Performance, value: performance }
+                  - { label: Interview, value: interview }
+                  - { label: Live, value: live }
+                  - { label: Official event, value: official }
+                  - { label: Fan event, value: fan }
+                  - { label: Concert / fan meeting, value: concert }
+                  - { label: Anniversary, value: anniversary }
+              - { name: start, label: "Start — Korean time, format 2026-12-25T18:00:00+09:00 (or 2026-12-25 for all day)", widget: string }
+              - { name: end, label: "End (optional, same format — use it for voting periods)", widget: string, required: false }
+              - { name: all_day, label: All day, widget: boolean, default: false }
+              - { name: important, label: "Important (shows a countdown)", widget: boolean, default: false }
+              - { name: location, label: Location, widget: string, required: false }
+              - { name: description, label: Description, widget: text, required: false }
+              - { name: link, label: Link, widget: string, required: false }
+              - name: members
+                label: Members involved
+                widget: select
+                multiple: true
+                required: false
+                options: &members
+                  - { label: Young, value: young }
+                  - { label: Vora, value: vora }
+                  - { label: Ayune, value: ayune }
+                  - { label: Himeki, value: himeki }
+                  - { label: Xili, value: xili }
+                  - { label: Merci, value: merci }
+                  - { label: Aijing, value: aijing }
+                  - { label: Rada, value: rada }
+                  - { label: Oa, value: oa }
+          # Birthdays, debut anniversaries and "Day 100" milestones are added automatically.
+
+  # ------------------------------------------------------------------ FAN TO-DO
+  - name: todo
+    label: Fan To-Do
+    files:
+      - name: todo
+        label: Tasks
+        file: data/todo.json
+        format: json
+        fields:
+          - name: tasks
+            label: Tasks
+            widget: list
+            summary: "[{{fields.priority}}] {{fields.title}}"
+            hint: "Drag tasks to reorder them, or use the Order field."
+            fields:
+              - { name: id, label: "ID (unique, e.g. vote-musicbank-1225)", widget: string }
+              - { name: active, label: "Active (switch off to hide the task without deleting it)", widget: boolean, default: true }
+              - { name: title, label: Task name, widget: string }
+              - name: category
+                label: Category
+                widget: select
+                options:
+                  - { label: Music show vote, value: musicshow_vote }
+                  - { label: Award vote, value: award_vote }
+                  - { label: App vote, value: app_vote }
+                  - { label: Music streaming, value: streaming }
+                  - { label: MV views, value: mv }
+                  - { label: YouTube goal, value: youtube }
+                  - { label: Spotify goal, value: spotify }
+                  - { label: Comeback action, value: comeback }
+                  - { label: New release, value: release }
+                  - { label: Album purchase, value: album }
+                  - { label: Fan project, value: fan_project }
+              - name: platform
+                label: Platform / show
+                widget: select
+                options: &platforms [melon, spotify, youtube, applemusic, genie, bugs, flo, vibe, mnetplus, idolchamp, mubeat, starplay, fancast, higher, linc, bigc, whosfan, coogoong, upick, podoal, weverse, x, instagram, tiktok, store, other]
+              - { name: logo, label: "Logo (optional — replaces the coloured badge)", widget: image, required: false }
+              - { name: frequency, label: Frequency, widget: select, options: [{ label: Daily, value: daily }, { label: Weekly, value: weekly }, { label: One-time, value: once }] }
+              - { name: priority, label: Priority, widget: select, options: [{ label: High, value: high }, { label: Medium, value: medium }, { label: Low, value: low }] }
+              - { name: order, label: "Order (1 = first)", widget: number, value_type: int, required: false }
+              - { name: description, label: Short description, widget: string, required: false }
+              - { name: instructions, label: "Instructions (one step per line)", widget: list, required: false }
+              - { name: deadline, label: "Deadline — Korean time, format 2026-12-25T23:59:00+09:00", widget: string, required: false, hint: "Vote tasks with a deadline also appear in the calendar." }
+              - { name: link, label: Platform link, widget: string, required: false }
+              - { name: button_label, label: "Button text (e.g. Vote on Mnet Plus)", widget: string, required: false }
+
+  # ------------------------------------------------------------------ VIDEOS
+  - name: videos
+    label: Videos
+    files:
+      - name: videos_manual
+        label: Add videos from a YouTube link
+        file: data/videos_manual.json
+        format: json
+        fields:
+          - name: videos
+            label: Videos
+            widget: list
+            summary: "{{fields.category}} — {{fields.title}} {{fields.url}}"
+            hint: "Paste a YouTube link. Title, channel and date are filled in automatically at the next hourly update if left empty. Use this list also to correct the category or members of an automatic video."
+            fields:
+              - { name: url, label: YouTube link, widget: string }
+              - name: category
+                label: Category
+                widget: select
+                options:
+                  - { label: Music video, value: mv }
+                  - { label: Official performance, value: performance }
+                  - { label: Music show stage, value: musicshow }
+                  - { label: Individual fancam, value: fancam }
+                  - { label: Group fancam, value: groupcam }
+                  - { label: Dance practice, value: practice }
+                  - { label: Behind the scenes, value: behind }
+                  - { label: Interview, value: interview }
+                  - { label: Entertainment, value: entertainment }
+                  - { label: Shorts, value: shorts }
+                  - { label: Other, value: other }
+              - { name: members, label: Members, widget: select, multiple: true, required: false, options: *members }
+              - { name: title, label: "Title (optional)", widget: string, required: false }
+              - { name: channel, label: "Channel (optional)", widget: string, required: false }
+              - { name: published, label: "Publication date (optional, 2026-12-20)", widget: string, required: false }
+
+  # ------------------------------------------------------------------ SOCIAL
+  - name: posts
+    label: Social posts
+    files:
+      - name: posts
+        label: Posts
+        file: data/posts.json
+        format: json
+        fields:
+          - name: posts
+            label: Posts
+            widget: list
+            summary: "{{fields.date}} — {{fields.platform}} {{fields.url}}"
+            hint: "Paste the link of an official post. If you leave text and images empty, the official embed (X, Instagram, TikTok) is shown instead."
+            fields:
+              - { name: url, label: Post link, widget: string }
+              - { name: platform, label: Platform, widget: select, options: [x, instagram, tiktok, youtube, weverse, other] }
+              - { name: date, label: "Date (2026-12-20T18:00:00+09:00)", widget: string }
+              - { name: text, label: "Text of the post (copy it exactly)", widget: text, required: false }
+              - { name: media, label: Images, widget: list, required: false, field: { name: image, label: Image, widget: image } }
+              - { name: members, label: Members, widget: select, multiple: true, required: false, options: *members }
+
+  # ------------------------------------------------------------------ GUIDES
+  - name: guides
+    label: Guides
+    files:
+      - name: guides
+        label: Guides
+        file: data/guides.json
+        format: json
+        fields:
+          - name: categories
+            label: Categories
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: id, label: "ID (do not change)", widget: string }
+              - { name: section, label: Section, widget: select, options: [{ label: Support guides, value: support }, { label: Streaming guides, value: streaming }, { label: About the site, value: site }] }
+              - { name: title, label: Title, widget: string }
+              - { name: description, label: Description, widget: string, required: false }
+          - name: guides
+            label: Guides
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: slug, label: "URL name (e.g. how-to-vote-music-bank)", widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: category, label: "Category ID", widget: select, options: [how-to-support, musicshow-voting, voting-apps, comeback, musicshows, points, fan-projects, albums, spotify, platforms, youtube, playlists, new-release, good-practices, mistakes, site] }
+              - { name: intro, label: Introduction, widget: text }
+              - { name: cover, label: Cover image, widget: image, required: false }
+              - { name: updated, label: "Last updated (2026-12-20)", widget: string }
+              - { name: published, label: "Published (off = draft)", widget: boolean, default: false }
+              - name: steps
+                label: Steps
+                widget: list
+                fields:
+                  - { name: title, label: Step title, widget: string }
+                  - { name: text, label: Explanation, widget: text }
+                  - { name: image, label: "Screenshot / illustration", widget: image, required: false }
+              - name: links
+                label: Useful links
+                widget: list
+                required: false
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: url, label: URL, widget: string }
+
+  # ------------------------------------------------------------------ SITE
+  - name: site
+    label: Site settings
+    files:
+      - name: site
+        label: General settings
+        file: data/site.json
+        format: json
+        fields:
+          - name: group
+            label: Group
+            widget: object
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: tagline, label: Tagline, widget: string }
+              - { name: agency, label: Agency, widget: string }
+              - { name: debut_date, label: "Debut date (YYYY-MM-DD)", widget: string }
+              - { name: debut_song, label: Debut song, widget: string }
+              - { name: fandom_name, label: Fandom name, widget: string, required: false }
+              - { name: search_terms, label: "Names used to find the group's videos", widget: list }
+          - { name: hero_image, label: "Home banner photo (landscape)", widget: image, required: false }
+          - { name: hero_credit, label: Banner photo credit, widget: string, required: false }
+          - name: socials
+            label: Official accounts
+            widget: list
+            fields:
+              - { name: platform, label: Platform, widget: select, options: [x, instagram, tiktok, youtube, weverse, other] }
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string, required: false }
+          - name: youtube
+            label: YouTube auto-import
+            widget: object
+            fields:
+              - name: channels
+                label: Channels to watch
+                widget: list
+                hint: "Official channel: every video is imported. Other channels (agency, music shows, media): only videos whose title mentions the group."
+                fields:
+                  - { name: label, label: Name, widget: string }
+                  - { name: handle, label: "Handle (e.g. @MusicBank)", widget: string, required: false }
+                  - { name: channel_id, label: "Channel ID (UC…), if no handle", widget: string, required: false }
+                  - { name: type, label: Type, widget: select, options: [official, company, musicshow, media] }
+              - { name: fancam_every_hours, label: "Search fancams every N hours", widget: number, value_type: int }
+              - { name: fancam_days, label: "Look for fancams of the last N days", widget: number, value_type: int }
+          - name: feeds
+            label: "RSS feeds (optional, for X / Instagram)"
+            widget: list
+            required: false
+            fields:
+              - { name: platform, label: Platform, widget: select, options: [x, instagram, tiktok, youtube, other] }
+              - { name: url, label: Feed URL, widget: string }
+          - name: home
+            label: Home page
+            widget: object
+            fields:
+              - { name: alert_bar, label: "Show the urgent vote bar at the top", widget: boolean, default: true }
+              - { name: show_on_this_day, label: "Show “On this day”", widget: boolean, default: true }
+              - { name: featured_video, label: "Featured video (YouTube link, optional)", widget: string, required: false }
+          - name: analytics
+            label: Visitor counter
+            widget: object
+            fields:
+              - { name: endpoint, label: "Counter address (Cloudflare Worker, see README)", widget: string, required: false }
+              - { name: timezone, label: Time zone of the daily reset, widget: string, default: Asia/Seoul }
+          - { name: site_url, label: Site address, widget: string, required: false }
+          - { name: donate_url, label: Donation link, widget: string, required: false }
+
+  # ------------------------------------------------------------------ VOTING
+  - name: votes
+    label: Voting
+    files:
+      - name: votes
+        label: Votes & music shows
+        file: data/votes.json
+        format: json
+        fields:
+          - name: votes
+            label: Votes
+            widget: list
+            summary: "[{{fields.type}}] {{fields.show}} — {{fields.title}} ({{fields.closes}})"
+            hint: "Status (Upcoming / Open / Closed) is computed automatically from the dates. Each button only appears when its link is filled in."
+            fields:
+              - { name: id, label: "ID (unique, e.g. musicbank-1226)", widget: string }
+              - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
+              - { name: type, label: Category, widget: select, options: [{ label: Music show, value: musicshow }, { label: Award / ranking / competition, value: award }] }
+              - { name: show, label: "Show or ceremony (e.g. Music Bank)", widget: string }
+              - { name: title, label: "Song or nomination", widget: string, required: false }
+              - { name: logo, label: Logo, widget: image, required: false }
+              - { name: app, label: "Voting app name", widget: string, required: false }
+              - { name: app_id, label: "App badge colour", widget: select, options: *platforms, required: false }
+              - { name: vote_type, label: "Vote type (pre-vote, live vote, round 1…)", widget: string, required: false }
+              - { name: opens, label: "Opens — Korean time (2026-12-24T12:00:00+09:00)", widget: string, required: false }
+              - { name: closes, label: "Closes — Korean time (2026-12-25T23:59:00+09:00)", widget: string, required: false }
+              - { name: daily, label: "Daily vote (Mark as done resets every day)", widget: boolean, default: false }
+              - { name: votes_allowed, label: "Number of votes allowed", widget: string, required: false }
+              - { name: priority, label: Priority, widget: select, options: [high, medium, low], default: medium }
+              - { name: instructions, label: "Voting instructions (one step per line)", widget: list, required: false }
+              - { name: vote_url, label: "Vote Now link", widget: string, required: false }
+              - { name: download_url, label: "Download App link", widget: string, required: false }
+              - { name: app_store_url, label: "App Store link (iPhone)", widget: string, required: false }
+              - { name: google_play_url, label: "Google Play link (Android)", widget: string, required: false }
+              - { name: guide, label: "Voting guide (guide URL name, or full link)", widget: string, required: false }
+          - name: shows
+            label: Weekly music shows
+            widget: list
+            summary: "{{fields.day}} — {{fields.name}}"
+            fields:
+              - { name: id, label: ID, widget: string }
+              - { name: name, label: Show, widget: string }
+              - { name: channel, label: Channel, widget: string, required: false }
+              - { name: day, label: "Day (KST, in English: Tuesday…)", widget: string }
+              - { name: vote_app, label: Voting app, widget: string, required: false }
+              - { name: vote_app_url, label: Voting app link, widget: string, required: false }
+              - { name: platforms, label: "Music sites counted", widget: string, required: false }
+              - name: weights
+                label: "Score weights (% of total, from official notices)"
+                widget: object
+                required: false
+                fields:
+                  - { name: digital, label: Digital, widget: string, required: false }
+                  - { name: album, label: Album, widget: string, required: false }
+                  - { name: votes, label: Votes, widget: string, required: false }
+                  - { name: video, label: Video, widget: string, required: false }
+                  - { name: broadcast, label: Broadcast, widget: string, required: false }
+                  - { name: other, label: Other, widget: string, required: false }
+              - { name: note, label: Note, widget: string, required: false }
+          - { name: weights_checked, label: "Score weights checked on (date)", widget: string, required: false }
+          - { name: weights_source, label: "Score weights source", widget: string, required: false }
+
+  # ------------------------------------------------------------------ STATUS (statistics)
+  - name: stats
+    label: Status statistics
+    files:
+      - name: stats
+        label: Songs & Spotify figures
+        file: data/stats.json
+        format: json
+        fields:
+          - { name: source_note, label: "General note about the sources (shown on the page)", widget: text, required: false }
+          - name: songs
+            label: Songs
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "YouTube views are collected automatically every day (fill the MV's YouTube ID, or it is found from the MV title). Spotify totals are typed here: Spotify has no public API for play counts."
+            fields:
+              - { name: id, label: ID, widget: string }
+              - { name: title, label: Song, widget: string }
+              - { name: release_date, label: "Release date (YYYY-MM-DD)", widget: string, required: false }
+              - { name: youtube_id, label: "MV YouTube ID (11 characters, optional)", widget: string, required: false }
+              - { name: spotify_url, label: Spotify link, widget: string, required: false }
+              - name: spotify
+                label: "Spotify total streams (one line per day)"
+                widget: list
+                required: false
+                summary: "{{fields.date}} — {{fields.total}}"
+                fields:
+                  - { name: date, label: "Date (YYYY-MM-DD)", widget: string }
+                  - { name: total, label: Total streams on that day, widget: number, value_type: int }
+                  - { name: source, label: "Source (e.g. Spotify app, Spotify for Artists post)", widget: string }
+
+  # ------------------------------------------------------------------ GOALS
+  - name: goals
+    label: Streaming goals
+    files:
+      - name: goals
+        label: Goals
+        file: data/goals.json
+        format: json
+        fields:
+          - name: goals
+            label: Goals
+            widget: list
+            summary: "[{{fields.status}}] {{fields.song}} — {{fields.target}} on {{fields.platform}}"
+            hint: "Turn on Priority to show a goal on the home page. Set the status to Archived when it is finished."
+            fields:
+              - { name: id, label: ID, widget: string }
+              - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
+              - { name: song, label: Song, widget: string }
+              - { name: platform, label: Platform, widget: select, options: [youtube, spotify, melon, applemusic, ytmusic, other] }
+              - { name: metric, label: Type, widget: select, options: [{ label: Total views / streams, value: total }, { label: Daily streams, value: daily }], default: total }
+              - { name: unit, label: "Unit shown (optional, e.g. views)", widget: string, required: false }
+              - { name: target, label: Goal, widget: number, value_type: int }
+              - { name: youtube_id, label: "YouTube ID — for automatic progress (YouTube goals only)", widget: string, required: false }
+              - { name: current, label: "Current value (if not automatic)", widget: number, value_type: int, required: false }
+              - { name: current_date, label: "Current value date (YYYY-MM-DD)", widget: string, required: false }
+              - { name: deadline, label: "Deadline (2027-01-20T00:00:00+09:00, optional)", widget: string, required: false }
+              - { name: priority, label: "Priority (shown on the home page)", widget: boolean, default: false }
+              - { name: status, label: Status, widget: select, options: [active, archived], default: active }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: link, label: "Participate link", widget: string, required: false }
+              - { name: button_label, label: "Button text (e.g. Watch MV)", widget: string, required: false }
+
+  # ------------------------------------------------------------------ STREAMING
+  - name: streaming
+    label: Streaming
+    files:
+      - name: streaming
+        label: Platforms & playlist
+        file: data/streaming.json
+        format: json
+        fields:
+          - { name: focus_song, label: Focus song, widget: string }
+          - name: platforms
+            label: Platforms
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: id, label: "ID (spotify, youtube, applemusic, ytmusic, melon…)", widget: string }
+              - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
+              - { name: name, label: Name, widget: string }
+              - { name: color, label: "Colour (hex)", widget: string, required: false }
+              - { name: stream_url, label: "Stream Now link", widget: string, required: false }
+              - { name: songs, label: Priority songs, widget: list, required: false, fields: [{ name: title, label: Song, widget: string }, { name: url, label: Link, widget: string }] }
+              - { name: playlists, label: Recommended playlists, widget: list, required: false, fields: [{ name: name, label: Playlist, widget: string }, { name: url, label: Link, widget: string }] }
+              - { name: mvs, label: Music videos, widget: list, required: false, fields: [{ name: title, label: Title, widget: string }, { name: url, label: Link, widget: string }] }
+              - { name: tips, label: "Tips for this platform (one per line)", widget: list, required: false }
+              - { name: guide, label: "Streaming guide (guide URL name or full link)", widget: string, required: false }
+          - name: playlist
+            label: Daily streaming playlist
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: tracks, label: "Tracks (in order)", widget: list }
+
+  # ------------------------------------------------------------------ ALBUMS
+  - name: albums
+    label: Albums
+    files:
+      - name: albums
+        label: Albums & singles
+        file: data/albums.json
+        format: json
+        fields:
+          - name: albums
+            label: Releases
+            widget: list
+            summary: "{{fields.release_date}} — {{fields.title}}"
+            fields:
+              - { name: id, label: "ID (e.g. neon)", widget: string }
+              - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
+              - { name: title, label: Title, widget: string }
+              - { name: type, label: "Type (Digital single, Mini album…)", widget: string }
+              - { name: status, label: Status, widget: select, options: [released, upcoming], default: released }
+              - { name: release_date, label: "Release date (YYYY-MM-DD)", widget: string, required: false }
+              - { name: release_time, label: "Release time (e.g. 18:00 KST)", widget: string, required: false }
+              - { name: cover, label: Official cover, widget: image, required: false }
+              - { name: description, label: Description, widget: text, required: false }
+              - { name: versions, label: Versions, widget: list, required: false, fields: [{ name: name, label: Version, widget: string }, { name: image, label: Image, widget: image, required: false }, { name: note, label: Note, widget: string, required: false }] }
+              - { name: tracklist, label: Tracklist, widget: list, required: false, fields: [{ name: title, label: Track, widget: string }, { name: title_track, label: Title track, widget: boolean, default: false }] }
+              - { name: listen_links, label: Listening links, widget: list, required: false, fields: [{ name: platform, label: Platform, widget: select, options: [spotify, applemusic, youtube, ytmusic, melon, genie, bugs, flo, other] }, { name: url, label: Link, widget: string }] }
+              - { name: buy_links, label: "Official stores", widget: list, required: false, fields: [{ name: store, label: Store, widget: string }, { name: url, label: Link, widget: string }, { name: note, label: "Benefits / note", widget: string, required: false }, { name: preorder, label: Pre-order, widget: boolean, default: false }] }
+              - { name: preorder_until, label: "Pre-orders close (2027-01-10T23:59:00+09:00)", widget: string, required: false }
+              - { name: sales, label: "Sales figures", widget: list, required: false, fields: [{ name: value, label: Copies sold, widget: number, value_type: int }, { name: label, label: "Label (e.g. first-week sales)", widget: string, required: false }, { name: source, label: "Source (Hanteo, Circle…)", widget: string }, { name: date, label: "Date (YYYY-MM-DD)", widget: string }] }
+              - { name: sales_goal, label: "Sales goal (optional)", widget: number, value_type: int, required: false }
+              - { name: comeback_info, label: Comeback information, widget: text, required: false }
+              - { name: guide, label: "Buying guide (guide URL name or full link)", widget: string, required: false }
+
+  # ------------------------------------------------------------------ TIPS
+  - name: tips
+    label: Streaming tips
+    files:
+      - name: tips
+        label: Tips
+        file: data/tips.json
+        format: json
+        fields:
+          - name: tips
+            label: Tips
+            widget: list
+            summary: "{{fields.icon}} {{fields.title}}"
+            fields:
+              - { name: id, label: ID, widget: string }
+              - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
+              - { name: icon, label: "Emoji", widget: string, required: false }
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: tags, label: "Where to show it", widget: select, multiple: true, options: [home, streaming, youtube, spotify, applemusic, ytmusic, melon, voting, album, support] }
+
+  # ------------------------------------------------------------------ NOTICES & ALERTS
+  - name: notices
+    label: Notices & alerts
+    files:
+      - name: notices
+        label: Notices & alerts
+        file: data/notices.json
+        format: json
+        fields:
+          - name: notices
+            label: Items
+            widget: list
+            summary: "[{{fields.kind}}] {{fields.date}} — {{fields.title}}"
+            hint: "Notice = general announcement. Alert = urgent / priority. Set a future date to schedule it; it disappears after the expiry date. Votes closing soon are added to Alerts automatically."
+            fields:
+              - { name: id, label: "ID (unique)", widget: string }
+              - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
+              - { name: kind, label: Type, widget: select, options: [{ label: Notice, value: notice }, { label: Alert, value: alert }] }
+              - { name: title, label: Title, widget: string }
+              - { name: body, label: Text, widget: text, required: false }
+              - { name: link, label: "Link (e.g. #voting or https://…)", widget: string, required: false }
+              - { name: link_label, label: Button text, widget: string, required: false }
+              - { name: date, label: "Publish from (2026-12-24T09:00:00+09:00)", widget: string }
+              - { name: expires, label: "Hide after (optional)", widget: string, required: false }
+              - { name: pinned, label: "Pinned (alerts: shown in the home bar)", widget: boolean, default: false }
+
+  # ------------------------------------------------------------------ CHEER GUIDE
+  - name: cheer
+    label: Cheer guide
+    files:
+      - name: cheer
+        label: Fanchants & radio
+        file: data/cheer.json
+        format: json
+        fields:
+          - name: fanchants
+            label: Fanchants
+            widget: list
+            required: false
+            summary: "{{fields.song}}"
+            fields:
+              - { name: song, label: Song, widget: string }
+              - { name: member_call, label: "Member call (in order)", widget: list, required: false }
+              - { name: text, label: Fanchant text, widget: text, required: false }
+              - { name: image, label: "Official fanchant image", widget: image, required: false }
+              - { name: link, label: Official post link, widget: string, required: false }
+          - name: radio
+            label: Radio programmes
+            widget: list
+            required: false
+            summary: "{{fields.time_kst}} {{fields.program}}"
+            fields:
+              - { name: program, label: Programme, widget: string }
+              - { name: station, label: Station, widget: string, required: false }
+              - { name: time_kst, label: "Time KST (e.g. 12:00–14:00)", widget: string, required: false }
+              - { name: sms, label: SMS number, widget: string, required: false }
+              - { name: app, label: App name, widget: string, required: false }
+              - { name: url, label: Request page link, widget: string, required: false }
+          - { name: radio_templates, label: "Request message templates", widget: list, required: false }
+          - { name: radio_note, label: Note, widget: string, required: false }

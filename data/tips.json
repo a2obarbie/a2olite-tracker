@@ -1,0 +1,92 @@
+{
+ "tips": [
+  {
+   "id": "sound-on",
+   "title": "Keep the sound on",
+   "text": "Streams played on mute or at volume 0 may not count. Low volume is fine.",
+   "icon": "🔊",
+   "tags": [
+    "streaming",
+    "home"
+   ],
+   "published": true
+  },
+  {
+   "id": "logged-in",
+   "title": "Stay logged in",
+   "text": "Stream and watch while logged in to your account: anonymous plays count less or not at all.",
+   "icon": "🔑",
+   "tags": [
+    "streaming",
+    "youtube"
+   ],
+   "published": true
+  },
+  {
+   "id": "mix-songs",
+   "title": "Mix in other songs",
+   "text": "Repeating one song non-stop can be filtered out. Put other songs between plays.",
+   "icon": "🔀",
+   "tags": [
+    "streaming",
+    "home"
+   ],
+   "published": true
+  },
+  {
+   "id": "full-mv",
+   "title": "Watch MVs to the end",
+   "text": "Let the music video play fully and don't skip ads. Avoid refreshing the page.",
+   "icon": "▶️",
+   "tags": [
+    "youtube",
+    "streaming"
+   ],
+   "published": true
+  },
+  {
+   "id": "no-bots",
+   "title": "No VPN, no bots",
+   "text": "Use official apps only. Fake plays are removed and can hurt the group.",
+   "icon": "🚫",
+   "tags": [
+    "streaming",
+    "support"
+   ],
+   "published": true
+  },
+  {
+   "id": "vote-early",
+   "title": "Collect votes in advance",
+   "text": "Most voting apps let you collect points through daily check-ins and missions before the vote opens.",
+   "icon": "🗳️",
+   "tags": [
+    "support",
+    "voting"
+   ],
+   "published": true
+  },
+  {
+   "id": "kst",
+   "title": "Check the time zone",
+   "text": "Deadlines are announced in Korean time (KST). This site converts every time to your local time.",
+   "icon": "🕒",
+   "tags": [
+    "support",
+    "voting",
+    "home"
+   ],
+   "published": true
+  },
+  {
+   "id": "official-stores",
+   "title": "Buy from official stores",
+   "text": "Album sales only count on official charts when bought from participating stores.",
+   "icon": "💿",
+   "tags": [
+    "album"
+   ],
+   "published": true
+  }
+ ]
+}

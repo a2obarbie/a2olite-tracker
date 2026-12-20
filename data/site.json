@@ -1,0 +1,64 @@
+{
+ "group": {
+  "name": "A2O LITE",
+  "tagline": "Unofficial fan-made platform for A2O LITE",
+  "agency": "A2O Entertainment",
+  "debut_date": "2026-10-13",
+  "debut_song": "NEON",
+  "fandom_name": "",
+  "search_terms": [
+   "A2O LITE",
+   "A2OLITE",
+   "에이투오 라이트",
+   "에이투오라이트"
+  ]
+ },
+ "hero_image": "",
+ "hero_credit": "",
+ "socials": [
+  {
+   "platform": "x",
+   "label": "X (Twitter)",
+   "url": ""
+  },
+  {
+   "platform": "instagram",
+   "label": "Instagram",
+   "url": ""
+  },
+  {
+   "platform": "tiktok",
+   "label": "TikTok",
+   "url": ""
+  },
+  {
+   "platform": "youtube",
+   "label": "YouTube",
+   "url": ""
+  }
+ ],
+ "youtube": {
+  "channels": [
+   {
+    "label": "A2O LITE (official)",
+    "handle": "",
+    "channel_id": "",
+    "type": "official"
+   }
+  ],
+  "fancam_every_hours": 6,
+  "fancam_days": 30
+ },
+ "feeds": [],
+ "site_url": "",
+ "donate_url": "",
+ "home": {
+  "featured_video": "",
+  "show_on_this_day": true,
+  "alert_bar": true
+ },
+ "analytics": {
+  "endpoint": "",
+  "timezone": "Asia/Seoul"
+ }
+}

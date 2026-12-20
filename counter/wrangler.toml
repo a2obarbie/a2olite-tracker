@@ -1,0 +1,17 @@
+name = "lite-tracker-counter"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+TIMEZONE = "Asia/Seoul"
+# Replace with your site address, e.g. "https://your-name.github.io"
+ALLOWED_ORIGIN = "*"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lite-counter"
+database_id = "PASTE-THE-ID-GIVEN-BY-wrangler-d1-create"
+
+# Secrets (not in this file): run
+#   npx wrangler secret put SALT        (any long random text)
+#   npx wrangler secret put ADMIN_KEY   (password for admin/stats.html)
