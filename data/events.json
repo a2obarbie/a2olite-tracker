@@ -2,6 +2,7 @@
   "events": [
     {
       "id": "debut-show-2026",
+      "published": true,
       "title": "Global debut show — WELCOME TO SOULITE From A2O SOUL A2O LITE",
       "category": "official",
       "start": "2026-10-12T18:00:00+09:00",
@@ -15,6 +16,7 @@
     },
     {
       "id": "neon-release",
+      "published": true,
       "title": "Debut digital single “NEON” released",
       "category": "release",
       "start": "2026-10-13T18:00:00+09:00",
@@ -28,6 +30,7 @@
     },
     {
       "id": "mcountdown-debut-stage",
+      "published": true,
       "title": "Music show debut stage — M Countdown",
       "category": "musicshow",
       "start": "2026-10-15T18:00:00+09:00",
@@ -36,6 +39,62 @@
       "important": false,
       "location": "Mnet",
       "description": "First music show stage of “NEON”. Air time to confirm.",
+      "link": "",
+      "members": []
+    },
+    {
+      "id": "year-end-stage-26",
+      "published": true,
+      "title": "SBS Gayo Daejeon 2026",
+      "category": "performance",
+      "start": "2026-12-25T16:30:00+09:00",
+      "end": "",
+      "all_day": false,
+      "important": false,
+      "location": "",
+      "description": "",
+      "link": "",
+      "members": []
+    },
+    {
+      "id": "year-end-stage-26",
+      "published": true,
+      "title": "2026 MBC Gayo Daejejeon",
+      "category": "performance",
+      "start": "2026-12-31T20:50:00+09:00",
+      "end": "",
+      "all_day": false,
+      "important": false,
+      "location": "",
+      "description": "",
+      "link": "",
+      "members": []
+    },
+    {
+      "id": "award-show",
+      "published": true,
+      "title": "41st Golden Disc Awards",
+      "category": "official",
+      "start": "2021-01-10T20:00:00+09:00",
+      "end": "",
+      "all_day": false,
+      "important": false,
+      "location": "",
+      "description": "",
+      "link": "",
+      "members": []
+    },
+    {
+      "id": "award-show",
+      "published": true,
+      "title": "D-Awards 2027 in Incheon Namdong",
+      "category": "official",
+      "start": "2027-01-16",
+      "end": "",
+      "all_day": true,
+      "important": false,
+      "location": "",
+      "description": "",
       "link": "",
       "members": []
     }
