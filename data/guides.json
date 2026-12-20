@@ -1,134 +1,161 @@
 {
- "categories": [
-  {
-   "id": "how-to-support",
-   "section": "support",
-   "title": "How to support A2O LITE",
-   "description": "Where to start and what helps the most."
-  },
-  {
-   "id": "musicshow-voting",
-   "section": "support",
-   "title": "Music show voting",
-   "description": "How to vote for A2O LITE on each music show."
-  },
-  {
-   "id": "voting-apps",
-   "section": "support",
-   "title": "Voting apps",
-   "description": "Set up and use the main voting apps."
-  },
-  {
-   "id": "comeback",
-   "section": "support",
-   "title": "Comeback support",
-   "description": "What to prepare before and during a new release."
-  },
-  {
-   "id": "musicshows",
-   "section": "support",
-   "title": "How music shows work",
-   "description": "Weekly shows, wins and encores."
-  },
-  {
-   "id": "points",
-   "section": "support",
-   "title": "Point systems",
-   "description": "How each show calculates its winner."
-  },
-  {
-   "id": "fan-projects",
-   "section": "support",
-   "title": "Fan projects",
-   "description": "Join or organise fan projects."
-  },
-  {
-   "id": "albums",
-   "section": "support",
-   "title": "Album support",
-   "description": "Buying albums from stores that count."
-  },
-  {
-   "id": "spotify",
-   "section": "streaming",
-   "title": "Spotify",
-   "description": "How to stream well on Spotify."
-  },
-  {
-   "id": "platforms",
-   "section": "streaming",
-   "title": "Listening on each platform",
-   "description": "Melon, Apple Music, YouTube Music and more."
-  },
-  {
-   "id": "youtube",
-   "section": "streaming",
-   "title": "YouTube MVs",
-   "description": "How to watch MVs so views count."
-  },
-  {
-   "id": "playlists",
-   "section": "streaming",
-   "title": "Playlists",
-   "description": "Build and use streaming playlists."
-  },
-  {
-   "id": "new-release",
-   "section": "streaming",
-   "title": "New release support",
-   "description": "The first 24 hours and first week."
-  },
-  {
-   "id": "good-practices",
-   "section": "streaming",
-   "title": "Good practices",
-   "description": "Streaming within the platforms' rules."
-  },
-  {
-   "id": "mistakes",
-   "section": "streaming",
-   "title": "Mistakes to avoid",
-   "description": "What gets streams filtered out."
-  },
-  {
-   "id": "site",
-   "section": "site",
-   "title": "About this site",
-   "description": "How LITE Tracker works."
-  }
- ],
- "guides": [
-  {
-   "slug": "how-to-use-lite-tracker",
-   "title": "How to use LITE Tracker",
-   "category": "site",
-   "intro": "A quick tour of the site and what each section is for.",
-   "cover": "",
-   "updated": "2026-12-20",
-   "published": true,
-   "steps": [
+  "categories": [
     {
-     "title": "Check your Fan To-Do every day",
-     "text": "The Fan To-Do lists votes and streaming goals. Tick a task when it's done: your progress is saved on your device. Daily tasks reset at midnight Korean time, weekly tasks every Monday.",
-     "image": ""
+      "id": "how-to-support",
+      "section": "support",
+      "title": "How to support A2O LITE",
+      "description": "Where to start and what helps the most."
     },
     {
-     "title": "Follow the calendar",
-     "text": "The calendar shows every activity, colour-coded by type. Switch between your local time and Korean time (KST) at the top, and tap an event for details.",
-     "image": ""
+      "id": "musicshow-voting",
+      "section": "support",
+      "title": "Music show voting",
+      "description": "How to vote for A2O LITE on each music show."
     },
     {
-     "title": "Explore the members",
-     "text": "Swipe the member carousel on the home page and tap a member to open her profile: overview, photos, fancams, videos, posts and photocards.",
-     "image": ""
+      "id": "voting-apps",
+      "section": "support",
+      "title": "Voting apps",
+      "description": "Set up and use the main voting apps."
     },
     {
-     "title": "Watch and filter videos",
-     "text": "The Videos section gathers official videos, music show stages and fancams. Filter by member, category or date.",
-     "image": ""
+      "id": "comeback",
+      "section": "support",
+      "title": "Comeback support",
+      "description": "What to prepare before and during a new release."
+    },
+    {
+      "id": "musicshows",
+      "section": "support",
+      "title": "How music shows work",
+      "description": "Weekly shows, wins and encores."
+    },
+    {
+      "id": "points",
+      "section": "support",
+      "title": "Point systems",
+      "description": "How each show calculates its winner."
+    },
+    {
+      "id": "fan-projects",
+      "section": "support",
+      "title": "Fan projects",
+      "description": "Join or organise fan projects."
+    },
+    {
+      "id": "albums",
+      "section": "support",
+      "title": "Album support",
+      "description": "Buying albums from stores that count."
+    },
+    {
+      "id": "spotify",
+      "section": "streaming",
+      "title": "Spotify",
+      "description": "How to stream well on Spotify."
+    },
+    {
+      "id": "platforms",
+      "section": "streaming",
+      "title": "Listening on each platform",
+      "description": "Melon, Apple Music, YouTube Music and more."
+    },
+    {
+      "id": "youtube",
+      "section": "streaming",
+      "title": "YouTube MVs",
+      "description": "How to watch MVs so views count."
+    },
+    {
+      "id": "playlists",
+      "section": "streaming",
+      "title": "Playlists",
+      "description": "Build and use streaming playlists."
+    },
+    {
+      "id": "new-release",
+      "section": "streaming",
+      "title": "New release support",
+      "description": "The first 24 hours and first week."
+    },
+    {
+      "id": "good-practices",
+      "section": "streaming",
+      "title": "Good practices",
+      "description": "Streaming within the platforms' rules."
+    },
+    {
+      "id": "mistakes",
+      "section": "streaming",
+      "title": "Mistakes to avoid",
+      "description": "What gets streams filtered out."
+    },
+    {
+      "id": "site",
+      "section": "site",
+      "title": "About this site",
+      "description": "How LITE Tracker works."
     }
-   ],
-   "links": []
-  }
- ]
+  ],
+  "guides": [
+    {
+      "slug": "how-to-use-lite-tracker",
+      "title": "How to use LITE Tracker",
+      "category": "site",
+      "intro": "A quick tour of the site and what each section is for.",
+      "cover": "",
+      "updated": "2026-12-20",
+      "published": true,
+      "steps": [
+        {
+          "title": "Check your Fan To-Do every day",
+          "text": "The Fan To-Do lists votes and streaming goals. Tick a task when it's done: your progress is saved on your device. Daily tasks reset at midnight Korean time, weekly tasks every Monday.",
+          "image": ""
+        },
+        {
+          "title": "Follow the calendar",
+          "text": "The calendar shows every activity, colour-coded by type. Switch between your local time and Korean time (KST) at the top, and tap an event for details.",
+          "image": ""
+        },
+        {
+          "title": "Explore the members",
+          "text": "Swipe the member carousel on the home page and tap a member to open her profile: overview, photos, fancams, videos, posts and photocards.",
+          "image": ""
+        },
+        {
+          "title": "Watch and filter videos",
+          "text": "The Videos section gathers official videos, music show stages and fancams. Filter by member, category or date.",
+          "image": ""
+        },
+        {
+          "title": "Use it like an app",
+          "text": "Add it to your Homescreen through shortcuts",
+          "image": ""
+        }
+      ],
+      "links": []
+    },
+    {
+      "slug": "how-to-stream",
+      "title": "How to efficiently stream",
+      "category": "playlists",
+      "intro": "Before adding, clear your play queue and turn on 'allow duplicate songs' in settings\nRepeat all on, shuffle off\nLog in with a streaming pass, and keep the sound on (not muted or at 0), even if quiet\nTap the heart (like) on every song\nIf you have passes on several music sites, stream on each — family and friends' accounts help a lot too (the number of listeners matters)\nGlobal fans: use Spotify, Apple Music or YouTube Music — they don't count toward Korean charts but do count for global charts",
+      "cover": "/assets/uploads/pasted-image-1797782917346.png",
+      "updated": "2026-12-20",
+      "published": true,
+      "steps": [
+        {
+          "title": "n/a",
+          "text": "n/a",
+          "image": ""
+        }
+      ],
+      "links": [
+        {
+          "label": "SOULITE focused Playlist",
+          "url": "https://open.spotify.com/playlist/7JdQ1e7dCmXOfO4Rg5yVqY"
+        }
+      ]
+    }
+  ]
 }
