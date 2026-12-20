@@ -58,7 +58,7 @@ function classify(title, seconds, chType, memberIds) {
 const membersIn = title => memberRes.filter(m => m.re.test(title)).map(m => m.id);
 function toVideo(v, chType, extra = {}) {
   const title = decode(v.snippet.title), sec = isoDur(v.contentDetails?.duration), mem = extra.members || membersIn(title);
-  return { id: v.id, title, published: v.snippet.publishedAt, channel: v.snippet.channelTitle, channel_type: chType,
+  return { id: v.id, title, published: v.snippet.publishedAt, channel: v.snippet.channelTitle, channel_id: v.snippet.channelId || '', channel_type: chType,
     thumb: v.snippet.thumbnails?.high?.url || v.snippet.thumbnails?.medium?.url || '', seconds: sec,
     views: +v.statistics?.viewCount || 0, members: mem, category: extra.category || classify(title, sec, chType, mem) };
 }
@@ -73,45 +73,55 @@ async function channelVideoIds(ch, pages) {
     pl.items.forEach(x => ids.push(x.contentDetails.videoId));
     if (!(pageToken = pl.nextPageToken)) break;
   }
-  return ids;
+  return { ids, channelId: r.items[0].id };
 }
 
 async function updateVideos() {
   if (!KEY) { log('No YT_API_KEY secret: YouTube skipped.'); return prev.videos; }
-  const map = new Map(prev.videos.map(v => [v.id, v]));
-  for (const ch of (site.youtube?.channels || []).filter(c => c.handle || c.channel_id)) {
+  // Fancam mode (Site settings > YouTube auto-import): "channels" (default) = only the channels listed in admin,
+  // "all" = search all of YouTube, "off" = no fancam search.
+  const mode = site.youtube?.fancam_search || 'channels';
+  const listed = (site.youtube?.channels || []).filter(c => c.handle || c.channel_id);
+  const allowed = new Set(), manualIds = new Set(manual.map(m => ytId(m.url)).filter(Boolean));
+  listed.forEach(c => c.channel_id && allowed.add(c.channel_id));
+  const map = new Map();
+  for (const ch of listed) {
     try {
       const official = ch.type === 'official';
-      const ids = await channelVideoIds(ch, official ? 6 : 1); // official: up to 300 videos, others: latest 50
+      const { ids, channelId } = await channelVideoIds(ch, official ? 6 : 1); // official: up to 300 videos, others: latest 50
+      allowed.add(channelId); ch._id = channelId;
       const det = await details(ids);
       let n = 0;
-      Object.values(det).forEach(v => { if (official || groupRe.test(v.snippet.title)) { map.set(v.id, { ...map.get(v.id), ...toVideo(v, ch.type) }); n++; } });
+      Object.values(det).forEach(v => { if (official || groupRe.test(v.snippet.title)) { map.set(v.id, toVideo(v, ch.type)); n++; } });
       log(`${ch.label}: ${n} videos kept`);
     } catch (e) { log('Channel failed:', e.message); }
   }
+  // keep previous videos only if they come from a listed channel (or were added by hand); old results from a YouTube-wide search are removed
+  prev.videos.forEach(v => { if (map.has(v.id)) return;
+    if (manualIds.has(v.id) || mode === 'all' || (v.channel_type !== 'search' && (!v.channel_id || allowed.has(v.channel_id)))) map.set(v.id, v); });
   // fancams (search costs 100 units per call: only every N hours)
-  if (hour % (site.youtube?.fancam_every_hours || 6) === 0) {
+  if (mode !== 'off' && hour % (site.youtube?.fancam_every_hours || 6) === 0) {
     const since = new Date(Date.now() - (site.youtube?.fancam_days || 30) * 864e5).toISOString();
     const term = site.group?.search_terms?.[0] || 'A2O LITE';
     const found = new Map();
-    for (const m of members) {
+    // "channels": search each listed channel (not only its latest 50 uploads) for the group name, so older stages and fancams are found too
+    const scopes = mode === 'all' ? [null] : listed.filter(c => c._id && c.type !== 'official').map(c => c._id);
+    const typeOf = Object.fromEntries(listed.map(c => [c._id, c.type]));
+    for (const scope of scopes) {
       try {
-        const r = await yt('search', { part: 'snippet', type: 'video', order: 'date', maxResults: 15, publishedAfter: since, q: `${term} ${m.stage_name} fancam` });
-        r.items.filter(i => groupRe.test(decode(i.snippet.title)) && membersIn(decode(i.snippet.title)).includes(m.id)).forEach(i => found.set(i.id.videoId, [m.id]));
-      } catch (e) { log('Fancam search failed', m.id, e.message); }
+        const r = await yt('search', { part: 'snippet', type: 'video', order: 'date', maxResults: 50, publishedAfter: since, q: scope ? term : `${term} fancam`, ...(scope && { channelId: scope }) });
+        r.items.filter(i => groupRe.test(decode(i.snippet.title))).forEach(i => found.set(i.id.videoId, membersIn(decode(i.snippet.title))));
+      } catch (e) { log('Fancam search failed', scope || 'all', e.message); }
     }
-    try {
-      const r = await yt('search', { part: 'snippet', type: 'video', order: 'date', maxResults: 15, publishedAfter: since, q: `${term} fancam` });
-      r.items.filter(i => groupRe.test(decode(i.snippet.title))).forEach(i => { if (!found.has(i.id.videoId)) found.set(i.id.videoId, null); });
-    } catch (e) { log('Group fancam search failed', e.message); }
     const det = await details([...found.keys()]);
     Object.values(det).forEach(v => {
-      const mem = found.get(v.id) || membersIn(decode(v.snippet.title));
-      const vid = toVideo(v, 'search', { members: mem });
-      if (!['fancam', 'groupcam'].includes(vid.category)) vid.category = mem.length === 1 ? 'fancam' : 'groupcam';
+      if (mode !== 'all' && !allowed.has(v.snippet.channelId)) return;
+      const mem = found.get(v.id) || [];
+      const vid = toVideo(v, mode === 'all' ? 'search' : typeOf[v.snippet.channelId] || 'media', mode === 'all' ? { members: mem } : {});
+      if (mode === 'all' && !['fancam', 'groupcam'].includes(vid.category)) return;
       map.set(v.id, vid);
     });
-    log('Fancams found:', found.size);
+    log(`Channel search (${mode}):`, found.size, 'results');
   }
   // videos added by link in the admin space: fill title / channel / date / thumbnail
   const missing = manual.map(m => ytId(m.url)).filter(id => id && !map.has(id));
