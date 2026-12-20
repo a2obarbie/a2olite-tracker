@@ -156,6 +156,23 @@
           "url": "https://open.spotify.com/playlist/7JdQ1e7dCmXOfO4Rg5yVqY"
         }
       ]
+    },
+    {
+      "slug": "support-lite",
+      "title": "How to Start Supporting A2O LITE",
+      "category": "how-to-support",
+      "intro": "Guide for New Fans",
+      "cover": "",
+      "updated": "2026-12-20",
+      "published": false,
+      "steps": [
+        {
+          "title": "For New Fans",
+          "text": "Stream \"NEON\" all the way through: Play the full track from start to finish on Spotify, Apple Music, or YouTube Music (or Melon, Genie, and Bugs if you have an account). Save it to your library, keep the volume on instead of muting, and mix it into playlists rather than looping it on its own.\n\nLearn the 9 members' names: From oldest to youngest, they are Young (2008), Himeki (2009), Vora (2010), Xili (2010), Rada (2011), Merci (2011), Ayune (2013), Oa (2013), and Aijing (2013).\n\nWatch the \"NEON\" MV on YouTube: Search for the official \"NEON\" music video and watch it cleanly from start to finish. Leave a like and a nice comment, then watch their debut showcase, music show stages, and fancams to match each face to a name.\n\nFollow them on their socials: Turn on notifications so you don't miss updates on Instagram (@a2o.lite), X/Twitter (@A2O_LITE), TikTok (@a2o.lite), YouTube (@A2OLITE and @A2OWORLD), Weibo (@A2O_LITE), Douyin (A2O LITE, ID 82810943896), and Bilibili (A2O LITE).",
+          "image": ""
+        }
+      ],
+      "links": []
     }
   ]
 }
