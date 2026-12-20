@@ -13,7 +13,7 @@
       "에이투오라이트"
     ]
   },
-  "hero_image": "/assets/uploads/pasted-image-1797743390304.png",
+  "hero_image": "/assets/uploads/pasted-image-1797746651812.png",
   "hero_credit": "",
   "socials": [
     {
@@ -89,7 +89,7 @@
       }
     ],
     "fancam_every_hours": 6,
-    "fancam_days": 30
+    "fancam_days": 100
   },
   "feeds": [],
   "home": {
