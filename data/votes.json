@@ -37,7 +37,9 @@
       "daily": true,
       "votes_allowed": "",
       "priority": "high",
-      "instructions": [],
+      "instructions": [
+        "For the Golden Disc CHOEAEDOL Most Popular Artist Award and Golden Disc CHOEAEDOL Rookie Popular Artist Award, daily heart-vote rankings earn points that are added up across the voting period. First place earns as many points as there are nominees in the category. Each following rank earns one point less, down to one point for last place."
+      ],
       "vote_url": "https://www.choeaedol.com/",
       "download_url": "https://www.choeaedol.com/",
       "app_store_url": "",
