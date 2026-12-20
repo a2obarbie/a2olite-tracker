@@ -14,10 +14,17 @@ export function listPage() {
           <a class="card hover row" href="#member-${esc(m.id)}" style="--c:${esc(m.color)};flex-wrap:nowrap">
             <div class="avatar">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '' })}</div>
             <div><b style="font-size:1.05rem">${esc(m.stage_name)}${heart(m.id)}</b>${m.native_name ? ` <span class="mute small">${esc(m.native_name)}</span>` : ''}
-              <div class="small mute">${[m.position_confirmed && m.position ? m.position : '', m.nationality, m.birthday ? 'Born ' + m.birthday.slice(0, 4) : ''].filter(Boolean).map(esc).join(' · ')}</div>
+              <div class="small mute">${[m.position_confirmed && m.position ? m.position : '', m.nationality, ageOf(m) != null ? ageOf(m) + ' years old' : ''].filter(Boolean).map(esc).join(' · ')}</div>
               <span class="small" style="color:${esc(m.color)};font-weight:700">View profile →</span></div></a>`).join('')}</div></section>`,
     mount: root => mountCarousel(root.querySelector('.carousel')),
   };
+}
+
+// International age, computed from the birth date (Korean date), so it updates by itself every birthday.
+export function ageOf(m) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(m.birthday || '')) return null;
+  const [y, mo, d] = todayKey(KST).split('-').map(Number), [by, bm, bd] = m.birthday.split('-').map(Number);
+  return y - by - ((mo < bm || (mo === bm && d < bd)) ? 1 : 0);
 }
 
 const TABS = [['overview', 'Overview'], ['photos', 'Photos'], ['fancams', 'Fancams'], ['videos', 'Videos'], ['posts', 'Posts'], ['photocards', 'Photocards']];
@@ -43,7 +50,7 @@ export function memberPage(id) {
         <div><p class="kicker" style="color:${esc(m.color)}">A2O LITE</p>
           <button class="btn ${getBias() === m.id ? '' : 'ghost'} sm" id="setBias" style="margin-bottom:14px">${getBias() === m.id ? '♥ Your bias' : '♡ Set as my bias'}</button>
           <h1>${esc(m.stage_name)}<small>${m.native_name ? esc(m.native_name) + ' · ' : ''}${m.full_name ? esc(m.full_name) : 'Full name: ' + toAdd()}</small></h1>
-          <div class="facts">${fact('Birth date', m.birthday ? esc(fmtKey(m.birthday, { day: 'numeric', month: 'long', year: 'numeric' })) : '')}
+          <div class="facts">${fact('Birth date · Age', m.birthday ? `${esc(fmtKey(m.birthday, { day: 'numeric', month: 'long', year: 'numeric' }))}${ageOf(m) != null ? `<span class="small mute" style="display:block">${ageOf(m)} years old</span>` : ''}` : '')}
             ${fact('Nationality', esc(m.nationality))}
             ${fact('Position', m.position_confirmed && m.position ? esc(m.position) : '<span class="mute">Not officially confirmed</span>')}
             ${fact('Next birthday', bdNext ? `<span class="cd">${diffDays(todayKey(KST), bdNext) === 0 ? 'Today!' : 'D-' + diffDays(todayKey(KST), bdNext)}</span>` : '')}</div>
@@ -60,7 +67,7 @@ export function memberPage(id) {
         overview: () => `<div class="grid split">
           <div class="card"><h2 style="margin-bottom:6px">Profile</h2><dl class="info-table" style="margin:0">
             ${[['Stage name', esc(m.stage_name)], ['Native name', esc(m.native_name)], ['Full name', esc(m.full_name)],
-              ['Birth date', m.birthday ? esc(fmtKey(m.birthday, { day: 'numeric', month: 'long', year: 'numeric' })) : ''], ['Nationality', esc(m.nationality)],
+              ['Birth date', m.birthday ? esc(fmtKey(m.birthday, { day: 'numeric', month: 'long', year: 'numeric' })) : ''], ['Age', ageOf(m) != null ? `${ageOf(m)} years old` : ''], ['Nationality', esc(m.nationality)],
               ['Position', m.position_confirmed && m.position ? esc(m.position) : '<span class="mute">Not officially confirmed</span>']]
               .map(([k, v]) => `<div class="info-row"><dt>${k}</dt><dd>${v || toAdd()}</dd></div>`).join('')}</dl></div>
           <div class="card"><h2 style="margin-bottom:12px">Signature</h2>${asset(m.signature) ? `<div class="signature"><img src="${esc(asset(m.signature))}" alt="${esc(m.stage_name)} signature"></div>` : `<div style="aspect-ratio:2/1;border-radius:14px;overflow:hidden">${photo('', '', { color: m.color, note: 'Signature to add' })}</div>`}</div>
