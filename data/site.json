@@ -92,6 +92,18 @@
         "handle": "@idolradio",
         "channel_id": "",
         "type": "media"
+      },
+      {
+        "label": "SBSKPOP ZOOM",
+        "handle": "@SBSKPOP_ZOOM",
+        "channel_id": "",
+        "type": "musicshow"
+      },
+      {
+        "label": "M2",
+        "handle": "@MnetM2",
+        "channel_id": "",
+        "type": "musicshow"
       }
     ],
     "fancam_every_hours": 6,
