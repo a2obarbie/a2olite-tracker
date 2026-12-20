@@ -1,6 +1,22 @@
 {
   "tasks": [
     {
+      "id": "vote-awards",
+      "active": true,
+      "title": "Check Voting Section",
+      "category": "award_vote",
+      "platform": "other",
+      "logo": "",
+      "frequency": "daily",
+      "priority": "high",
+      "order": 1,
+      "description": "",
+      "instructions": [],
+      "deadline": "",
+      "link": "",
+      "button_label": ""
+    },
+    {
       "id": "stream-neon-melon",
       "active": true,
       "title": "Stream “NEON” on Melon",
