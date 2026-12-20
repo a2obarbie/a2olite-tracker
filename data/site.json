@@ -50,6 +50,42 @@
         "handle": "",
         "channel_id": "UCn-SYb1TUz-1itK_uz4imUA",
         "type": "company"
+      },
+      {
+        "label": "KBSKpop",
+        "handle": "@KBSKpop",
+        "channel_id": "",
+        "type": "musicshow"
+      },
+      {
+        "label": "Mnet",
+        "handle": "@Mnet",
+        "channel_id": "",
+        "type": "musicshow"
+      },
+      {
+        "label": "The Show",
+        "handle": "@thekpop",
+        "channel_id": "",
+        "type": "musicshow"
+      },
+      {
+        "label": "M2",
+        "handle": "@MnetM2",
+        "channel_id": "",
+        "type": "musicshow"
+      },
+      {
+        "label": "SBSKPOP X INKIGAYO",
+        "handle": "@SBSKPOP",
+        "channel_id": "",
+        "type": "musicshow"
+      },
+      {
+        "label": "ALL THE K-POP",
+        "handle": "@allthekpop",
+        "channel_id": "",
+        "type": "musicshow"
       }
     ],
     "fancam_every_hours": 6,
@@ -59,7 +95,7 @@
   "home": {
     "alert_bar": true,
     "show_on_this_day": true,
-    "featured_video": ""
+    "featured_video": "https://www.youtube.com/watch?v=D968qfUZMUE"
   },
   "analytics": {
     "endpoint": "",
