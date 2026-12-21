@@ -1,6 +1,32 @@
 {
  "videos": [
   {
+   "id": "k9mS2Rm-rUg",
+   "title": "Jingle All the Way 🔔",
+   "published": "2026-12-21T08:30:12Z",
+   "channel": "A2O LITE",
+   "channel_id": "UCw98hcIDLRffhOC1_ttd4Zg",
+   "channel_type": "official",
+   "thumb": "https://i.ytimg.com/vi/k9mS2Rm-rUg/hqdefault.jpg",
+   "seconds": 21,
+   "views": 6378,
+   "members": [],
+   "category": "shorts"
+  },
+  {
+   "id": "Lp3tb5kAAm4",
+   "title": "Holiday Groove 🎄",
+   "published": "2026-12-21T08:00:17Z",
+   "channel": "A2O LITE",
+   "channel_id": "UCw98hcIDLRffhOC1_ttd4Zg",
+   "channel_type": "official",
+   "thumb": "https://i.ytimg.com/vi/Lp3tb5kAAm4/hqdefault.jpg",
+   "seconds": 17,
+   "views": 8686,
+   "members": [],
+   "category": "shorts"
+  },
+  {
    "id": "J8FmjROLVrA",
    "title": "LITE에게 찾아온 루돌프 드론 🦌🎄",
    "published": "2026-12-21T07:10:47Z",
@@ -9,7 +35,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/J8FmjROLVrA/hqdefault.jpg",
    "seconds": 45,
-   "views": 634,
+   "views": 15761,
    "members": [],
    "category": "shorts"
   },
@@ -22,7 +48,7 @@
    "channel_type": "musicshow",
    "thumb": "https://i.ytimg.com/vi/8nkZpEJ265U/hqdefault.jpg",
    "seconds": 3375,
-   "views": 5322,
+   "views": 5541,
    "members": [],
    "category": "musicshow"
   },
@@ -35,7 +61,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/TqH-ic9VKX8/hqdefault.jpg",
    "seconds": 49,
-   "views": 475790,
+   "views": 479363,
    "members": [],
    "category": "shorts"
   },
@@ -48,7 +74,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/JFnT6WYRIF4/hqdefault.jpg",
    "seconds": 13,
-   "views": 762719,
+   "views": 775578,
    "members": [],
    "category": "shorts"
   },
@@ -61,7 +87,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/K8iy8_kJRLg/hqdefault.jpg",
    "seconds": 8,
-   "views": 115744,
+   "views": 116579,
    "members": [],
    "category": "shorts"
   },
@@ -74,7 +100,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/ci1l3oYoT_M/hqdefault.jpg",
    "seconds": 20,
-   "views": 229863,
+   "views": 231536,
    "members": [
     "vora",
     "xili",
@@ -117,7 +143,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/iRR2Kw-p-So/hqdefault.jpg",
    "seconds": 24,
-   "views": 294809,
+   "views": 296044,
    "members": [],
    "category": "shorts"
   },
@@ -130,7 +156,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/egpOWzNwCOc/hqdefault.jpg",
    "seconds": 446,
-   "views": 837570,
+   "views": 838238,
    "members": [],
    "category": "entertainment"
   },
@@ -143,7 +169,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/2u9jH92J7uQ/hqdefault.jpg",
    "seconds": 763,
-   "views": 2817780,
+   "views": 2819666,
    "members": [],
    "category": "entertainment"
   },
@@ -156,7 +182,7 @@
    "channel_type": "company",
    "thumb": "https://i.ytimg.com/vi/G_ej20-QWng/hqdefault.jpg",
    "seconds": 233,
-   "views": 5879069,
+   "views": 5882005,
    "members": [],
    "category": "mv"
   },
@@ -182,7 +208,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/_h0M0VuPDbY/hqdefault.jpg",
    "seconds": 20,
-   "views": 2077518,
+   "views": 2078795,
    "members": [
     "xili"
    ],
@@ -210,7 +236,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/JIGv271tWRE/hqdefault.jpg",
    "seconds": 22,
-   "views": 967845,
+   "views": 968460,
    "members": [],
    "category": "shorts"
   },
@@ -421,7 +447,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/3cc1aMF-kgo/hqdefault.jpg",
    "seconds": 22,
-   "views": 1737818,
+   "views": 1739068,
    "members": [],
    "category": "shorts"
   },
@@ -492,7 +518,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/F3DAAY9gObI/hqdefault.jpg",
    "seconds": 18,
-   "views": 695749,
+   "views": 696069,
    "members": [],
    "category": "shorts"
   },
@@ -505,7 +531,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/uTb6Gyaqisw/hqdefault.jpg",
    "seconds": 14,
-   "views": 730071,
+   "views": 730545,
    "members": [
     "Young"
    ],
@@ -669,7 +695,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/9PS-bSW9wOM/hqdefault.jpg",
    "seconds": 26,
-   "views": 1305996,
+   "views": 1306470,
    "members": [],
    "category": "shorts"
   },
@@ -695,7 +721,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/GrIuGMVXVM4/hqdefault.jpg",
    "seconds": 18,
-   "views": 495278,
+   "views": 495532,
    "members": [],
    "category": "shorts"
   },
@@ -1755,7 +1781,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/ICppHlRpKHE/hqdefault.jpg",
    "seconds": 23,
-   "views": 667371,
+   "views": 667715,
    "members": [],
    "category": "shorts"
   },
@@ -1768,7 +1794,7 @@
    "channel_type": "company",
    "thumb": "https://i.ytimg.com/vi/D968qfUZMUE/hqdefault.jpg",
    "seconds": 223,
-   "views": 74396882,
+   "views": 74428660,
    "members": [],
    "category": "mv"
   },
@@ -1781,7 +1807,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/w-Vzywge1TA/hqdefault.jpg",
    "seconds": 21,
-   "views": 324594,
+   "views": 324697,
    "members": [
     "ayune"
    ],
@@ -1796,7 +1822,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/yRmfAtSG4zA/hqdefault.jpg",
    "seconds": 44,
-   "views": 349495,
+   "views": 349571,
    "members": [
     "xili",
     "aijing"
@@ -1812,7 +1838,7 @@
    "channel_type": "official",
    "thumb": "https://i.ytimg.com/vi/eZkg_YyCcUs/hqdefault.jpg",
    "seconds": 33,
-   "views": 277595,
+   "views": 277703,
    "members": [
     "oa"
    ],
@@ -1843,7 +1869,7 @@
    "channel_type": "company",
    "thumb": "https://i.ytimg.com/vi/fdQw9DapCWI/hqdefault.jpg",
    "seconds": 21,
-   "views": 150468,
+   "views": 150471,
    "members": [
     "ayune"
    ],
@@ -1858,7 +1884,7 @@
    "channel_type": "company",
    "thumb": "https://i.ytimg.com/vi/iXQsuYOyvos/hqdefault.jpg",
    "seconds": 33,
-   "views": 229493,
+   "views": 229497,
    "members": [
     "oa"
    ],
