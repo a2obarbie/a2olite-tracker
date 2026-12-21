@@ -59,7 +59,7 @@
       "app_id": "other",
       "vote_type": "Final Round",
       "opens": "2026-12-09T11:00:00+09:00",
-      "closes": "2026-12-22T04:00:00+09:00",
+      "closes": "2026-12-22T20:00:00+09:00",
       "daily": true,
       "votes_allowed": "",
       "priority": "high",
