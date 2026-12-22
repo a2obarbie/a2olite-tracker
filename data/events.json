@@ -111,6 +111,20 @@
       "description": "",
       "link": "",
       "members": []
+    },
+    {
+      "id": "d-awards-27",
+      "published": true,
+      "title": "D-Awards 2027",
+      "category": "official",
+      "start": "2027-01-16T16:00:00+09:00",
+      "end": "2027-01-16T19:00:00+09:00",
+      "all_day": false,
+      "important": false,
+      "location": "",
+      "description": "",
+      "link": "",
+      "members": []
     }
   ]
 }
