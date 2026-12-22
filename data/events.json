@@ -97,6 +97,20 @@
       "description": "",
       "link": "",
       "members": []
+    },
+    {
+      "id": "mbc-year-end-26",
+      "published": true,
+      "title": "MBC Entertainment Awards",
+      "category": "performance",
+      "start": "2026-12-29T20:50:00+09:00",
+      "end": "",
+      "all_day": false,
+      "important": false,
+      "location": "",
+      "description": "",
+      "link": "",
+      "members": []
     }
   ]
 }
