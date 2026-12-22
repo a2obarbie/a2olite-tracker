@@ -71,6 +71,28 @@
       "app_store_url": "",
       "google_play_url": "",
       "guide": ""
+    },
+    {
+      "id": "m-pick-26",
+      "published": true,
+      "type": "award",
+      "show": "Annual MPick 2026",
+      "title": "Rookie-New Female Artist",
+      "logo": "",
+      "app": "Muniverse",
+      "app_id": "",
+      "vote_type": "Final",
+      "opens": "2026-12-21T17:00:00+09:00",
+      "closes": "2026-12-28T17:00:00+09:00",
+      "daily": true,
+      "votes_allowed": "",
+      "priority": "high",
+      "instructions": [],
+      "vote_url": "muniverse.io/votes",
+      "download_url": "muniverse.io/votes",
+      "app_store_url": "",
+      "google_play_url": "",
+      "guide": ""
     }
   ],
   "shows": [
