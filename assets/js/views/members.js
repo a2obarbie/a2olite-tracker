@@ -48,7 +48,6 @@ export function memberPage(id) {
       <section class="mhero" style="--c:${esc(m.color)};margin-top:12px">
         <div class="mhero-photo">${photo(m.cover || m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: 'Main photo to add' })}</div>
         <div><p class="kicker" style="color:${esc(m.color)}">A2O LITE</p>
-          <button class="btn ${getBias() === m.id ? '' : 'ghost'} sm" id="setBias" style="margin-bottom:14px">${getBias() === m.id ? '♥ Your bias' : '♡ Set as my bias'}</button>
           <h1>${esc(m.stage_name)}<small>${m.native_name ? esc(m.native_name) + ' · ' : ''}${m.full_name ? esc(m.full_name) : 'Full name: ' + toAdd()}</small></h1>
           <div class="facts">${fact('Birth date · Age', m.birthday ? `${esc(fmtKey(m.birthday, { day: 'numeric', month: 'long', year: 'numeric' }))}${ageOf(m) != null ? `<span class="small mute" style="display:block">${ageOf(m)} years old</span>` : ''}` : '')}
             ${fact('Nationality', esc(m.nationality))}
@@ -99,7 +98,6 @@ export function memberPage(id) {
         openModal(`<div class="lightbox"><img src="${esc(asset(item.image))}" alt=""></div><p class="small mute" style="margin-top:10px">${esc(item.caption || item.name || '')}${item.source ? ' · Source: ' + esc(item.source) : ''}</p>`, { wide: true });
       });
       bindVideoClicks(panel);
-      root.querySelector('#setBias').onclick = () => setBias(getBias() === m.id ? '' : m.id);
       show('overview');
     },
   };

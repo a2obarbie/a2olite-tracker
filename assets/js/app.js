@@ -15,26 +15,25 @@ import { openSearch, closeSearch, openPanel, closePanel, updateBadges, biasButto
 
 // Routes use plain #names (e.g. #member-young, #videos-fancam) so links work everywhere.
 const ROUTES = {
-  home: home.page, notices: support.noticesPage, members: members.listPage, member: members.memberPage,
+  home: home.page, notices: support.noticesPage, updates: support.updatesPage, members: members.listPage, member: members.memberPage,
   support: support.overviewPage, todo: todo.page, voting: voting.page, status: status.page, streaming: streaming.page, goals: streaming.goalsPage,
   album: album.page, tips: support.tipsPage, cheer: support.cheerPage, fanevents: support.fanEventsPage,
   calendar: calendar.page, videos: videos.page, social: social.page, guides: guides.hubPage, guide: guides.guidePage,
 };
 
-// Side menu: sections and sub-sections
+// Side menu (same structure as the reference, without Community / Play)
 const MENU = () => [
   { id: 'home', label: 'Home', icon: ICON.home },
   { id: 'notices', label: 'Notices', icon: ICON.notices },
-  { id: 'members', label: 'Members', icon: ICON.members, kids: [['members', 'All members'], ...D.memberList.map(m => [`member-${m.id}`, m.stage_name])] },
-  { id: 'support', label: 'Support', icon: ICON.support, kids: [['support', 'Support overview'], ['todo', 'To-Do'], ['voting', 'Voting'], ['status', 'Status'], ['streaming', 'Streaming'],
-    ['goals', 'Streaming goals'], ['album', 'Album'], ['tips', 'Streaming tips'], ['cheer', 'Cheer guide'], ['fanevents', 'Fan events'], ['guides-support', 'Support guides'], ['guides-streaming', 'Streaming guides']] },
-  { id: 'calendar', label: 'Calendar', icon: ICON.calendar, kids: [['calendar', 'Calendar'], ['calendar-birthdays', 'Birthdays']] },
-  { id: 'videos', label: 'Videos', icon: ICON.videos, kids: [['videos', 'All videos'], ['videos-mv', 'Music videos'], ['videos-musicshow', 'Music show stages'], ['videos-performance', 'Performances'], ['videos-fancam', 'Fancams'], ['videos-shorts', 'Shorts']] },
-  { id: 'social', label: 'Social updates', icon: ICON.social },
-  { id: 'guides', label: 'Guides', icon: ICON.guides, kids: [['guides', 'All guides'], ['guides-support', 'Support guides'], ['guides-streaming', 'Streaming guides'], ['tips', 'Streaming tips'], ['guides-site', 'How to use the site']] },
+  { id: 'support', label: 'Support', icon: ICON.support },
+  { id: 'members', label: 'Members', icon: ICON.members },
+  { id: 'videos', label: 'Videos', icon: ICON.videos },
+  { id: 'guides', label: 'Guide', icon: ICON.guides },
+  { id: 'updates', label: 'Updates', icon: ICON.bell },
 ];
-const SUPPORT_ROUTES = ['support', 'todo', 'voting', 'status', 'streaming', 'goals', 'album', 'tips', 'cheer', 'fanevents'];
-const TABBAR = [['home', 'Home', ICON.home], ['support', 'Support', ICON.support], ['calendar', 'Calendar', ICON.calendar], ['videos', 'Videos', ICON.videos]];
+const SMALL_LINKS = [['guides-streaming', 'Streaming & vote guide', '📖'], ['social', 'Official posts', '🌐']];
+const SUPPORT_ROUTES = ['support', 'todo', 'voting', 'status', 'streaming', 'goals', 'album', 'tips', 'cheer', 'fanevents', 'calendar'];
+const TABBAR = [['home', 'Home', ICON.home], ['support', 'Support', ICON.support], ['videos', 'Videos', ICON.videos], ['members', 'Members', ICON.members]];
 
 const $main = document.getElementById('main');
 let cleanup = null, current = { name: 'home', arg: '' }, visitors = null;
@@ -67,52 +66,31 @@ function render(first = false, keepScroll = false) {
 
 // ---------------------------------------------------------------- side menu
 function activeIds() {
-  const id = routeId(current);
-  const group = MENU().find(g => g.id === current.name || (g.kids || []).some(k => k[0] === id))
-    || (SUPPORT_ROUTES.includes(current.name) ? MENU().find(g => g.id === 'support') : null)
-    || (current.name === 'member' ? MENU().find(g => g.id === 'members') : null)
-    || (current.name === 'guide' ? MENU().find(g => g.id === 'guides') : null);
-  let kid = id;
-  if (current.name === 'guide') { const g = (D.guides.guides || []).find(x => x.slug === current.arg); const c = (D.guides.categories || []).find(x => x.id === g?.category); kid = `guides-${c?.section || 'support'}`; }
-  return { group: group?.id, kid };
+  const n = current.name, id = routeId(current);
+  const group = SUPPORT_ROUTES.includes(n) ? 'support' : n === 'member' ? 'members' : n === 'guide' || n === 'guides' ? (id === 'guides-streaming' ? 'guides-streaming' : 'guides') : n === 'social' ? 'social' : n;
+  return { group, kid: id };
 }
 function drawSide() {
-  const { group, kid } = activeIds();
-  const open = new Set(store.get('side.open', ['support']));
-  if (group) open.add(group);
-  const b = member(store.get('bias', ''));
+  const { group } = activeIds();
   document.getElementById('side').innerHTML = `
     <div class="side-head"><a class="brand" href="#home" aria-label="LITE Tracker home"><span class="brand-mark"></span><span>LITE</span><em>Tracker</em></a>
       <button class="icon-btn collapse-btn" id="collapseBtn" aria-label="Collapse menu" title="Collapse menu">${ICON.collapse}</button>
       <button class="icon-btn close-btn" id="closeSide" aria-label="Close menu">${ICON.close}</button></div>
     <nav class="side-nav" aria-label="Sections">
-      ${MENU().map(g => {
-        const isActive = group === g.id, has = !!g.kids;
-        if (!has) return `<div class="side-group"><a class="side-link ${isActive ? 'active' : ''}" href="#${g.id}" title="${esc(g.label)}" ${isActive ? 'aria-current="page"' : ''}>${g.icon}<span class="lbl">${esc(g.label)}</span></a></div>`;
-        return `<div class="side-group ${open.has(g.id) ? 'expanded' : ''}" data-group="${g.id}">
-          <button class="side-link ${isActive ? 'parent-active' : ''}" data-toggle="${g.id}" aria-expanded="${open.has(g.id)}" title="${esc(g.label)}">${g.icon}<span class="lbl">${esc(g.label)}</span>${ICON.chev.replace('<svg', '<svg class="chev"')}</button>
-          <div class="side-sub"><div>${g.kids.map(([k, l]) => `<a href="#${k}" class="${kid === k ? 'active' : ''}" ${kid === k ? 'aria-current="page"' : ''}>${esc(l)}${k.startsWith('member-') && b && k === 'member-' + b.id ? ' <span class="heart">♥</span>' : ''}</a>`).join('')}</div></div></div>`;
-      }).join('')}
+      ${MENU().map(g => `<div class="side-group"><a class="side-link ${group === g.id ? 'active' : ''}" href="#${g.id}" title="${esc(g.label)}" ${group === g.id ? 'aria-current="page"' : ''}>${g.icon}<span class="lbl">${esc(g.label)}</span></a></div>`).join('')}
       <div class="side-sep"></div>
-      <button class="side-link" data-act="search" title="Search">${ICON.search}<span class="lbl">Search</span></button>
-      <button class="side-link" data-act="bias" title="Choose your bias">${ICON.support}<span class="lbl">${b ? `My bias: ${esc(b.stage_name)} <span class="heart">♥</span>` : 'Choose your bias'}</span></button>
-      <button class="side-link install-side ${canOfferInstall() ? '' : 'hide'}" data-act="install" title="Install app" ${canOfferInstall() ? '' : 'hidden'}>${ICON.install}<span class="lbl">Install app</span></button>
+      ${SMALL_LINKS.map(([k, l, e]) => `<a class="side-small ${group === k ? 'active' : ''}" href="#${k}" title="${esc(l)}"><span aria-hidden="true">${e}</span><span class="lbl">${esc(l)}</span></a>`).join('')}
+      <button class="side-link install-side" data-act="install" title="Install app" ${canOfferInstall() ? '' : 'hidden'} style="margin-top:10px">${ICON.install}<span class="lbl">Install app</span></button>
     </nav>
     <div class="side-foot"><p class="tiny mute hide-mini">Unofficial fan-made site</p></div>`;
 }
 document.getElementById('side').addEventListener('click', e => {
   const t = e.target.closest('[data-toggle]');
-  if (t) {
-    const app = document.getElementById('app');
-    if (app.classList.contains('mini') && matchMedia('(min-width:1024px)').matches) { location.hash = MENU().find(g => g.id === t.dataset.toggle).kids[0][0]; return; }
-    const open = new Set(store.get('side.open', ['support'])); const g = t.closest('.side-group');
-    g.classList.toggle('expanded'); g.classList.contains('expanded') ? open.add(t.dataset.toggle) : open.delete(t.dataset.toggle);
-    t.setAttribute('aria-expanded', g.classList.contains('expanded')); store.set('side.open', [...open]); return;
-  }
+  if (t) return;
   if (e.target.closest('#collapseBtn')) { const app = document.getElementById('app'); app.classList.toggle('mini'); store.set('side.mini', app.classList.contains('mini')); return; }
   if (e.target.closest('#closeSide')) return closeDrawer();
   const a = e.target.closest('[data-act]');
-  if (a) { closeDrawer(); ({ search: openSearch, bias: openBiasChooser, install: openInstall })[a.dataset.act](); }
+  if (a) { closeDrawer(); ({ search: openSearch, install: openInstall })[a.dataset.act](); }
 });
 function openDrawer() { document.getElementById('side').classList.add('open'); document.getElementById('sideScrim').hidden = false; }
 function closeDrawer() { document.getElementById('side').classList.remove('open'); document.getElementById('sideScrim').hidden = true; }
@@ -130,7 +108,6 @@ function drawTop() {
       <button class="icon-btn top-ic" data-open="notices" aria-label="Notices" title="Notices">${ICON.notices}<span class="badge" data-badge="notices" hidden></span></button>
       <button class="icon-btn top-ic" data-open="alerts" aria-label="Alerts" title="Alerts">${ICON.bell}<span class="badge" data-badge="alerts" hidden></span></button>
       <button class="icon-btn install-btn ${canOfferInstall() ? 'show' : ''}" id="installBtn" aria-label="Install app" title="Install app">${ICON.install}</button>
-      ${biasButton()}
     </div>`;
   updateBadges();
 }
@@ -138,7 +115,6 @@ document.getElementById('topbar').addEventListener('click', e => {
   if (e.target.closest('#burger')) return openDrawer();
   if (e.target.closest('#searchBtn')) return openSearch();
   if (e.target.closest('#installBtn')) return openInstall();
-  if (e.target.closest('#biasBtn')) return openBiasChooser();
   const o = e.target.closest('[data-open]'); if (o) openPanel(o.dataset.open);
 });
 

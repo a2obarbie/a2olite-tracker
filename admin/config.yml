@@ -614,3 +614,25 @@ collections:
               - { name: url, label: Request page link, widget: string, required: false }
           - { name: radio_templates, label: "Request message templates", widget: list, required: false }
           - { name: radio_note, label: Note, widget: string, required: false }
+
+  # ------------------------------------------------------------------ UPDATES (site news)
+  - name: updates
+    label: Updates (site news)
+    files:
+      - name: updates
+        label: Updates
+        file: data/updates.json
+        format: json
+        fields:
+          - name: updates
+            label: Updates
+            widget: list
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { name: id, label: "ID (unique)", widget: string }
+              - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
+              - { name: date, label: "Date (YYYY-MM-DD)", widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: body, label: Text, widget: text, required: false }
+              - { name: link, label: "Link (e.g. #support or https://…)", widget: string, required: false }
+              - { name: link_label, label: Button text, widget: string, required: false }

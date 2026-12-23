@@ -44,7 +44,7 @@ async function details(ids) {
 // Category from title + channel type. Admin can override any video from the "Add videos" list.
 function classify(title, seconds, chType, memberIds) {
   const t = title.toLowerCase();
-  if (/fancam|직캠|facecam|페이스캠|focus ?cam|\bcam\b/.test(t)) return memberIds.length === 1 && !/full ?cam|풀캠|group|단체/.test(t) ? 'fancam' : 'groupcam';
+  if (/fancam|직캠|facecam|페이스캠|focus ?cam|full ?cam|풀캠|앵콜캠|encore ?cam|\bcam\b/.test(t)) return memberIds.length === 1 && !/full ?cam|풀캠|group|단체/.test(t) ? 'fancam' : 'groupcam';
   if (/#shorts/.test(t) || (seconds && seconds <= 60)) return 'shorts';
   if (/dance practice|안무 ?연습|practice/.test(t)) return 'practice';
   if (/\bm\/?v\b|music video|official video|뮤직비디오/.test(t)) return 'mv';

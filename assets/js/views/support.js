@@ -142,3 +142,18 @@ export function fanEventsPage() {
     mount(root) { bindEventClicks(root); },
   };
 }
+
+// ================================================================= UPDATES (site news, written in the admin)
+export function updatesPage() {
+  const list = (D.updates.updates || []).filter(u => u.published !== false).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const byDate = {}; list.forEach(u => (byDate[u.date || ''] ||= []).push(u));
+  return {
+    title: 'Updates',
+    html: `${head('LITE Tracker', 'Updates', 'New features and changes on the site.')}
+      <div style="max-width:760px">${list.length ? Object.entries(byDate).map(([d, us]) => `<section class="card" style="margin-bottom:14px">
+        <p class="small mute" style="margin-bottom:6px">${d ? fmtKey(d.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' }) : ''}</p>
+        ${us.map(u => `<div class="mini-row" style="align-items:flex-start"><div style="flex:1"><b>${esc(u.title)}</b>${u.body ? `<p class="small" style="color:#cdd6cf;margin-top:3px">${esc(u.body)}</p>` : ''}</div>
+          ${u.link ? `<a class="small" style="color:var(--neon);font-weight:700;white-space:nowrap" href="${esc(String(u.link).startsWith('#') ? u.link : safeUrl(u.link))}" ${String(u.link).startsWith('#') ? '' : 'target="_blank" rel="noopener"'}>${esc(u.link_label || 'Open')} ›</a>` : ''}</div>`).join('')}</section>`).join('')
+        : emptyBox('No update yet', 'Site news will be posted here.')}</div>`,
+  };
+}

@@ -1,204 +1,133 @@
-import { D, esc, asset, safeUrl, photo, debutDay, fmtKey, fmtTime, LOCAL_TZ, KST, ICON, member, getBias, heart, store, todayKey, addDays, diffDays,
-  fromKey, nextYearly, short, num, ago, generalNotices, alertItems, countdownText, dayKeyIn } from '../core.js';
-import { memberCarousel, mountCarousel } from './carousel.js';
-import { allEvents, upcoming, evRow, bindEventClicks, birthdayList, birthdayCard, cat as evCat, CATS } from './calendar.js';
-import { activeTasks, sortTasks, isDone, checkRow, bindChecks } from './todo.js';
-import { videoCard, bindVideoClicks, latestOfficial, latestPerformances } from './videos.js';
+// Home: small member photos, latest stage (+ its fancams + latest MV), folded latest videos and posts.
+// Right column: highlights, votes closing soon, upcoming calendar, notices.
+import { D, esc, asset, safeUrl, photo, debutDay, fmtKey, fmtTime, LOCAL_TZ, KST, ICON, store, todayKey, addDays, diffDays,
+  fromKey, ago, generalNotices, dayKeyIn, thumbOf, openPlayer, vcat } from '../core.js';
+import { allEvents, upcoming, evRow, bindEventClicks, birthdayList, cat as evCat } from './calendar.js';
+import { videoCard, bindVideoClicks } from './videos.js';
 import { latestPosts, postCard, mountPosts } from './social.js';
-import { openVotes, voteCard, bindVoteChecks } from './voting.js';
-import { priorityGoals, activeGoals, goalCard, goalCurrent } from './streaming.js';
-import { series, summary } from './status.js';
-import { tipsFor, tipCard, sectionHead, emptyBox } from './hub.js';
-import { openBiasChooser, lastUpdatedText } from '../overlays.js';
+import { openVotes, voteStatus, sortVotes } from './voting.js';
+import { emptyBox } from './hub.js';
+import { platformInfo } from './todo.js';
 
-const QUICK = [['support', 'Support', 'Coordination hub', ICON.support], ['todo', 'Fan To-Do', 'Daily tasks', ICON.todo], ['voting', 'Voting', 'Open votes', ICON.vote],
-  ['goals', 'Goals', 'Streaming goals', ICON.goal], ['calendar', 'Calendar', 'Every activity', ICON.calendar], ['members', 'Members', 'Profiles', ICON.members],
-  ['videos', 'Videos', 'MVs & fancams', ICON.videos], ['social', 'Social', 'Official posts', ICON.social], ['status', 'Status', 'Stats', ICON.chart],
-  ['streaming', 'Streaming', 'Platforms', ICON.music], ['album', 'Album', 'Releases', ICON.album], ['guides', 'Guides', 'How to support', ICON.guides]];
 const MINI_FILTERS = [['all', 'All'], ['shows', 'Shows', ['musicshow', 'performance', 'live', 'interview']], ['anniv', 'Anniversaries', ['birthday', 'anniversary']], ['votes', 'Votes & events', ['voting', 'vote_deadline', 'release', 'comeback', 'official', 'fan', 'concert']]];
 
-function alertBar() {
-  if (D.site.home?.alert_bar === false) return '';
-  const dismissed = store.get('alertbar.off', '');
-  const v = openVotes().filter(x => x.closes && new Date(x.closes) - Date.now() < 48 * 36e5)[0];
-  const pinned = alertItems().find(a => a.source === 'admin' && a.pinned);
-  const item = v ? { id: 'v-' + v.id + v.closes, text: `🗳 ${v.show}${v.title ? ' · ' + v.title : ''} — ends in <span class="cd" data-cd="${esc(v.closes)}"></span>`, href: safeUrl(v.vote_url) || '#voting', label: v.app ? `Vote on ${v.app}` : 'Vote now', ext: !!safeUrl(v.vote_url) }
-    : pinned ? { id: 'n-' + pinned.id, text: `🔔 ${esc(pinned.title)}`, href: pinned.link || '#notices', label: pinned.link_label || 'Open', ext: /^https?:/.test(pinned.link || '') } : null;
-  if (!item || dismissed === item.id) return '';
-  return `<div class="alert-bar" data-id="${esc(item.id)}"><span class="grow">${item.text}</span><a class="btn sm" href="${esc(item.href)}" ${item.ext ? 'target="_blank" rel="noopener"' : ''}>${esc(item.label)} ↗</a><button class="icon-btn" data-dismiss aria-label="Dismiss">${ICON.close}</button></div>`;
+// ---------- latest stage + its fancams ----------
+// A "stage" is a music show / performance video. Its fancams are found by the broadcast date code in the title (e.g. 261129),
+// or failing that, fancams posted within 3 days after the stage.
+const dateCode = t => (String(t).match(/(?:^|\D)(2\d[01]\d[0-3]\d)(?!\d)/) || [])[1] || '';
+function stages() {
+  const notStage = /full ?cam|풀캠|playlist|모음|compilation|\.zip|stage ?mix|교차편집|full episode|full ver|ep\.?\s?\d+|episode/i;
+  return D.allVideos.filter(v => ['musicshow', 'performance'].includes(v.category) && !notStage.test(v.title)).slice(0, 8);
+}
+function fancamsOf(st) {
+  const cams = D.allVideos.filter(v => ['fancam', 'groupcam'].includes(v.category));
+  const code = dateCode(st.title);
+  let l = code ? cams.filter(v => dateCode(v.title) === code) : [];
+  if (!l.length && st.published) { const t = new Date(st.published); l = cams.filter(v => v.published && new Date(v.published) - t >= -864e5 && new Date(v.published) - t < 3 * 864e5); }
+  return l.slice(0, 6);
+}
+const thumbBtn = (v, big = false) => `<button class="vcard" data-vid="${esc(v.id)}" aria-label="Play ${esc(v.title)}">
+  <div class="vthumb"><img src="${esc(thumbOf(v))}" alt="" loading="lazy"><div class="play"><span>${ICON.play}</span></div></div>
+  ${big ? '' : `<h3 style="font-size:.8rem;margin-top:6px">${esc((v.members || []).map(id => D.memberList.find(m => m.id === id)?.stage_name).filter(Boolean).join(', ') || v.title)}</h3>`}</button>`;
+function stageBlock(i) {
+  const list = stages(), mv = D.allVideos.find(v => v.category === 'mv');
+  if (!list.length && !mv) return emptyBox('No stage yet', 'The latest music show stage and its fancams will appear here after the automatic update.');
+  const st = list[i], cams = st ? fancamsOf(st) : [];
+  return `<div class="stage">
+    ${st ? `<div class="stage-main"><button class="vcard" data-vid="${esc(st.id)}" aria-label="Play ${esc(st.title)}"><div class="vthumb"><img src="${esc(thumbOf(st))}" alt="" loading="lazy"><div class="play"><span>${ICON.play}</span></div>
+      <div class="stage-cap"><span class="pill" style="color:var(--neon-ink);background:var(--neon)">${esc(st.channel || vcat(st.category)[1])}${st.published ? ' · ' + fmtKey(dayKeyIn(new Date(st.published), KST), { day: 'numeric', month: 'short' }) : ''}</span><b>${esc(st.title)}</b></div></div></button></div>` : ''}
+    <div class="stage-side">
+      <div class="spread"><h3 class="small">Fancams from this stage</h3><a class="small" href="#videos-fancam" style="color:var(--neon)">All ›</a></div>
+      ${cams.length ? `<div class="stage-cams">${cams.slice(0, 4).map(v => thumbBtn(v)).join('')}</div>` : '<p class="small mute" style="margin:6px 0 10px">No fancam found for this stage yet.</p>'}
+      ${mv ? `<div class="spread" style="margin-top:12px"><h3 class="small">Latest MV</h3><a class="small" href="#videos-mv" style="color:var(--neon)">MV ›</a></div>
+        <button class="vcard mv-row" data-vid="${esc(mv.id)}"><div class="vthumb"><img src="${esc(thumbOf(mv))}" alt="" loading="lazy"></div><span class="small" style="font-weight:600">${esc(mv.title)}</span></button>` : ''}
+    </div></div>`;
 }
 
-function biasCorner() {
-  const b = member(getBias());
-  if (!b) return `<section class="card" style="background:radial-gradient(90% 120% at 100% 0%,#ff3d6e22,transparent 60%),var(--card)">
-    <div class="spread" style="flex-wrap:wrap"><div><p class="kicker" style="color:var(--hot)">Personalise the site</p><h2>Choose your bias ♥</h2><p class="small mute" style="margin-top:6px">See her fancams, posts, birthday and events first. Nothing else is hidden.</p></div>
-    <button class="btn" data-bias-open>Choose your bias</button></div>
-    <div class="row" style="margin-top:14px;gap:8px">${D.memberList.map(m => `<button class="avatar" data-bias-open title="${esc(m.stage_name)}" style="--c:${esc(m.color)};padding:0;background:none;cursor:pointer">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '' })}</button>`).join('')}</div></section>`;
-  const mine = v => (v.members || []).includes(b.id);
-  const cams = D.allVideos.filter(v => mine(v) && v.category === 'fancam').slice(0, 4), vids = D.allVideos.filter(v => mine(v) && v.category !== 'fancam').slice(0, 4);
-  const posts = D.allPosts.filter(p => p.members.includes(b.id)).slice(0, 2), photos = (b.gallery || []).slice(-4).reverse(), pcs = (b.photocards || []).slice(-4).reverse();
-  const evs = upcoming(3, e => (e.members || []).includes(b.id));
-  const bd = b.birthday ? nextYearly(b.birthday) : null, days = bd ? diffDays(todayKey(KST), bd) : null;
-  return `<section class="card" style="--c:${esc(b.color)};border-color:color-mix(in srgb,${esc(b.color)} 40%,transparent);background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,${esc(b.color)} 16%,transparent),transparent 60%),var(--card)">
-    <div class="spread" style="flex-wrap:wrap"><div class="row" style="flex-wrap:nowrap"><div class="avatar" style="width:64px;height:64px">${photo(b.photo, b.stage_name, { letter: b.stage_name[0], color: b.color, note: '' })}</div>
-      <div><p class="kicker" style="color:var(--hot);margin:0">Your bias ♥</p><h2>${esc(b.stage_name)}</h2></div></div>
-      <div class="row"><span class="pill">🎂 ${bd ? (days === 0 ? 'Birthday today! 🎉' : `Birthday in <b class="cd" style="margin-left:4px">D-${days}</b>`) : 'Birthday to add'}</span><a class="btn ghost sm" href="#member-${esc(b.id)}">Profile</a><button class="btn ghost sm" data-bias-open>Change</button></div></div>
-    ${evs.length ? `<h3 style="margin:16px 0 4px">Her upcoming events</h3><div data-evs>${evs.map(e => evRow(e)).join('')}</div>` : ''}
-    ${cams.length ? `<h3 style="margin:16px 0 8px">Latest fancams</h3><div class="hscroll">${cams.map(videoCard).join('')}</div>` : ''}
-    ${vids.length ? `<h3 style="margin:16px 0 8px">Her videos</h3><div class="hscroll">${vids.map(videoCard).join('')}</div>` : ''}
-    ${photos.length ? `<h3 style="margin:16px 0 8px">Latest photos</h3><div class="gallery">${photos.map(p => `<a href="#member-${esc(b.id)}" style="border-radius:14px;overflow:hidden;aspect-ratio:3/4">${photo(p.image, p.caption || b.stage_name)}</a>`).join('')}</div>` : ''}
-    ${pcs.length ? `<h3 style="margin:16px 0 8px">Photocards</h3><div class="pcards">${pcs.map(p => `<a class="pcard" href="#member-${esc(b.id)}">${photo(p.image, p.name || '')}</a>`).join('')}</div>` : ''}
-    ${posts.length ? `<h3 style="margin:16px 0 8px">Her posts</h3><div class="posts">${posts.map(postCard).join('')}</div>` : ''}
-    ${!evs.length && !cams.length && !vids.length && !photos.length && !pcs.length && !posts.length ? '<p class="small mute" style="margin-top:12px">Her fancams, videos, photos and posts will appear here as soon as they are added.</p>' : ''}
-  </section>`;
-}
-
-function onThisDay() {
-  if (D.site.home?.show_on_this_day === false) return '';
-  const t = todayKey(KST), [y, m, d] = t.split('-').map(Number);
-  const monthAgo = (() => { const dt = new Date(Date.UTC(y, m - 2, d)); return dt.getUTCDate() === d ? dt.toISOString().slice(0, 10) : ''; })();
-  const yearsAgo = [1, 2, 3].map(n => `${y - n}-${t.slice(5)}`);
-  const vKey = v => v.published ? dayKeyIn(new Date(v.published), KST) : '';
-  const pick = keys => [...D.allVideos.filter(v => keys.includes(vKey(v))).map(v => ({ v })), ...allEvents().filter(e => !e.auto && keys.includes(e.allDay ? e.date : dayKeyIn(e.start, KST))).map(e => ({ e }))];
-  const groups = [...yearsAgo.map((k, i) => [`${i + 1} year${i ? 's' : ''} ago today`, pick([k])]), ['A month ago today', monthAgo ? pick([monthAgo]) : []]].filter(g => g[1].length);
-  if (!groups.length) return '';
-  return `<section class="section" id="otd">${sectionHead('📅 On this day', '', '')}${groups.map(([label, items]) => `<h3 style="margin:10px 0 8px">${label}</h3>
-    <div class="hscroll">${items.map(x => x.v ? videoCard(x.v) : `<div class="card" data-ev="${esc(x.e.id)}" role="button" tabindex="0" style="cursor:pointer">${evRow(x.e).replace('class="ev"', 'class="ev" style="border:0;padding:0"')}</div>`).join('')}</div>`).join('')}</section>`;
-}
-
-function rail() {
-  const today = todayKey(KST);
-  const bd = birthdayList().find(b => b.next);
-  const milestone = upcoming(20, e => e.cat === 'anniversary')[0];
+// ---------- right column ----------
+function highlights() {
+  const today = todayKey(KST), bd = birthdayList().find(b => b.next), ms = upcoming(20, e => e.cat === 'anniversary')[0];
   const todays = allEvents().filter(e => (e.allDay ? e.date <= today && e.endKey >= today : dayKeyIn(e.start, KST) === today));
-  const yt = (D.stats.songs || []).map(s => ({ s, sm: summary(series(s, 'youtube')) })).filter(x => x.sm);
-  const ytDaily = yt.reduce((a, x) => a + (x.sm.daily || 0), 0);
-  const g = priorityGoals()[0] || activeGoals()[0];
-  const gc = g ? goalCurrent(g) : null;
-  const notices = generalNotices().slice(0, 2);
-  const tips = tipsFor('home'); const tip = tips.length ? tips[Math.floor(Date.now() / 864e5) % tips.length] : null;
-  return `<aside class="home-rail">
-    <div class="card">
-      ${bd ? `<a class="mini-row" href="#member-${esc(bd.m.id)}"><div class="avatar" style="--c:${esc(bd.m.color)};width:40px;height:40px">${photo(bd.m.photo, '', { letter: bd.m.stage_name[0], color: bd.m.color, note: '' })}</div><div style="flex:1"><b>🎂 ${esc(bd.m.stage_name)}’s birthday${heart(bd.m.id)}</b><div class="tiny mute">${fmtKey(bd.next, { day: 'numeric', month: 'long' })}</div></div><b class="cd">${bd.days === 0 ? 'Today' : 'D-' + bd.days}</b></a>`
-        : '<div class="mini-row"><span>🎂</span><div style="flex:1" class="small mute">Member birthdays to add</div></div>'}
-      ${milestone ? `<div class="mini-row" data-ev="${esc(milestone.id)}" role="button" tabindex="0" style="cursor:pointer"><span>🎉</span><div style="flex:1"><b>${esc(milestone.title)}</b><div class="tiny mute">${fmtKey(milestone.date, { day: 'numeric', month: 'long', year: 'numeric' })}</div></div><b class="cd">D-${diffDays(today, milestone.date)}</b></div>` : ''}
-    </div>
-    <div class="card"><div class="spread"><h3>📅 Today · ${todays.length}</h3><a class="small" href="#calendar" style="color:var(--neon)">Calendar →</a></div>
-      ${todays.length ? todays.slice(0, 4).map(e => `<div class="mini-row" data-ev="${esc(e.id)}" role="button" tabindex="0" style="cursor:pointer"><span class="pill" style="color:${evCat(e.cat)[2]}">${e.allDay ? 'All day' : fmtTime(e.start, KST) + ' KST'}</span><span class="small" style="flex:1;font-weight:600">${esc(e.title)}</span></div>`).join('') : '<p class="small mute" style="margin-top:6px">Nothing scheduled today.</p>'}</div>
-    <div class="card"><h3>📈 Since yesterday</h3>
-      <div class="mini-row"><span class="small mute" style="flex:1">MV views (all MVs)</span><b class="${yt.length ? 'up' : 'mute'}">${yt.length ? '+' + short(ytDaily) : '—'}</b></div>
-      ${g && gc?.value != null ? `<a class="mini-row" href="#goals"><span class="small" style="flex:1">🎯 <b>${num(Math.max(0, (+g.target || 0) - gc.value))}</b> to go until ${esc(g.song)} hits ${short(+g.target)}</span></a>` : ''}
-      <a class="small" href="#status" style="color:var(--neon);font-weight:700">All stats →</a></div>
-    ${activeGoals().length ? `<div class="card"><div class="spread"><h3>🎯 Community goals</h3><a class="small" href="#goals" style="color:var(--neon)">All →</a></div>${(priorityGoals().length ? priorityGoals() : activeGoals()).slice(0, 3).map(x => { const c = goalCurrent(x), p = c.value != null && +x.target ? Math.min(100, c.value / +x.target * 100) : 0;
-      return `<div class="goal" style="margin-top:12px"><div class="spread small"><b>${esc(x.song)}</b><span class="mute">${short(+x.target)} · ${c.value != null ? p.toFixed(0) + '%' : '—'}</span></div><div class="bar" style="margin:6px 0 0;height:10px"><div style="width:${p}%"></div></div></div>`; }).join('')}</div>` : ''}
-    <div class="card" id="miniCal"></div>
-    ${notices.length ? `<div class="card"><div class="spread"><h3>📣 Notices</h3><a class="small" href="#notices" style="color:var(--neon)">All →</a></div>${notices.map(n => `<a class="mini-row" href="#notices"><div><b class="small">${esc(n.title)}</b><div class="tiny mute">${n.date ? ago(n.date) : ''}</div></div></a>`).join('')}</div>` : ''}
-    ${tip ? `<div>${tipCard(tip)}</div>` : ''}
-  </aside>`;
+  return `<div class="card">
+    ${bd ? `<a class="mini-row" href="#member-${esc(bd.m.id)}"><div class="avatar" style="--c:${esc(bd.m.color)};width:36px;height:36px">${photo(bd.m.photo, '', { letter: bd.m.stage_name[0], color: bd.m.color, note: '' })}</div><span style="flex:1"><b>🎂 ${esc(bd.m.stage_name)}’s birthday</b></span><b class="cd">${bd.days === 0 ? 'Today' : 'D-' + bd.days}</b></a>` : ''}
+    ${ms ? `<div class="mini-row" data-ev="${esc(ms.id)}" role="button" tabindex="0" style="cursor:pointer"><span style="flex:1">🎉 <b>${esc(ms.title)}</b></span><b class="cd">D-${diffDays(today, ms.date)}</b></div>` : ''}
+    <a class="mini-row" href="#calendar"><span style="flex:1">📅 <b>Today · ${todays.length}</b></span>${todays.slice(0, 2).map(e => `<span class="pill" style="color:${evCat(e.cat)[2]}">${e.allDay ? esc(e.title.slice(0, 14)) : fmtTime(e.start, KST)}</span>`).join('')}<span class="mute">›</span></a>
+  </div>`;
 }
-
+function votesCard() {
+  const l = sortVotes((D.votes.votes || []).filter(v => voteStatus(v) === 'open' && v.closes)).sort((a, b) => a.closes.localeCompare(b.closes)).slice(0, 5);
+  const n = openVotes().length;
+  return `<div class="card votes-card"><div class="spread"><h3>⏰ Votes closing soon <span class="vc-count">${n}</span></h3><a class="small" href="#voting" style="color:var(--neon)">See all ›</a></div>
+    ${l.length ? l.map(v => { const p = platformInfo(v.app_id || 'other'), logo = asset(v.logo), urgent = new Date(v.closes) - Date.now() < 24 * 36e5, url = safeUrl(v.vote_url);
+      return `<div class="vc-row ${urgent ? 'urgent' : ''}">
+        <span class="logo" style="background:${p[1]}">${logo ? `<img src="${esc(logo)}" alt="">` : esc((v.app || v.show || '?').slice(0, 2).toUpperCase())}</span>
+        <div class="vc-txt"><b>${esc(v.show)}</b>${v.title ? `<span class="vc-sub">${esc(v.title)}</span>` : ''}
+          <span class="tiny mute">${esc(v.app || '')}${v.app ? ' · ' : ''}ends ${fmtKey(dayKeyIn(new Date(v.closes), LOCAL_TZ), { day: 'numeric', month: 'short' })}, ${fmtTime(new Date(v.closes), LOCAL_TZ)} your time</span></div>
+        <div class="vc-act"><span class="vc-cd cd" data-cd="${esc(v.closes)}"></span>${url ? `<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener">Vote ↗</a>` : `<a class="btn sm ghost" href="#voting">Details</a>`}</div></div>`; }).join('')
+      : '<p class="small mute" style="margin-top:8px">No open vote right now.</p>'}</div>`;
+}
 function drawMiniCal(box, S) {
   const today = todayKey(LOCAL_TZ), [y, m] = S.cursor.split('-').map(Number);
   const first = `${y}-${String(m).padStart(2, '0')}-01`, start = addDays(first, -fromKey(first).getUTCDay());
   const f = MINI_FILTERS.find(x => x[0] === S.f), ok = e => S.f === 'all' || f[2].includes(e.cat);
   const map = {}; allEvents().filter(ok).forEach(e => { const k = e.allDay ? e.date : dayKeyIn(e.start, LOCAL_TZ); (map[k] ||= []).push(e); });
-  const list = upcoming(5, ok);
-  box.innerHTML = `<div class="spread"><h3>Upcoming</h3><a class="small" style="color:var(--neon)" href="#calendar">Full calendar →</a></div>
+  const list = upcoming(4, e => ok(e) && e.cat !== 'voting'); // votes already have their own card
+  box.innerHTML = `<div class="spread"><h3>Upcoming</h3><a class="small" style="color:var(--neon)" href="#calendar">Full calendar ›</a></div>
     <div class="chips" style="margin-top:8px">${MINI_FILTERS.map(([k, l]) => `<button class="chip" style="min-height:32px;font-size:.76rem" data-mf="${k}" aria-pressed="${S.f === k}">${l}</button>`).join('')}</div>
     <div class="spread" style="margin:4px 0 8px"><button class="icon-btn" style="width:34px;height:34px" data-mn="-1" aria-label="Previous month">${ICON.left}</button><b class="small">${fmtKey(first, { month: 'long', year: 'numeric' })}</b><button class="icon-btn" style="width:34px;height:34px" data-mn="1" aria-label="Next month">${ICON.right}</button></div>
     <div class="minical">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => `<span>${d}</span>`).join('')}${Array.from({ length: 42 }, (_, i) => { const k = addDays(start, i), ev = map[k] || [];
       return `<button class="${+k.slice(5, 7) !== m ? 'o' : ''} ${k === today ? 't' : ''}" data-mday="${k}" aria-label="${fmtKey(k)}${ev.length ? ', ' + ev.length + ' events' : ''}">${+k.slice(8)}${ev.length ? `<i>${ev.slice(0, 3).map(e => `<b style="background:${evCat(e.cat)[2]}"></b>`).join('')}</i>` : ''}</button>`; }).join('')}</div>
-    <div id="miniList" style="margin-top:10px">${S.day ? (map[S.day] || []).map(e => evRow(e)).join('') || `<p class="small mute">No event on ${fmtKey(S.day, { day: 'numeric', month: 'short' })}.</p>` : list.map(e => evRow(e)).join('') || '<p class="small mute">No upcoming event.</p>'}</div>
-    <a class="btn ghost sm" style="margin-top:10px" href="${new URL('calendar.ics', location.href).href.replace(/^https?:/, 'webcal:')}">📅 Subscribe to calendar</a>`;
+    <div style="margin-top:10px">${S.day ? (map[S.day] || []).map(e => evRow(e)).join('') || `<p class="small mute">No event on ${fmtKey(S.day, { day: 'numeric', month: 'short' })}.</p>` : list.map(e => evRow(e)).join('') || '<p class="small mute">No upcoming event.</p>'}</div>
+    <a class="small" style="color:var(--neon);font-weight:700;display:inline-block;margin-top:8px" href="${new URL('calendar.ics', location.href).href.replace(/^https?:/, 'webcal:')}">📅 Subscribe to calendar</a>`;
+}
+function alertBar() {
+  if (D.site.home?.alert_bar === false) return '';
+  const v = openVotes().filter(x => x.closes && new Date(x.closes) - Date.now() < 48 * 36e5).sort((a, b) => a.closes.localeCompare(b.closes))[0];
+  if (!v || store.get('alertbar.off', '') === v.id + v.closes) return '';
+  const url = safeUrl(v.vote_url);
+  return `<div class="alert-bar" data-id="${esc(v.id + v.closes)}"><span class="grow">🗳 ${esc(v.show)}${v.title ? ' · ' + esc(v.title) : ''} — ends in <span class="cd" data-cd="${esc(v.closes)}"></span></span>
+    <a class="btn sm" href="${esc(url || '#voting')}" ${url ? 'target="_blank" rel="noopener"' : ''}>${esc(v.app ? 'Vote on ' + v.app : 'Vote now')} ↗</a><button class="icon-btn" data-dismiss aria-label="Dismiss">${ICON.close}</button></div>`;
 }
 
 export function page() {
-  const g = D.site.group || {}, dd = debutDay(), hero = asset(D.site.hero_image);
-  const tasks = sortTasks(activeTasks()), doneN = tasks.filter(isDone).length;
-  const votes = openVotes(), goals = priorityGoals();
-  const official = latestOfficial(8), perf = latestPerformances(6), posts = latestPosts(4);
-  const upd = lastUpdatedText();
+  const g = D.site.group || {}, dd = debutDay(), posts = latestPosts(6);
+  const nVideos = D.allVideos.length;
   return {
     title: '',
-    html: `${alertBar()}
-    <section class="hero compact">
-      <div class="hero-media ${hero ? '' : 'ph'}">${hero ? `<img class="media-img" src="${esc(hero)}" alt="A2O LITE" fetchpriority="high">` : ''}</div>
-      ${hero ? (D.site.hero_credit ? `<span class="tiny hero-ph-note" style="color:#fff9">${esc(D.site.hero_credit)}</span>` : '') : '<span class="ph-note hero-ph-note">Group photo to add</span>'}
-      <div class="hero-body">
-        <p class="kicker">${esc(g.tagline || '')}</p>
-        <h1>A2O <span>LITE</span></h1>
-        <div class="hero-meta">
-          ${dd ? `<span class="stat-chip"><b class="neon">D+${dd}</b> since debut</span>` : ''}
-          ${g.debut_date ? `<span class="stat-chip">Debut <b>${esc(fmtKey(g.debut_date, { day: 'numeric', month: 'short', year: 'numeric' }))}</b></span>` : ''}
-          <span class="stat-chip"><b>${D.memberList.length}</b> members</span>
-          ${upd ? `<span class="stat-chip">Updated <b>${esc(upd)}</b></span>` : ''}
-        </div>
-        <div class="row" style="margin-top:6px"><a class="btn" href="#todo">Today’s to-do · ${doneN}/${tasks.length}</a><a class="btn ghost" href="#support">Support hub</a><a class="btn ghost" href="#calendar">Calendar</a></div>
+    html: `
+    <div class="home-title"><h1>${esc(g.name || 'A2O LITE').replace('LITE', '<span>LITE</span>')}${dd ? ` <em>D+${dd}</em>` : ''}</h1>${g.debut_date ? `<p class="small mute">Debut ${esc(g.debut_date.replace(/-/g, '.'))}</p>` : ''}</div>
+    <nav class="member-dots" aria-label="Members">${D.memberList.map(m => `<a href="#member-${esc(m.id)}" style="--c:${esc(m.color)}" title="${esc(m.stage_name)}">
+      <span class="avatar">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '' })}</span><span class="nm">${esc(m.stage_name)}</span></a>`).join('')}</nav>
+    ${alertBar()}
+    <div class="home-grid">
+      <section class="card hg-stage"><details open><summary class="fold"><h2>Latest stage</h2><span class="stage-nav" id="stageNav"></span></summary><div id="stage">${stageBlock(0)}</div></details></section>
+      <aside class="hg-rail">${highlights()}${votesCard()}<div class="card" id="miniCal"></div>
+        ${generalNotices().length ? `<div class="card"><div class="spread"><h3>📣 Notices</h3><a class="small" href="#notices" style="color:var(--neon)">All ›</a></div>${generalNotices().slice(0, 2).map(n => `<a class="mini-row" href="#notices"><div><b class="small">${esc(n.title)}</b><div class="tiny mute">${n.date ? ago(n.date) : ''}</div></div></a>`).join('')}</div>` : ''}</aside>
+      <div class="hg-fold">
+        <section class="card"><details id="foldVideos"><summary class="fold"><h2>Latest videos</h2><span class="mute small">${nVideos}</span></summary>
+          <div class="chips" id="hvTabs" style="margin-top:12px">${[['all', 'All'], ['mv', 'MV'], ['perf', 'Performances'], ['fancam', 'Fancams'], ['shorts', 'Shorts']].map(([k, l], i) => `<button class="chip" data-hv="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
+          <div id="hvList"></div></details></section>
+        <section class="card" id="homePosts"><details><summary class="fold"><h2>Latest official posts</h2><span class="mute small">${D.allPosts.length}</span></summary>
+          <div style="margin-top:12px">${posts.length ? `<div class="posts">${posts.map(postCard).join('')}</div><a class="small" href="#social" style="color:var(--neon);font-weight:700">All posts ›</a>` : emptyBox('No posts yet', 'Official posts appear here once they are added.')}</div></details></section>
       </div>
-    </section>
-
-    <section class="section" style="margin-top:28px">${sectionHead('The members', 'members', 'All profiles', 'Swipe, drag or use the arrows — tap a member for her profile.')}${memberCarousel('homecar')}</section>
-
-    <div class="home-cols">
-      <div class="home-main">
-        <section class="card" id="homeTasks">${sectionHead('✅ To do today', 'support', 'Support', `${doneN} of ${tasks.length} done`)}
-          <div class="progress" style="margin:-4px 0 6px"><div style="width:${tasks.length ? doneN / tasks.length * 100 : 0}%"></div></div>
-          ${tasks.length ? tasks.slice(0, 6).map(checkRow).join('') : emptyBox('No tasks yet', 'Votes and streaming tasks will appear here.')}
-          ${tasks.length > 6 ? `<a class="small" href="#todo" style="color:var(--neon);font-weight:700;display:inline-block;margin-top:10px">+${tasks.length - 6} more tasks →</a>` : ''}</section>
-
-        <section class="section" id="homeVotes">${sectionHead('🗳 Votes open now', 'voting', 'All votes')}
-          ${votes.length ? `<div class="grid g2">${votes.slice(0, 4).map(v => voteCard(v, { compact: true })).join('')}</div>` : emptyBox('No open vote right now', 'New votes appear here with a countdown.')}</section>
-
-        <section class="section">${sectionHead('🎧 Streaming priorities', 'streaming', 'Streaming')}
-          <div class="card glow"><div class="spread" style="flex-wrap:wrap"><div><p class="kicker">Focus song</p><h2 style="font-size:1.5rem">${esc(D.streaming.focus_song || '—')}</h2></div>
-            <div class="row">${(D.streaming.platforms || []).slice(0, 3).map(p => safeUrl(p.stream_url) ? `<a class="btn sm ${p.id === 'youtube' ? 'ghost' : ''}" href="${esc(p.stream_url)}" target="_blank" rel="noopener">${p.id === 'youtube' ? 'Watch MV' : 'Open ' + esc(p.name)} ↗</a>` : '').join('')}</div></div></div>
-          ${goals.length ? `<div class="grid g2" style="margin-top:14px">${goals.slice(0, 2).map(goalCard).join('')}</div>` : ''}</section>
-
-        <section class="section" id="biasCorner">${biasCorner()}</section>
-
-        ${onThisDay()}
-
-        <section class="section" id="homeVideos"><div class="section-head"><h2>🎬 Latest videos</h2><a href="#videos">Video library →</a></div>
-          <div class="chips" id="hvTabs">${[['all', 'All'], ['mv', 'MV'], ['perf', 'Performances'], ['fancam', 'Fancams'], ['shorts', 'Shorts']].map(([k, l], i) => `<button class="chip" data-hv="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
-          <div id="hvList"></div></section>
-
-        <section class="section" id="homePerf">${sectionHead('🎤 Latest performances', 'videos-musicshow', 'All stages')}
-          ${perf.length ? `<div class="hscroll">${perf.map(videoCard).join('')}</div>` : emptyBox('No performances yet', 'Music show stages and performance videos will appear here.')}</section>
-
-        <section class="section" id="homePosts">${sectionHead('💬 Latest official posts', 'social', 'Social updates')}
-          ${posts.length ? `<div class="posts">${posts.map(postCard).join('')}</div>` : emptyBox('No posts yet', 'Official posts appear here once they are added or a feed is connected.')}</section>
-      </div>
-      ${rail()}
-    </div>
-
-    <section class="section">${sectionHead('Upcoming birthdays', 'calendar-birthdays', 'All birthdays')}
-      ${birthdayList().filter(b => b.next).length ? `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${birthdayList().filter(b => b.next).slice(0, 6).map(birthdayCard).join('')}</div>` : emptyBox('Birthdays to add', 'Member birthdays will appear here with a countdown once they are filled in.')}</section>
-
-    <section class="section">${sectionHead('Quick access', '', '')}<div class="quick">${QUICK.map(([k, t, s, ic]) => `<a href="#${k}">${ic}<div><b>${t}</b><span>${s}</span></div></a>`).join('')}</div></section>`,
+    </div>`,
     mount(root) {
-      const stop = mountCarousel(root.querySelector('#homecar'));
       bindEventClicks(root);
-      bindChecks(root.querySelector('#homeTasks'), () => {
-        const all = activeTasks(), n = all.filter(isDone).length;
-        root.querySelector('#homeTasks .section-head p').textContent = `${n} of ${all.length} done`;
-        root.querySelector('#homeTasks .progress div').style.width = (all.length ? n / all.length * 100 : 0) + '%';
-        const cta = root.querySelector('.hero .btn'); if (cta) cta.textContent = `Today’s to-do · ${n}/${all.length}`;
-      });
-      bindVoteChecks(root.querySelector('#homeVotes'));
       bindVideoClicks(root);
-      mountPosts(root.querySelector('#homePosts'));
-      root.addEventListener('click', e => {
-        if (e.target.closest('[data-bias-open]')) return openBiasChooser();
-        const d = e.target.closest('[data-dismiss]'); if (d) { const bar = d.closest('.alert-bar'); store.set('alertbar.off', bar.dataset.id); bar.remove(); }
-      });
-      // latest videos tabs
+      // stage arrows
+      let si = 0; const n = stages().length;
+      const nav = () => { root.querySelector('#stageNav').innerHTML = n > 1 ? `<button class="icon-btn" data-sn="-1" aria-label="Previous stage" ${si === 0 ? 'disabled' : ''}>${ICON.left}</button><span class="small mute">${si + 1}/${n}</span><button class="icon-btn" data-sn="1" aria-label="Next stage" ${si === n - 1 ? 'disabled' : ''}>${ICON.right}</button>` : ''; };
+      root.querySelector('#stageNav').addEventListener('click', e => { const b = e.target.closest('[data-sn]'); if (!b) return; e.preventDefault(); e.stopPropagation(); si = Math.max(0, Math.min(n - 1, si + +b.dataset.sn)); root.querySelector('#stage').innerHTML = stageBlock(si); nav(); });
+      nav();
+      // latest videos tabs (filled when opened)
       const hv = k => {
-        const l = k === 'mv' ? D.allVideos.filter(v => v.category === 'mv') : k === 'perf' ? latestPerformances(12) : k === 'fancam' ? D.allVideos.filter(v => ['fancam', 'groupcam'].includes(v.category)) : k === 'shorts' ? D.allVideos.filter(v => v.category === 'shorts') : official.length ? D.allVideos : [];
-        root.querySelector('#hvList').innerHTML = l.length ? `<div class="hscroll">${l.slice(0, 10).map(videoCard).join('')}</div>` : emptyBox('No videos yet', 'New uploads from the official YouTube channels are added automatically.');
+        const l = k === 'mv' ? D.allVideos.filter(v => v.category === 'mv') : k === 'perf' ? D.allVideos.filter(v => ['musicshow', 'performance', 'practice'].includes(v.category)) : k === 'fancam' ? D.allVideos.filter(v => ['fancam', 'groupcam'].includes(v.category)) : k === 'shorts' ? D.allVideos.filter(v => v.category === 'shorts') : D.allVideos;
+        root.querySelector('#hvList').innerHTML = l.length ? `<div class="hscroll">${l.slice(0, 12).map(videoCard).join('')}</div>` : emptyBox('No videos here yet', '');
       };
       root.querySelector('#hvTabs').onclick = e => { const b = e.target.closest('[data-hv]'); if (!b) return; root.querySelectorAll('#hvTabs .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); hv(b.dataset.hv); };
       hv('all');
-      // mini calendar
+      root.querySelector('#homePosts details').addEventListener('toggle', e => { if (e.target.open) mountPosts(root.querySelector('#homePosts')); }, { once: true });
+      root.addEventListener('click', e => { const d = e.target.closest('[data-dismiss]'); if (d) { const bar = d.closest('.alert-bar'); store.set('alertbar.off', bar.dataset.id); bar.remove(); } });
       const S = { cursor: todayKey(LOCAL_TZ), f: 'all', day: '' }, box = root.querySelector('#miniCal');
       drawMiniCal(box, S);
       box.addEventListener('click', e => {
@@ -208,7 +137,6 @@ export function page() {
         if (t.dataset.mday) S.day = S.day === t.dataset.mday ? '' : t.dataset.mday;
         drawMiniCal(box, S);
       });
-      return stop;
     },
   };
 }

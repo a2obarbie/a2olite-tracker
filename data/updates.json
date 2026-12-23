@@ -1,0 +1,13 @@
+{
+ "updates": [
+  {
+   "id": "home-redesign",
+   "date": "2026-12-24",
+   "title": "A cleaner home page",
+   "body": "Members, the latest stage with its fancams, open votes and the calendar are now all on one simple page. Everything to support the group is in Support.",
+   "link": "#home",
+   "link_label": "See the home page",
+   "published": true
+  }
+ ]
+}

@@ -43,6 +43,12 @@ export function allEvents() {
       out.push({ id: `day-${n}`, title: `Day ${n} since debut`, cat: 'anniversary', allDay: true, date: k, endKey: k, start: kstMidnight(k), important: n >= 100, auto: true });
     });
   }
+  (D.votes?.votes || []).forEach(v => {
+    const o = v.opens ? new Date(v.opens) : null, c = v.closes ? new Date(v.closes) : null;
+    const title = `${v.show}${v.title ? ' — ' + v.title : ''}`;
+    if (o && !isNaN(o) && c && !isNaN(c)) out.push({ id: `vote-${v.id}`, title: `Vote: ${title}`, cat: 'voting', allDay: false, start: o, end: c, important: v.priority !== 'low', link: v.vote_url, description: [v.app ? 'Voting app: ' + v.app : '', v.vote_type || ''].filter(Boolean).join(' · '), members: [], auto: true });
+    else if (c && !isNaN(c)) out.push({ id: `vote-${v.id}`, title: `Vote deadline: ${title}`, cat: 'vote_deadline', allDay: false, start: c, end: null, important: true, link: v.vote_url, members: [], auto: true });
+  });
   (D.todo.tasks || []).forEach(t => {
     if (!t.deadline || !/vote/.test(t.category || '')) return;
     const s = new Date(t.deadline); if (isNaN(s)) return;
@@ -54,6 +60,14 @@ function keysOf(ev, tz) {
   if (ev.allDay) { const ks = []; for (let k = ev.date; k <= ev.endKey && ks.length < 62; k = addDays(k, 1)) ks.push(k); return ks; }
   const a = dayKeyIn(ev.start, tz), b = ev.end ? dayKeyIn(ev.end, tz) : a;
   const ks = []; for (let k = a; k <= b && ks.length < 62; k = addDays(k, 1)) ks.push(k); return ks;
+}
+// Countdown target: start if it hasn't begun, end if it is in progress (e.g. a voting period)
+const endOf = ev => ev.allDay ? kstMidnight(addDays(ev.endKey, 1)) : ev.end;
+export function cdTarget(ev) {
+  const now = Date.now();
+  if (ev.start > now) return { iso: ev.start.toISOString(), label: 'Starts in', ongoing: false };
+  const e = endOf(ev);
+  return e && e > now ? { iso: e.toISOString(), label: 'Ends in', ongoing: true } : null;
 }
 const isPast = ev => (ev.allDay ? kstMidnight(addDays(ev.endKey, 1)) : (ev.end || new Date(+ev.start + 2 * 36e5))) < Date.now();
 export const upcoming = (n = 6, filter = () => true) => allEvents().filter(e => !isPast(e) && filter(e)).slice(0, n);
@@ -67,7 +81,8 @@ export function evRow(ev, tz = LOCAL_TZ) {
   return `<div class="ev" data-ev="${esc(ev.id)}" role="button" tabindex="0" style="--c:${c[2]}">
     <div class="ev-date"><span>${esc(p.m)}</span><b>${p.d}</b><span>${esc(p.wd)}</span></div>
     <div><div class="row" style="gap:8px"><span class="pill" style="color:${c[2]}"><i></i>${esc(c[1])}</span>
-      ${ev.important && !isPast(ev) ? `<span class="small cd" data-cd="${ev.start.toISOString()}"></span>` : ''}</div>
+      ${(() => { const t = cdTarget(ev); if (!t) return ''; if (t.ongoing) return `<span class="pill" style="color:var(--neon)">● Ongoing</span><span class="small mute">ends in <span class="cd" data-cd="${t.iso}"></span></span>`;
+        return ev.important ? `<span class="small cd" data-cd="${t.iso}"></span>` : ''; })()}</div>
       <div class="ev-title" style="margin-top:5px">${esc(ev.title)}${(ev.members || []).includes(getBias()) ? heart(getBias()) : ''}</div><div class="small mute">${esc(when)}${ev.location ? ' · ' + esc(ev.location) : ''}</div></div></div>`;
 }
 export function bindEventClicks(root) {
@@ -89,7 +104,7 @@ export function eventModal(ev) {
   })();
   openModal(`<span class="pill" style="color:${c[2]}"><i></i>${esc(c[1])}</span>
     <h2 style="margin:12px 40px 16px 0">${esc(ev.title)}</h2>
-    ${!isPast(ev) ? `<div style="margin-bottom:16px">${bigCountdown(ev.start.toISOString())}</div>` : '<p class="small mute" style="margin-bottom:12px">This event has passed.</p>'}
+    ${(() => { const t = cdTarget(ev); return t ? `<p class="small mute" style="margin-bottom:6px">${t.ongoing ? '● In progress — ends in' : 'Starts in'}</p><div style="margin-bottom:16px">${bigCountdown(t.iso)}</div>` : '<p class="small mute" style="margin-bottom:12px">This event has passed.</p>'; })()}
     <dl class="info-table" style="margin:0">${when}
       ${ev.location ? `<div class="info-row"><dt>Where</dt><dd>${esc(ev.location)}</dd></div>` : ''}
       ${mem.length ? `<div class="info-row"><dt>Members</dt><dd>${mem.map(m => `<a href="#member-${esc(m.id)}" style="color:${esc(m.color)}">${esc(m.stage_name)}</a>`).join(', ')}</dd></div>` : ''}
@@ -156,7 +171,7 @@ function mount(root) {
     root.querySelector('#featured').innerHTML = feat.map(e => { const c = cat(e.cat);
       return `<div class="card hover" data-ev="${esc(e.id)}" role="button" tabindex="0" style="cursor:pointer;border-color:${c[2]}55">
         <div class="spread"><span class="pill" style="color:${c[2]}"><i></i>${esc(c[1])}</span><span class="small mute">${e.allDay ? fmtKey(e.date, { day: 'numeric', month: 'short' }) : fmtDate(e.start, TZ(), { day: 'numeric', month: 'short' }) + ' · ' + fmtTime(e.start, TZ())}</span></div>
-        <h3 style="margin:10px 0 12px;font-size:1.1rem">${esc(e.title)}</h3>${bigCountdown(e.start.toISOString())}</div>`; }).join('');
+        <h3 style="margin:10px 0 4px;font-size:1.1rem">${esc(e.title)}</h3>${(() => { const t = cdTarget(e); return t ? `<p class="small mute" style="margin-bottom:10px">${t.ongoing ? '● In progress — ends in' : 'Starts in'}</p>${bigCountdown(t.iso)}` : ''; })()}</div>`; }).join('');
   }
   function eventsByDay(fromK, toK) {
     const map = {};
