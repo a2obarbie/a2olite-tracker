@@ -121,6 +121,9 @@
     "show_on_this_day": true,
     "featured_video": "https://www.youtube.com/watch?v=D968qfUZMUE"
   },
+  "spotify": {
+    "kworb_url": ""
+  },
   "analytics": {
     "endpoint": "https://lite-counter.safatimdiop.workers.dev/",
     "timezone": "Asia/Seoul"
