@@ -13,7 +13,12 @@
           "url": "https://open.spotify.com/search/A2O%20LITE%20NEON"
         }
       ],
-      "playlists": [],
+      "playlists": [
+        {
+          "name": "SOULITE focused playlist",
+          "url": "https://open.spotify.com/playlist/7JdQ1e7dCmXOfO4Rg5yVqY?si=dgLR68MyTzODg8MtoC2Tug"
+        }
+      ],
       "mvs": [],
       "tips": [
         "Stream while logged in, with the sound on the platform to at least 50% up. Your device's volume can be lower",
@@ -39,7 +44,7 @@
       "tips": [
         "Watch while logged in, from the official channel.",
         "Watch to the end and don't skip the ads.",
-        "Don't loop the same video non-stop: mix in other videos."
+        "Don't loop the same video non-stop: mix in other videos or put them in playlist and fillers"
       ],
       "guide": ""
     },
