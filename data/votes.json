@@ -2,6 +2,7 @@
   "team": {
     "title": "Voting team instructions",
     "name": "",
+    "link": "",
     "updated": "",
     "notes": [
       {
@@ -16,6 +17,7 @@
       "published": true,
       "type": "award",
       "show": "2027 MBN K-Music Awards (MKMA).",
+      "short": "",
       "title": "Fandora Choice – Group (Female) / Popularity Award",
       "logo": "",
       "app": "Fandora",
@@ -38,6 +40,7 @@
       "published": true,
       "type": "award",
       "show": "41st Golden Disc Awards",
+      "short": "",
       "title": "Rookie Popular Artist Award",
       "logo": "",
       "app": "CHOEAEDOL",
@@ -60,6 +63,7 @@
       "published": true,
       "type": "award",
       "show": "D-Awards 2027",
+      "short": "",
       "title": "Best Rising Star-Female",
       "logo": "",
       "app": "Kiwing",
@@ -82,6 +86,7 @@
       "published": true,
       "type": "award",
       "show": "Annual MPick 2026",
+      "short": "Mpick 26",
       "title": "Rookie-New Female Artist",
       "logo": "",
       "app": "Muniverse",
