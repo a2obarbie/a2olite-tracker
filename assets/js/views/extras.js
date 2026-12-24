@@ -148,22 +148,23 @@ export function magazinesPage(arg) {
 // ================= ACHIEVEMENTS & MILESTONES =================
 export const ACH_TYPES = { win: ['🏆', 'Music show win'], award: ['🎖️', 'Award'], chart: ['📈', 'Chart'], views: ['▶️', 'Views'], sales: ['💿', 'Sales'], followers: ['👥', 'Followers'], milestone: ['✨', 'Milestone'], other: ['⭐', 'Other'] };
 export function achievementsPage() {
-  const all = pub(D.achievements.items).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const all = pub(D.achievements.items).map((x, i) => [x, i]).sort((a, b) => String(b[0].date || '').localeCompare(String(a[0].date || '')) || a[1] - b[1]).map(x => x[0]);
   const used = Object.keys(ACH_TYPES).filter(k => all.some(x => (x.type || 'other') === k));
   const S = { t: '' };
   return {
     title: 'Achievements & Milestones',
-    html: `${headH('A2O LITE', 'Achievements & Milestones', 'Wins, awards, chart records and milestones, with their sources.')}
+    html: `${headH('A2O LITE', 'Achievements & Milestones', 'Wins, awards, chart records and milestones.')}
       ${used.length > 1 ? `<div class="chips" data-tf><button class="chip" data-t="" aria-pressed="true">All</button>${used.map(k => `<button class="chip" data-t="${k}" aria-pressed="false">${ACH_TYPES[k][0]} ${ACH_TYPES[k][1]}</button>`).join('')}</div>` : ''}
       <div id="achList"></div>`,
     mount(root) {
       const draw = () => {
         const l = all.filter(x => !S.t || (x.type || 'other') === S.t);
         if (!l.length) { root.querySelector('#achList').innerHTML = emptyBox('Nothing here yet', 'Achievements and milestones are added in the admin space (Achievements & Milestones).'); return; }
-        const years = new Map(); l.forEach(x => { const y = String(x.date || '').slice(0, 4) || '—'; if (!years.has(y)) years.set(y, []); years.get(y).push(x); });
-        root.querySelector('#achList').innerHTML = [...years].map(([y, items]) => `<section class="section"><h2 class="ach-year">${esc(y)}</h2><ol class="ach-tl">${items.map(x => { const t = ACH_TYPES[x.type] || ACH_TYPES.other, img = asset(x.image);
+        const years = new Map(); l.forEach(x => { const y = String(x.date || '').slice(0, 4); if (!years.has(y)) years.set(y, []); years.get(y).push(x); });
+        const dated = [...years.keys()].some(Boolean);
+        root.querySelector('#achList').innerHTML = [...years].map(([y, items]) => `<section class="section">${dated ? `<h2 class="ach-year">${esc(y || 'More')}</h2>` : ''}<ol class="ach-tl">${items.map(x => { const t = ACH_TYPES[x.type] || ACH_TYPES.other, img = asset(x.image);
           return `<li class="ach"><span class="ach-ic" aria-hidden="true">${t[0]}</span><div class="card ach-card">${img ? `<img class="ach-img" src="${esc(img)}" alt="" loading="lazy">` : ''}<div>
-            <span class="tiny mute">${dateTxt(x.date)} · ${esc(t[1])}${(x.members || []).length ? ' · ' + esc(x.members.map(memberName).join(', ')) : ''}</span>
+            <span class="tiny mute">${[dateTxt(x.date), t[1], (x.members || []).map(memberName).join(', ')].filter(Boolean).map(esc).join(' · ')}</span>
             <h3>${esc(x.title)}</h3>${x.description ? `<p class="small">${esc(x.description)}</p>` : ''}
             ${safeUrl(x.source_url) ? `<a class="tiny" style="color:var(--neon)" href="${esc(x.source_url)}" target="_blank" rel="noopener">Source ↗</a>` : ''}</div></div></li>`; }).join('')}</ol></section>`).join('');
       };

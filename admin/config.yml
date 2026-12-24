@@ -774,11 +774,11 @@ collections:
           - name: items
             label: Items
             widget: list
-            summary: "{{fields.date}} — {{fields.title}}"
+            summary: "{{fields.title}} ({{fields.type}})"
             fields:
               - { name: id, label: "ID (unique)", widget: string }
               - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
-              - { name: date, label: "Date (YYYY-MM-DD)", widget: string }
+              - { name: date, label: "Date (optional, YYYY-MM-DD)", widget: string, required: false }
               - name: type
                 label: Type
                 widget: select
@@ -795,7 +795,7 @@ collections:
               - { name: description, label: Details, widget: text, required: false }
               - { name: members, label: "Members concerned (IDs, empty = group)", widget: list, required: false }
               - { name: image, label: Photo, widget: image, required: false }
-              - { name: source_url, label: Source (link), widget: string }
+              - { name: source_url, label: "Source link (optional)", widget: string, required: false }
 
   # ------------------------------------------------------------------ LANGUAGES
   - name: i18n
