@@ -1,3 +1,61 @@
 {
-  "sets": []
+  "sets": [
+    {
+      "id": "neon-ver",
+      "published": true,
+      "album": "neon",
+      "version": "",
+      "source_type": "broadcast",
+      "source_name": "M-Countdown",
+      "date": "2026-10-13",
+      "note": "",
+      "cards": [
+        {
+          "member": "young",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798132671079.png"
+        },
+        {
+          "member": "vora",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798132695975.png"
+        },
+        {
+          "member": "ayune",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798132732221.png"
+        },
+        {
+          "member": "himeki",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798132744768.png"
+        },
+        {
+          "member": "xili",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798132761760.png"
+        },
+        {
+          "member": "merci",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798133018611.png"
+        },
+        {
+          "member": "aijing",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798133033442.png"
+        },
+        {
+          "member": "rada",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798133049289.png"
+        },
+        {
+          "member": "oa",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798133059547.png"
+        }
+      ]
+    }
+  ]
 }
