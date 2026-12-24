@@ -1,5 +1,5 @@
 import { D, esc, asset, photo, toAdd, member, fmtKey, nextYearly, diffDays, todayKey, KST, openModal, getBias, setBias, heart } from '../core.js';
-import { photocardsBlock, bindPhotocards, pcSets, magazinesOf, magCard } from './extras.js';
+import { photocardsBlock, bindPhotocards, pcSets, magazinesOf, magCard, bindMagazines } from './extras.js';
 import { memberCarousel, mountCarousel } from './carousel.js';
 import { videoCard, bindVideoClicks } from './videos.js';
 import { postCard, mountPosts } from './social.js';
@@ -76,14 +76,14 @@ export function memberPage(id) {
         photocards: () => `${data.pcCount ? photocardsBlock(m.id) : ''}${data.photocards.length ? `<div class="pcards" style="margin-top:14px">${data.photocards.map((p, i) => `<div><button class="pcard" data-pc="${i}" style="border:0;padding:0;width:100%;background:none"><img src="${esc(asset(p.image))}" alt="${esc(p.name || 'Photocard')}" loading="lazy"></button>
             <p class="small" style="margin-top:6px;font-weight:700">${esc(p.name || '')}</p><p class="tiny mute">${esc(p.release || '')}</p></div>`).join('')}</div>` : ''}${!data.pcCount && !data.photocards.length ? empty('photocards', 'Photocards will be added from the admin space.') : ''}
           <p class="small" style="margin-top:12px"><a href="#photocards-${esc(m.id)}" style="color:var(--neon);font-weight:700">Full photocard collection →</a></p>`,
-        magazines: () => data.magazines.length ? `<div class="mag-grid">${data.magazines.map(magCard).join('')}</div>` : empty('magazine covers', 'Magazine covers featuring this member will appear here.'),
+        magazines: () => data.magazines.length ? `<div class="mag-grid">${data.magazines.map(g => magCard(g, m.id)).join('')}</div>` : empty('magazine covers', 'Magazine covers featuring this member will appear here.'),
       };
       const show = k => {
         root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === k)));
         panel.innerHTML = `<div class="tab-panel">${R[k]()}</div>`;
         if (k === 'posts') mountPosts(panel);
       };
-      bindPhotocards(panel);
+      bindPhotocards(panel); bindMagazines(panel);
       root.querySelector('#biasToggle').onclick = () => { setBias(getBias() === m.id ? 'all' : m.id); };
       root.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) show(b.dataset.tab); });
       root.querySelector('.tabs').addEventListener('keydown', e => {

@@ -798,3 +798,18 @@ details[open]>summary.fold h2::after{transform:rotate(45deg)}
 .bias-toggle{border:1px solid var(--c);background:transparent;color:var(--c);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.82rem;cursor:pointer}
 .bias-toggle.on{background:var(--c);color:#0b0d0b}
 @media(max-width:420px){.topbar .era-tag{display:none}}
+
+/* ===== v4.11: magazine covers per member ===== */
+.mag-who{position:absolute;left:8px;bottom:8px;background:#000c;color:var(--c);font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent)}
+.mag-more button{position:relative;width:52px}
+.mag-more button span{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;font-size:.52rem;font-weight:700;padding:1px 2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mag-more button.is-bias{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot)}
+.mag-zoom .mz-stage{display:flex;align-items:center;justify-content:center;gap:8px}
+.mag-zoom .mz-stage img{max-height:68vh;min-width:0}
+.mz-nav{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
+.mz-thumbs{display:flex;gap:6px;overflow-x:auto;justify-content:center;margin-top:10px;padding-bottom:4px}
+.mz-thumbs button{position:relative;flex:none;width:48px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;padding:0;border:1px solid var(--line2);opacity:.55;background:none}
+.mz-thumbs button.on{opacity:1;border-color:var(--neon);box-shadow:0 0 0 1px var(--neon)}
+.mz-thumbs img{width:100%;height:100%;object-fit:cover}
+.mz-thumbs span{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;font-size:.5rem;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden}
+@media(max-width:560px){.mz-nav{display:none}}

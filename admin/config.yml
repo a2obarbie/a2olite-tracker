@@ -743,7 +743,22 @@ collections:
                 summary: "{{fields.label}}"
                 fields:
                   - { name: image, label: Cover photo, widget: image }
-                  - { name: label, label: "Label (e.g. Ver. A, Oa cover)", widget: string, required: false }
+                  - name: member
+                    label: "Who is on this cover"
+                    widget: select
+                    required: false
+                    options:
+                      - { label: "Group (whole group)", value: group }
+                      - { label: Young, value: young }
+                      - { label: Vora, value: vora }
+                      - { label: Ayune, value: ayune }
+                      - { label: Himeki, value: himeki }
+                      - { label: Xili, value: xili }
+                      - { label: Merci, value: merci }
+                      - { label: Aijing, value: aijing }
+                      - { label: Rada, value: rada }
+                      - { label: Oa, value: oa }
+                  - { name: label, label: "Label (optional, e.g. Ver. A)", widget: string, required: false }
               - { name: buy_url, label: Where to buy (link), widget: string, required: false }
               - { name: source_url, label: Official source (link), widget: string, required: false }
 

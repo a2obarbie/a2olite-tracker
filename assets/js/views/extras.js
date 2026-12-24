@@ -82,19 +82,54 @@ export function photocardsPage(arg) {
 }
 
 // ================= MAGAZINES =================
+// Each cover can be linked to a member (or to the group). If not set, it is guessed from its label ("Oa cover").
+export function coverWho(c) {
+  if (c.member) return c.member;
+  const l = String(c.label || '').toLowerCase();
+  if (/\bgroup\b|단체/.test(l)) return 'group';
+  const m = D.memberList.find(x => new RegExp(`(^|[^a-z])(${x.id}|${x.stage_name.toLowerCase()})([^a-z]|$)`).test(l));
+  return m ? m.id : '';
+}
+const coversOf = g => (g.covers || []).filter(c => c && c.image).map(c => ({ ...c, who: coverWho(c) }));
 export const magazines = () => pub(D.magazines.magazines).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-export const magazinesOf = id => magazines().filter(g => (g.members || []).includes(id));
-export function magCard(g) {
-  const cov = (g.covers || []).filter(c => c.image);
+export const magazinesOf = id => magazines().filter(g => coversOf(g).some(c => c.who === id) || (g.members || []).includes(id));
+const whoName = w => w === 'group' ? 'Group' : w ? memberName(w) : '';
+// cover order: the one asked for, then group, then the bias, then the others
+function orderCovers(g, focus) {
+  const b = store.get('bias', ''), rank = c => c.who === focus ? 0 : c.who === 'group' ? 1 : c.who && c.who === b ? 2 : 3;
+  return coversOf(g).map((c, i) => [c, i]).sort((x, y) => rank(x[0]) - rank(y[0]) || x[1] - y[1]).map(x => x[0]);
+}
+export function magCard(g, focus = '') {
+  const cov = orderCovers(g, focus), main = cov[0], b = store.get('bias', '');
   const who = g.group_cover ? 'A2O LITE' : (g.members || []).map(memberName).join(', ');
-  return `<article class="mag"><button class="mag-cover" ${cov[0] ? `data-zoom="${esc(asset(cov[0].image))}" data-cap="${esc(`${g.magazine}${g.issue ? ' · ' + g.issue : ''}`)}"` : 'disabled'}>
-      ${cov[0] ? `<img src="${esc(asset(cov[0].image))}" alt="${esc(g.magazine)} cover" loading="lazy">` : photo('', '', { note: 'Cover to add' })}
+  return `<article class="mag" data-mag="${esc(g.id)}" data-focus="${esc(focus)}"><button class="mag-cover" data-cov="0" ${main ? '' : 'disabled'}>
+      ${main ? `<img src="${esc(asset(main.image))}" alt="${esc(g.magazine)} cover" loading="lazy">` : photo('', '', { note: 'Cover to add' })}
+      ${main?.who ? `<span class="mag-who" style="--c:${esc(member(main.who)?.color || '#39ff14')}">${esc(whoName(main.who))}${main.who === b ? ' ♥' : ''}</span>` : ''}
       ${cov.length > 1 ? `<span class="mag-n">${cov.length} covers</span>` : ''}</button>
     <div class="mag-info"><b>${esc(g.magazine)}</b><span class="tiny mute">${esc(g.issue || '')}${g.issue && g.date ? ' · ' : ''}${dateTxt(g.date)}</span>
       ${who ? `<span class="tiny">${esc(who)}</span>` : ''}
       <div class="row" style="gap:6px;margin-top:6px">${safeUrl(g.buy_url) ? `<a class="btn sm" href="${esc(g.buy_url)}" target="_blank" rel="noopener">Buy ↗</a>` : ''}${safeUrl(g.source_url) ? `<a class="btn sm ghost" href="${esc(g.source_url)}" target="_blank" rel="noopener">Source ↗</a>` : ''}</div></div>
-    ${cov.length > 1 ? `<div class="mag-more">${cov.slice(1).map(c => `<button data-zoom="${esc(asset(c.image))}" data-cap="${esc(`${g.magazine} · ${c.label || ''}`)}"><img src="${esc(asset(c.image))}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</article>`;
+    ${cov.length > 1 ? `<div class="mag-more">${cov.slice(1).map((c, i) => `<button data-cov="${i + 1}" title="${esc(whoName(c.who) || c.label || '')}" ${c.who === b ? 'class="is-bias"' : ''}><img src="${esc(asset(c.image))}" alt="" loading="lazy"><span>${esc(whoName(c.who) || c.label || '')}</span></button>`).join('')}</div>` : ''}</article>`;
 }
+// Full-screen cover gallery: all covers of the magazine, arrows / swipe, member name under each one
+function openGallery(g, focus, start) {
+  const cov = orderCovers(g, focus), b = store.get('bias', ''); let i = start;
+  const html = () => { const c = cov[i];
+    return `<figure class="zoom mag-zoom"><div class="mz-stage">${cov.length > 1 ? '<button class="mz-nav" data-mz="-1" aria-label="Previous">‹</button>' : ''}<img src="${esc(asset(c.image))}" alt="">${cov.length > 1 ? '<button class="mz-nav" data-mz="1" aria-label="Next">›</button>' : ''}</div>
+      <figcaption><b>${esc(g.magazine)}</b>${g.issue ? ' · ' + esc(g.issue) : ''}<br><span style="color:${esc(member(c.who)?.color || 'var(--neon)')};font-weight:800">${esc(whoName(c.who) || c.label || '')}${c.who === b ? ' ♥' : ''}</span> <span class="tiny mute">${i + 1}/${cov.length}</span></figcaption>
+      ${cov.length > 1 ? `<div class="mz-thumbs">${cov.map((x, k) => `<button data-mzi="${k}" class="${k === i ? 'on' : ''}"><img src="${esc(asset(x.image))}" alt=""><span>${esc(whoName(x.who) || '')}</span></button>`).join('')}</div>` : ''}</figure>`; };
+  openModal(`<div id="mzBox">${html()}</div>`);
+  const box = document.getElementById('mzBox'), go = n => { i = (n + cov.length) % cov.length; box.innerHTML = html(); };
+  box.onclick = e => { const n = e.target.closest('[data-mz]'), t = e.target.closest('[data-mzi]'); if (n) go(i + +n.dataset.mz); if (t) go(+t.dataset.mzi); };
+  let x0 = null; box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  const key = e => { if (!document.getElementById('mzBox')) return removeEventListener('keydown', key); if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1); };
+  addEventListener('keydown', key);
+}
+export const bindMagazines = root => root.addEventListener('click', e => {
+  const btn = e.target.closest('[data-cov]'); if (!btn) return; const card = btn.closest('[data-mag]'); if (!card) return;
+  const g = magazines().find(x => x.id === card.dataset.mag); if (g) openGallery(g, card.dataset.focus, +btn.dataset.cov);
+});
 export const bindZoom = root => root.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z && z.dataset.zoom) zoom(z.dataset.zoom, z.dataset.cap, esc(z.dataset.cap)); });
 export function magazinesPage(arg) {
   const S = { m: arg || '' };
@@ -102,10 +137,10 @@ export function magazinesPage(arg) {
     title: 'Magazines',
     html: `${headH('Covers', 'Magazines', 'Magazine covers featuring A2O LITE and its members.')}${memberChips(S.m, true)}<div id="magList"></div>`,
     mount(root) {
-      const draw = () => { const l = magazines().filter(g => !S.m || (S.m === 'group' ? g.group_cover : (g.members || []).includes(S.m)));
-        root.querySelector('#magList').innerHTML = l.length ? `<div class="mag-grid">${l.map(magCard).join('')}</div>` : emptyBox('No magazine cover yet', 'Covers are added in the admin space (Magazines).'); };
+      const draw = () => { const l = !S.m ? magazines() : S.m === 'group' ? magazines().filter(g => g.group_cover || coversOf(g).some(c => c.who === 'group')) : magazinesOf(S.m);
+        root.querySelector('#magList').innerHTML = l.length ? `<div class="mag-grid">${l.map(g => magCard(g, S.m)).join('')}</div>` : emptyBox('No magazine cover yet', 'Covers are added in the admin space (Magazines).'); };
       root.querySelector('[data-mf]').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; S.m = b.dataset.m; root.querySelectorAll('[data-mf] .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); };
-      bindZoom(root.querySelector('#magList')); draw();
+      bindMagazines(root.querySelector('#magList')); draw();
     },
   };
 }
