@@ -10,12 +10,25 @@ export function ytIdFor(song) {
   const v = D.allVideos.find(x => x.category === 'mv' && x.title.toLowerCase().includes(t));
   return v?.id || '';
 }
+export const spotifyTrackId = song => (String(song.spotify_url || '').match(/track\/([A-Za-z0-9]{22})/) || [])[1] || (song.id || '').replace(/^sp-/, '');
+// Songs listed in Status: those from the admin space, plus any A2O LITE track found automatically on kworb.
+export function statusSongs() {
+  const songs = [...(D.stats.songs || [])], linked = new Set(songs.map(spotifyTrackId));
+  Object.entries(D.spotify_history.tracks || {}).forEach(([id, t]) => { if (!linked.has(id) && !t.feature) songs.push({ id: 'sp-' + id, title: t.title, spotify_url: 'https://open.spotify.com/track/' + id, auto: true }); });
+  return songs;
+}
 export function series(song, platform) {
   let pts = [];
-  if (platform === 'spotify') pts = (song.spotify || []).filter(p => p.date && p.total !== '' && p.total != null).map(p => ({ d: String(p.date).slice(0, 10), v: +p.total, src: p.source }));
+  if (platform === 'spotify') {
+    // automatic points (kworb.net, daily) + points typed in the admin space; a typed point wins on the same day
+    const tid = spotifyTrackId(song), auto = (D.spotify_history.tracks || {})[tid]?.points || [], by = new Map();
+    auto.forEach(p => by.set(p.d, { d: p.d, v: +p.total, kd: p.daily ?? null, src: 'kworb.net' }));
+    (song.spotify || []).filter(p => p.date && p.total !== '' && p.total != null).forEach(p => by.set(String(p.date).slice(0, 10), { d: String(p.date).slice(0, 10), v: +p.total, src: p.source }));
+    pts = [...by.values()];
+  }
   else { const id = ytIdFor(song); pts = (D.youtube_history[id]?.points || []).map(p => ({ d: p.d, v: +p.v })); }
   pts = pts.filter(p => !isNaN(p.v)).sort((a, b) => a.d.localeCompare(b.d));
-  return pts.map((p, i) => ({ ...p, daily: i && dayGap(pts[i - 1].d, p.d) === 1 ? p.v - pts[i - 1].v : null }));
+  return pts.map((p, i) => ({ ...p, daily: p.kd != null ? p.kd : i && dayGap(pts[i - 1].d, p.d) === 1 ? p.v - pts[i - 1].v : null }));
 }
 const dayGap = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 export function summary(pts) {
@@ -62,12 +75,12 @@ function drawChart(box, pts, mode, color) {
 }
 
 export function page() {
-  const songs = D.stats.songs || [];
+  const songs = statusSongs();
   const rows = songs.map(s => ({ s, sp: summary(series(s, 'spotify')), yt: summary(series(s, 'youtube')) }));
   const sum = (k, f) => rows.reduce((a, r) => a + (r[k]?.[f] ?? 0), 0);
   const anySp = rows.some(r => r.sp), anyYt = rows.some(r => r.yt);
   const spDate = rows.map(r => r.sp?.date).filter(Boolean).sort().pop(), ytDate = rows.map(r => r.yt?.date).filter(Boolean).sort().pop();
-  const spSources = [...new Set(songs.flatMap(s => (s.spotify || []).map(p => p.source)).filter(Boolean))];
+  const spSources = [...new Set([...songs.flatMap(s => (s.spotify || []).map(p => p.source)), D.spotify_history.source].filter(Boolean))];
   const kpi = (label, val, sub, cls = '') => `<div class="card kpi"><span>${label}</span><b class="${cls}">${val}</b><small class="mute">${sub}</small></div>`;
   return {
     title: 'Status',

@@ -6,12 +6,12 @@ export const LOCAL_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC
 // ---------- data ----------
 const FILES = ['site', 'members', 'events', 'todo', 'guides', 'videos', 'videos_manual', 'posts', 'feed', 'meta',
   'votes', 'stats', 'youtube_history', 'goals', 'streaming', 'albums', 'tips', 'notices', 'cheer', 'updates',
-  'achievements', 'magazines', 'photocards', 'i18n'];
+  'achievements', 'magazines', 'photocards', 'i18n', 'spotify_history'];
 const FALLBACK = { site: { group: {} }, members: { members: [] }, events: { events: [] }, todo: { tasks: [] }, guides: { categories: [], guides: [] },
   videos: { videos: [] }, videos_manual: { videos: [] }, posts: { posts: [] }, feed: { items: [] }, meta: {},
   votes: { votes: [], shows: [] }, stats: { songs: [] }, youtube_history: {}, goals: { goals: [] }, streaming: { platforms: [] },
   albums: { albums: [] }, tips: { tips: [] }, notices: { notices: [] }, cheer: { fanchants: [], radio: [] }, updates: { updates: [] },
-  achievements: { items: [] }, magazines: { magazines: [] }, photocards: { sets: [] }, i18n: { languages: [] } };
+  achievements: { items: [] }, magazines: { magazines: [] }, photocards: { sets: [] }, i18n: { languages: [] }, spotify_history: { tracks: {} } };
 export async function loadAll() {
   const v = Math.floor(Date.now() / 3e5); // refresh cache every 5 min
   await Promise.all(FILES.map(async f => {

@@ -157,13 +157,17 @@ async function writeCalendar() {
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LITE Tracker//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:A2O LITE', 'REFRESH-INTERVAL;VALUE=DURATION:PT1H'];
   const allDay = (id, title, day, endDay = day) => { const nx = new Date(endDay + 'T00:00:00Z'); nx.setUTCDate(nx.getUTCDate() + 1);
     L.push('BEGIN:VEVENT', `UID:${id}@lite-tracker`, `DTSTAMP:${z(Date.now())}`, `DTSTART;VALUE=DATE:${day.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${nx.toISOString().slice(0, 10).replace(/-/g, '')}`, `SUMMARY:${e(title)}`, 'END:VEVENT'); };
-  events.forEach(ev => {
-    if (!ev.start) return;
+  const fx = t => String(t || '').trim().replace(/T(\d)(?=:)/, 'T0$1'), seen = new Map();
+  events.forEach(ev0 => { try {
+    if (!ev0.start) return;
+    const n = (seen.get(ev0.id) || 0) + 1; seen.set(ev0.id, n);
+    const ev = { ...ev0, id: n > 1 ? `${ev0.id}-${n}` : ev0.id, start: fx(ev0.start), end: ev0.end ? fx(ev0.end) : '' };
+    if (isNaN(new Date(ev.start))) return log('Calendar: skipped event with an invalid date:', ev0.id);
     if (ev.all_day || /^\d{4}-\d{2}-\d{2}$/.test(ev.start)) return allDay(ev.id, 'A2O LITE · ' + ev.title, ev.start.slice(0, 10), (ev.end || ev.start).slice(0, 10));
-    const end = ev.end ? new Date(ev.end) : new Date(new Date(ev.start).getTime() + 36e5);
+    const end = ev.end && !isNaN(new Date(ev.end)) ? new Date(ev.end) : new Date(new Date(ev.start).getTime() + 36e5);
     L.push('BEGIN:VEVENT', `UID:${ev.id}@lite-tracker`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(ev.start)}`, `DTEND:${z(end)}`, `SUMMARY:${e('A2O LITE · ' + ev.title)}`,
       ...(ev.location ? [`LOCATION:${e(ev.location)}`] : []), ...(ev.description ? [`DESCRIPTION:${e(ev.description)}`] : []), ...(ev.link ? [`URL:${ev.link}`] : []), 'END:VEVENT');
-  });
+  } catch (err) { log('Calendar: skipped event', ev0.id, err.message); } });
   const y = new Date().getUTCFullYear();
   members.filter(m => /^\d{4}-\d{2}-\d{2}$/.test(m.birthday || '')).forEach(m => { for (const yy of [y, y + 1]) allDay(`bday-${m.id}-${yy}`, `${m.stage_name}'s birthday 🎂`, `${yy}${m.birthday.slice(4)}`); });
   const d = site.group?.debut_date;
@@ -191,12 +195,54 @@ async function updateHistory(videos) {
   return hist;
 }
 
+// Spotify streams from kworb.net (Spotify has no public API for play counts). kworb refreshes once a day,
+// so the page is read every 3 hours. Points go to data/spotify_history.json (one per kworb day, per track).
+const numOf = t => { const d = String(t).replace(/<[^>]+>/g, '').replace(/[^\d]/g, ''); return d ? +d : null; };
+export function parseKworb(html) {
+  const up = /Last updated:\s*(\d{4})\/(\d{2})\/(\d{2})/i.exec(html);
+  const date = up ? `${up[1]}-${up[2]}-${up[3]}` : null;
+  const tracks = [];
+  for (const [, row] of html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const link = /<a[^>]+href="[^"]*track\/([A-Za-z0-9]{22})[^"]*"[^>]*>([\s\S]*?)<\/a>/i.exec(row); if (!link) continue;
+    const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(m => m[1]);
+    const nums = cells.filter(c => !/track\//.test(c)).map(numOf);
+    if (nums[0] == null) continue;
+    const cellWithLink = cells.find(c => /track\//.test(c)) || '';
+    tracks.push({ id: link[1], title: decode(link[2].replace(/<[^>]+>/g, '').trim()), feature: /^\s*(<[^>]+>\s*)*\*/.test(cellWithLink), total: nums[0], daily: nums[1] ?? null });
+  }
+  return { date, tracks };
+}
+async function updateSpotify() {
+  const prev = await read('data/spotify_history.json', { tracks: {} });
+  const stats = (await read('data/stats.json', { songs: [] })).songs;
+  let url = site.spotify?.kworb_url || '';
+  if (!url) url = stats.flatMap(s => (s.spotify || []).map(p => p.source)).find(x => /kworb\.net\/spotify\/artist\//.test(x || '')) || '';
+  if (!url) { log('Spotify: no kworb page set'); return prev; }
+  if (prev.checked && Date.now() - new Date(prev.checked) < 2.5 * 36e5 && !process.env.FORCE_SPOTIFY) return prev;
+  const r = await fetch(url, { headers: { 'user-agent': 'LITE-Tracker fan site (GitHub Actions)' } });
+  if (!r.ok) throw new Error('kworb ' + r.status);
+  const { date, tracks } = parseKworb(await r.text());
+  if (!tracks.length) throw new Error('kworb: no track found on the page');
+  const day = date || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+  const out = { source: url, checked: new Date().toISOString(), kworb_date: date, tracks: prev.tracks || {} };
+  for (const t of tracks) {
+    const h = out.tracks[t.id] ||= { title: t.title, points: [] }; h.title = t.title; h.feature = t.feature;
+    const last = h.points.at(-1), pt = { d: day, total: t.total, ...(t.daily != null ? { daily: t.daily } : {}) };
+    if (last?.d === day) Object.assign(last, pt); else if (!last || last.d < day) h.points.push(pt);
+    if (h.points.length > 1100) h.points.splice(0, h.points.length - 1100);
+  }
+  log('Spotify (kworb):', tracks.length, 'tracks, data of', day);
+  return out;
+}
+
 const safe = async (name, fn, fb) => { try { return await fn(); } catch (e) { console.error(`[update] ${name} failed:`, e.message); return fb; } };
 const videos = await safe('videos', updateVideos, prev.videos);
 const feed = await safe('feed', updateFeed, await read('data/feed.json', { items: [] }));
 await safe('calendar', writeCalendar);
 const history = await safe('history', () => updateHistory(videos), await read('data/youtube_history.json', {}));
 await write('data/youtube_history.json', history);
+const spotify = await safe('spotify', updateSpotify, null);
+if (spotify) await write('data/spotify_history.json', spotify);
 await write('data/videos.json', { videos });
 await write('data/feed.json', feed);
 await write('data/meta.json', { updatedAt: new Date().toISOString() });

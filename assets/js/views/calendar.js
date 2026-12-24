@@ -22,7 +22,7 @@ export function allEvents() {
     const base = { id: e.id || e.start + e.title, title: e.title, cat: e.category || 'official', allDay, important: !!e.important,
       location: e.location, description: e.description, link: e.link, members: e.members || [] };
     if (allDay) { const k = String(e.start).slice(0, 10); out.push({ ...base, date: k, endKey: e.end ? String(e.end).slice(0, 10) : k, start: kstMidnight(k) }); }
-    else { const s = new Date(e.start); if (isNaN(s)) return; out.push({ ...base, start: s, end: e.end ? new Date(e.end) : null }); }
+    else { const fx = t => new Date(String(t).trim().replace(/T(\d)(?=:)/, 'T0$1')), s = fx(e.start); if (isNaN(s)) return; const en = e.end ? fx(e.end) : null; out.push({ ...base, start: s, end: en && !isNaN(en) ? en : null }); }
   });
   const y = +todayKey(KST).slice(0, 4);
   D.memberList.forEach(m => {

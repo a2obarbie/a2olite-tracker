@@ -8,6 +8,14 @@ export function goalCurrent(g) {
   if (g.platform === 'youtube' && g.youtube_id && D.youtube_history[g.youtube_id]?.points?.length) {
     const p = D.youtube_history[g.youtube_id].points.at(-1); return { value: +p.v, date: p.d, auto: true };
   }
+  // automatic for Spotify: latest total from kworb.net (track found by Spotify link, or by song title)
+  if (g.platform === 'spotify') {
+    const tr = D.spotify_history.tracks || {}, id = (String(g.spotify_url || g.link || '').match(/track\/([A-Za-z0-9]{22})/) || [])[1]
+      || Object.keys(tr).find(k => (tr[k].title || '').toLowerCase() === String(g.song || '').toLowerCase());
+    const p = tr[id]?.points?.at(-1);
+    if (p && (g.metric || 'total') === 'total') return { value: +p.total, date: p.d, auto: true };
+    if (p && g.metric === 'daily' && p.daily != null) return { value: +p.daily, date: p.d, auto: true };
+  }
   return { value: g.current === '' || g.current == null ? null : +g.current, date: g.current_date || '', auto: false };
 }
 export const activeGoals = () => (D.goals.goals || []).filter(g => g.status !== 'archived').sort((a, b) => (b.priority ? 1 : 0) - (a.priority ? 1 : 0) || String(a.deadline || '9').localeCompare(String(b.deadline || '9')));
