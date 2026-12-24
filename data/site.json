@@ -5,14 +5,19 @@
     "agency": "A2O Entertainment",
     "debut_date": "2026-10-13",
     "debut_song": "NEON",
+    "era": "NEON",
     "fandom_name": "",
     "search_terms": [
       "A2O LITE",
       "A2OLITE",
       "에이투오 라이트",
       "에이투오라이트"
-    ],
-    "era": "NEON"
+    ]
+  },
+  "feedback": {
+    "endpoint": "",
+    "google_form": "",
+    "email": ""
   },
   "hero_image": "/assets/uploads/pasted-image-1797803606625.png",
   "hero_credit": "",
@@ -117,14 +122,9 @@
     "featured_video": "https://www.youtube.com/watch?v=D968qfUZMUE"
   },
   "analytics": {
-    "endpoint": "",
+    "endpoint": "https://lite-counter.safatimdiop.workers.dev/",
     "timezone": "Asia/Seoul"
   },
   "site_url": "",
-  "donate_url": "",
-  "feedback": {
-    "endpoint": "",
-    "google_form": "",
-    "email": ""
-  }
+  "donate_url": ""
 }
