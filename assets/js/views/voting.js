@@ -1,5 +1,5 @@
-import { D, esc, safeUrl, asset, store, todayKey, KST, fmtDate, fmtTime, LOCAL_TZ, countdownText } from '../core.js';
-import { subnav, head, tipStrip, emptyBox } from './hub.js';
+import { D, esc, safeUrl, asset, store, todayKey, KST, fmtDate, fmtTime, LOCAL_TZ, countdownText, tickCountdowns } from '../core.js';
+import { subnav, head, emptyBox } from './hub.js';
 import { platformInfo } from './todo.js';
 
 // Status from the dates entered in admin
@@ -56,31 +56,75 @@ export function bindVoteChecks(root, after) {
   });
 }
 
+// ---------- voting team instructions (admin: Voting > Voting team instructions) ----------
+function teamBlock() {
+  const t = D.votes.team || {}, notes = (t.notes || []).filter(n => n && (n.title || n.text));
+  if (!notes.length) return '';
+  return `<section class="card team-card"><details ${store.get('vt.team', true) ? 'open' : ''} id="teamBox"><summary class="fold"><h2>📣 ${esc(t.title || 'Voting team instructions')}</h2>
+    <span class="small mute">${esc(t.name || '')}${t.updated ? ' · updated ' + esc(t.updated) : ''}</span></summary>
+    <div class="team-notes">${notes.map(n => `<div class="team-note">${n.title ? `<b>${esc(n.title)}</b>` : ''}${n.text ? `<p>${esc(n.text)}</p>` : ''}</div>`).join('')}</div></details></section>`;
+}
+
+// ---------- timeline (period of each vote) ----------
+const DAY = 864e5;
+const kstDay = d => new Date(new Date(d).toLocaleString('en-US', { timeZone: KST }));
+function windowFor(type) {
+  const today = new Date(todayKey(KST) + 'T00:00:00+09:00');
+  const back = type === 'award' ? 3 : 1, len = type === 'award' ? 35 : 14;
+  return { start: new Date(+today - back * DAY), days: len, today };
+}
+function timelineHead(w) {
+  return Array.from({ length: w.days }, (_, i) => { const d = new Date(+w.start + i * DAY), k = new Intl.DateTimeFormat('en-CA', { timeZone: KST }).format(d);
+    const isToday = k === todayKey(KST), dd = +k.slice(8), show = w.days <= 14 || i % 7 === 0 || isToday;
+    return `<span class="${isToday ? 'td' : ''}">${show ? `${w.days <= 14 ? new Intl.DateTimeFormat('en-GB', { timeZone: KST, weekday: 'narrow' }).format(d) + '<br>' : ''}${dd}` : ''}</span>`; }).join('');
+}
+function bar(v, w, color) {
+  const end = +w.start + w.days * DAY, o = v.opens ? +new Date(v.opens) : +w.start - DAY, c = v.closes ? +new Date(v.closes) : end + DAY;
+  if (c < +w.start || o > end) return `<span class="tl-out">${o > end ? 'Later →' : '← Ended'}</span>`;
+  const l = Math.max(0, (o - w.start) / (end - w.start)) * 100, r = Math.min(1, (c - w.start) / (end - w.start)) * 100;
+  return `<span class="tl-bar ${o < +w.start ? 'cut-l' : ''} ${c > end ? 'cut-r' : ''}" style="left:${l}%;width:${Math.max(1.5, r - l)}%;--c:${color}" title="${esc(v.opens ? 'Opens ' + fmtDate(new Date(v.opens), KST, { day: 'numeric', month: 'short' }) : '')} → ${esc(v.closes ? 'closes ' + fmtDate(new Date(v.closes), KST, { day: 'numeric', month: 'short' }) + ' ' + fmtTime(new Date(v.closes), KST) + ' KST' : '')}"></span>`;
+}
+function rowHtml(v, w) {
+  const st = voteStatus(v), p = platformInfo(v.app_id || 'other'), logo = asset(v.logo), url = safeUrl(v.vote_url), done = voteDone(v);
+  const todayPct = (+w.today + (Date.now() - +w.today) - w.start) / (w.days * DAY) * 100;
+  const cd = st === 'open' && v.closes ? `<span class="cd" data-cd="${esc(v.closes)}"></span><span class="tiny mute">left</span>` : st === 'upcoming' && v.opens ? `<span class="tiny mute">opens in</span><span class="cd" data-cd="${esc(v.opens)}"></span>` : '<span class="tiny mute">Closed</span>';
+  return `<div class="vt-row st-row-${st} ${done ? 'is-done' : ''}" data-vrow="${esc(v.id)}">
+    <button class="vt-info" data-open="${esc(v.id)}" aria-expanded="false"><span class="logo" style="background:${p[1]}">${logo ? `<img src="${esc(logo)}" alt="">` : esc((v.show || '?').slice(0, 2).toUpperCase())}</span>
+      <span class="vt-name"><b>${esc(v.show)}</b>${v.title ? `<span>${esc(v.title)}</span>` : ''}${v.vote_type ? `<em>${esc(v.vote_type)}</em>` : ''}</span></button>
+    <span class="vt-app"><span class="app-dot" style="background:${p[1]}"></span>${esc(v.app || '—')}</span>
+    <span class="vt-tl" style="--days:${w.days}">${bar(v, w, p[1] === '#3a424b' ? '#39ff14' : p[1])}<i class="tl-today" style="left:${todayPct}%"></i></span>
+    <span class="vt-act"><span class="vt-cd">${cd}</span>${st !== 'closed' && url ? `<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener">Vote ↗</a>` : ''}</span>
+  </div><div class="vt-detail" id="vd-${esc(v.id)}" hidden></div>`;
+}
+
 export function page() {
   const all = D.votes.votes || [];
-  const count = (type, st) => all.filter(v => (!type || v.type === type || (type === 'musicshow' && v.type !== 'award')) && (!st || voteStatus(v) === st)).length;
+  const nType = t => all.filter(v => (t === 'award') === (v.type === 'award') && voteStatus(v) !== 'closed').length;
   return {
     title: 'Voting',
-    html: `${subnav('voting')}${head('Support', 'Voting', 'Every open vote for A2O LITE, split into music shows and awards. Times are shown in Korean time and in your time.')}
-      <div class="toolbar"><div class="seg" role="tablist" id="vtype"><button data-t="musicshow" aria-pressed="true">📺 Music shows <span class="mute">${count('musicshow')}</span></button><button data-t="award" aria-pressed="false">🏆 Awards <span class="mute">${count('award')}</span></button></div>
-        <div class="chips" id="vst" style="padding:0">${[['all', 'All'], ['open', 'Open'], ['upcoming', 'Upcoming'], ['closed', 'Closed']].map(([k, l], i) => `<button class="chip" data-s="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
-      <div class="grid" id="vlist"></div>
-      <section class="section" id="shows"></section>
-      ${tipStrip('voting', 3, 'Voting tips')}`,
+    html: `${subnav('voting')}${head('Support', 'Voting', 'Every vote for A2O LITE, with its app and its voting period. Tap a vote for the instructions and links.')}
+      ${teamBlock()}
+      <div class="toolbar"><div class="seg" role="tablist" id="vtype"><button data-t="musicshow" aria-pressed="true">📺 Shows <span class="mute">${nType('musicshow')}</span></button><button data-t="award" aria-pressed="false">🏆 Music awards <span class="mute">${nType('award')}</span></button></div>
+        <div class="chips" id="vst" style="padding:0">${[['active', 'Open & upcoming'], ['open', 'Open'], ['upcoming', 'Upcoming'], ['closed', 'Closed']].map(([k, l], i) => `<button class="chip" data-s="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
+      <section class="card vt" id="vt"></section>
+      <section class="section" id="shows"></section>`,
     mount(root) {
-      const S = { t: 'musicshow', s: 'all' };
+      const pref = store.get('vt.type', ''), S = { t: pref && nType(pref) ? pref : nType('musicshow') || !nType('award') ? 'musicshow' : 'award', s: 'active' };
+      root.querySelectorAll('#vtype button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t === S.t)));
       const draw = () => {
-        const l = sortVotes(all.filter(v => (S.t === 'award' ? v.type === 'award' : v.type !== 'award') && (S.s === 'all' || voteStatus(v) === S.s)));
-        root.querySelector('#vlist').innerHTML = l.length ? l.map(v => voteCard(v)).join('')
-          : emptyBox(all.length ? 'No vote matches this filter' : 'No votes yet', 'New votes appear here as soon as they are added in the admin space, with their links, dates and instructions.');
+        const w = windowFor(S.t);
+        const l = sortVotes(all.filter(v => (S.t === 'award' ? v.type === 'award' : v.type !== 'award') && (S.s === 'active' ? voteStatus(v) !== 'closed' : voteStatus(v) === S.s)));
+        root.querySelector('#vt').innerHTML = l.length ? `<div class="vt-head"><span>${S.t === 'award' ? 'Award' : 'Show'}</span><span>App</span><span class="vt-days" style="--days:${w.days}">${timelineHead(w)}</span><span></span></div>${l.map(v => rowHtml(v, w)).join('')}
+          <p class="tiny mute" style="margin-top:10px">Bars show each voting period (Korean dates). The line marks now. Times are converted to your time in the details.</p>`
+          : emptyBox(all.length ? 'No vote here right now' : 'No votes yet', 'New votes appear here as soon as they are added in the admin space.');
+        tickCountdowns(root.querySelector('#vt'));
         drawShows();
       };
       const drawShows = () => {
         const shows = D.votes.shows || [];
         if (S.t !== 'musicshow' || !shows.length) { root.querySelector('#shows').innerHTML = ''; return; }
         const today = new Intl.DateTimeFormat('en-US', { timeZone: KST, weekday: 'long' }).format(new Date());
-        const has = k => shows.some(s => s.weights?.[k]);
-        const cols = ['digital', 'album', 'votes', 'video', 'broadcast', 'other'].filter(has);
+        const cols = ['digital', 'album', 'votes', 'video', 'broadcast', 'other'].filter(k => shows.some(s => s.weights?.[k]));
         root.querySelector('#shows').innerHTML = `<div class="section-head"><div><h2>Music shows this week</h2><p>Weekly shows, their voting app and how the winner is scored.</p></div></div>
           <div class="table-wrap"><table class="data"><thead><tr><th>Show</th><th>Day (KST)</th><th>Voting app</th>${cols.map(c => `<th class="n">${c[0].toUpperCase() + c.slice(1)} %</th>`).join('')}<th>Music sites counted</th></tr></thead><tbody>
           ${shows.map(s => `<tr ${s.day === today ? 'class="sel"' : ''}><td><b>${esc(s.name)}</b><div class="tiny mute">${esc(s.channel || '')}</div></td><td>${esc(s.day || '')}${s.day === today ? ' <span class="pill" style="color:var(--neon)">Today</span>' : ''}</td>
@@ -88,8 +132,15 @@ export function page() {
             ${cols.map(c => `<td class="n">${esc(s.weights?.[c] || '—')}</td>`).join('')}<td class="small">${esc(s.platforms || '') || '<span class="todo-flag">To be added</span>'}</td></tr>`).join('')}</tbody></table></div>
           <p class="tiny mute" style="margin-top:8px">${cols.length ? `Numbers are % of the total score. ${D.votes.weights_checked ? 'Checked ' + esc(D.votes.weights_checked) + '. ' : ''}${D.votes.weights_source ? 'Source: ' + esc(D.votes.weights_source) : ''}` : 'Score weights will be added from official broadcaster notices.'}</p>`;
       };
-      root.querySelector('#vtype').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.t = b.dataset.t; root.querySelectorAll('#vtype button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); };
+      root.querySelector('#vtype').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.t = b.dataset.t; store.set('vt.type', S.t); root.querySelectorAll('#vtype button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); };
       root.querySelector('#vst').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; S.s = b.dataset.s; root.querySelectorAll('#vst .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); };
+      root.querySelector('#vt').addEventListener('click', e => {
+        const b = e.target.closest('[data-open]'); if (!b) return;
+        const box = root.querySelector('#vd-' + CSS.escape(b.dataset.open)), v = all.find(x => x.id === b.dataset.open);
+        const open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', String(open));
+        if (open) { box.innerHTML = voteCard(v); tickCountdowns(box); }
+      });
+      root.querySelector('#teamBox')?.addEventListener('toggle', e => store.set('vt.team', e.target.open));
       bindVoteChecks(root);
       draw();
     },

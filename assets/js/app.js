@@ -11,6 +11,8 @@ import * as voting from './views/voting.js';
 import * as status from './views/status.js';
 import * as streaming from './views/streaming.js';
 import * as album from './views/album.js';
+import * as extras from './views/extras.js';
+import { initI18n, langButton, openLangPicker } from './i18n.js';
 import { openSearch, closeSearch, openPanel, closePanel, updateBadges, biasButton, openBiasChooser, initInstall, openInstall, canOfferInstall, loadVisitors, lastUpdatedText } from './overlays.js';
 
 // Routes use plain #names (e.g. #member-young, #videos-fancam) so links work everywhere.
@@ -19,6 +21,7 @@ const ROUTES = {
   support: support.overviewPage, todo: todo.page, voting: voting.page, status: status.page, streaming: streaming.page, goals: streaming.goalsPage,
   album: album.page, tips: support.tipsPage, cheer: support.cheerPage, fanevents: support.fanEventsPage,
   calendar: calendar.page, videos: videos.page, social: social.page, guides: guides.hubPage, guide: guides.guidePage,
+  photocards: extras.photocardsPage, magazines: extras.magazinesPage, achievements: extras.achievementsPage, feedback: extras.feedbackPage,
 };
 
 // Side menu (same structure as the reference, without Community / Play)
@@ -27,11 +30,14 @@ const MENU = () => [
   { id: 'notices', label: 'Notices', icon: ICON.notices },
   { id: 'support', label: 'Support', icon: ICON.support },
   { id: 'members', label: 'Members', icon: ICON.members },
+  { id: 'photocards', label: 'Photocards', icon: ICON.card },
+  { id: 'magazines', label: 'Magazines', icon: ICON.magazine },
+  { id: 'achievements', label: 'Achievements & Milestones', icon: ICON.trophy },
   { id: 'videos', label: 'Videos', icon: ICON.videos },
   { id: 'guides', label: 'Guide', icon: ICON.guides },
   { id: 'updates', label: 'Updates', icon: ICON.bell },
 ];
-const SMALL_LINKS = [['guides-streaming', 'Streaming & vote guide', '📖'], ['social', 'Official posts', '🌐']];
+const SMALL_LINKS = [['guides-streaming', 'Streaming & vote guide', '📖'], ['social', 'Official posts', '🌐'], ['feedback', 'Suggestions & bugs', '💬']];
 const SUPPORT_ROUTES = ['support', 'todo', 'voting', 'status', 'streaming', 'goals', 'album', 'tips', 'cheer', 'fanevents', 'calendar'];
 const TABBAR = [['home', 'Home', ICON.home], ['support', 'Support', ICON.support], ['videos', 'Videos', ICON.videos], ['members', 'Members', ICON.members]];
 
@@ -102,8 +108,10 @@ function drawTop() {
   document.getElementById('topbar').innerHTML = `
     <button class="icon-btn burger" id="burger" aria-label="Open menu">${ICON.more}</button>
     <a class="brand" href="#home" aria-label="LITE Tracker home"><span class="brand-mark"></span><span>LITE</span><em>Tracker</em></a>
+    ${D.site.group?.era ? `<span class="era-tag">${esc(D.site.group.era)} ERA</span>` : ''}
     <div class="top-actions">
       <div class="top-status">${upd ? `Last updated: <b>${esc(upd)}</b>` : ''}${visitors ? `<br>Today’s visitors: <b>${visitors.today.toLocaleString('en-US')}</b>` : ''}</div>
+      ${langButton()}
       <button class="search-btn" id="searchBtn" aria-label="Search">${ICON.search}<span>Search</span><kbd>/</kbd></button>
       <button class="icon-btn top-ic" data-open="notices" aria-label="Notices" title="Notices">${ICON.notices}<span class="badge" data-badge="notices" hidden></span></button>
       <button class="icon-btn top-ic" data-open="alerts" aria-label="Alerts" title="Alerts">${ICON.bell}<span class="badge" data-badge="alerts" hidden></span></button>
@@ -115,6 +123,7 @@ document.getElementById('topbar').addEventListener('click', e => {
   if (e.target.closest('#burger')) return openDrawer();
   if (e.target.closest('#searchBtn')) return openSearch();
   if (e.target.closest('#installBtn')) return openInstall();
+  if (e.target.closest('#langBtn')) return openLangPicker();
   const o = e.target.closest('[data-open]'); if (o) openPanel(o.dataset.open);
 });
 
@@ -137,6 +146,7 @@ function footer() {
 
 async function init() {
   await loadAll();
+  initI18n();
   if (store.get('side.mini', false)) document.getElementById('app').classList.add('mini');
   initInstall(() => { drawTop(); drawSide(); });
   drawTop(); footer();

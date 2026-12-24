@@ -3,8 +3,7 @@ import { D, esc, ICON } from '../core.js';
 
 export const SUPPORT_TABS = [
   ['support', 'Overview', ICON.overview], ['todo', 'To-Do', ICON.todo], ['voting', 'Voting', ICON.vote], ['status', 'Status', ICON.chart],
-  ['streaming', 'Streaming', ICON.music], ['goals', 'Goals', ICON.goal], ['album', 'Album', ICON.album], ['tips', 'Tips', ICON.tips],
-  ['cheer', 'Cheer guide', ICON.cheer], ['fanevents', 'Fan events', ICON.party], ['guides-support', 'Guides', ICON.guides],
+  ['streaming', 'Streaming', ICON.music], ['goals', 'Goals', ICON.goal], ['album', 'Album', ICON.album],
 ];
 export const subnav = active => `<nav class="subnav" aria-label="Support sections">${SUPPORT_TABS.map(([k, l, ic]) =>
   `<a href="#${k}" ${k === active ? 'aria-current="page"' : ''}>${ic}${l}</a>`).join('')}</nav>`;

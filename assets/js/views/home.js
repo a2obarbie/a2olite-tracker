@@ -95,7 +95,7 @@ export function page() {
   return {
     title: '',
     html: `
-    <div class="home-title"><h1>${esc(g.name || 'A2O LITE').replace('LITE', '<span>LITE</span>')}${dd ? ` <em>D+${dd}</em>` : ''}</h1>${g.debut_date ? `<p class="small mute">Debut ${esc(g.debut_date.replace(/-/g, '.'))}</p>` : ''}</div>
+    <div class="home-title">${g.era ? `<p class="era-kicker">${esc(g.era)} ERA</p>` : ''}<h1>${esc(g.name || 'A2O LITE').replace('LITE', '<span>LITE</span>')}${dd ? ` <em>D+${dd}</em>` : ''}</h1>${g.debut_date ? `<p class="small mute">Debut ${esc(g.debut_date.replace(/-/g, '.'))}</p>` : ''}</div>
     <nav class="member-dots" aria-label="Members">${D.memberList.map(m => `<a href="#member-${esc(m.id)}" style="--c:${esc(m.color)}" title="${esc(m.stage_name)}">
       <span class="avatar">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '' })}</span><span class="nm">${esc(m.stage_name)}</span></a>`).join('')}</nav>
     ${alertBar()}

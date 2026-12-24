@@ -1,0 +1,2479 @@
+{
+ "languages": [
+  {
+   "code": "fr",
+   "name": "Français",
+   "published": true,
+   "strings": [
+    {
+     "en": "Home",
+     "tr": "Accueil"
+    },
+    {
+     "en": "Notices",
+     "tr": "Annonces"
+    },
+    {
+     "en": "Support",
+     "tr": "Soutien"
+    },
+    {
+     "en": "Members",
+     "tr": "Membres"
+    },
+    {
+     "en": "Photocards",
+     "tr": "Photocards"
+    },
+    {
+     "en": "Magazines",
+     "tr": "Magazines"
+    },
+    {
+     "en": "Achievements & Milestones",
+     "tr": "Succès & étapes clés"
+    },
+    {
+     "en": "Videos",
+     "tr": "Vidéos"
+    },
+    {
+     "en": "Guide",
+     "tr": "Guide"
+    },
+    {
+     "en": "Updates",
+     "tr": "Nouveautés"
+    },
+    {
+     "en": "Streaming & vote guide",
+     "tr": "Guide streaming & votes"
+    },
+    {
+     "en": "Official posts",
+     "tr": "Posts officiels"
+    },
+    {
+     "en": "Suggestions & bugs",
+     "tr": "Suggestions & bugs"
+    },
+    {
+     "en": "Search",
+     "tr": "Rechercher"
+    },
+    {
+     "en": "Menu",
+     "tr": "Menu"
+    },
+    {
+     "en": "Language",
+     "tr": "Langue"
+    },
+    {
+     "en": "Overview",
+     "tr": "Vue d’ensemble"
+    },
+    {
+     "en": "To-Do",
+     "tr": "À faire"
+    },
+    {
+     "en": "Voting",
+     "tr": "Votes"
+    },
+    {
+     "en": "Status",
+     "tr": "Stats"
+    },
+    {
+     "en": "Streaming",
+     "tr": "Streaming"
+    },
+    {
+     "en": "Goals",
+     "tr": "Objectifs"
+    },
+    {
+     "en": "Album",
+     "tr": "Album"
+    },
+    {
+     "en": "Photos",
+     "tr": "Photos"
+    },
+    {
+     "en": "Fancams",
+     "tr": "Fancams"
+    },
+    {
+     "en": "Posts",
+     "tr": "Posts"
+    },
+    {
+     "en": "Last updated:",
+     "tr": "Dernière mise à jour :"
+    },
+    {
+     "en": "Latest stage",
+     "tr": "Dernière scène"
+    },
+    {
+     "en": "Latest videos",
+     "tr": "Dernières vidéos"
+    },
+    {
+     "en": "Latest official posts",
+     "tr": "Derniers posts officiels"
+    },
+    {
+     "en": "Latest MV",
+     "tr": "Dernier MV"
+    },
+    {
+     "en": "Fancams from this stage",
+     "tr": "Fancams de cette scène"
+    },
+    {
+     "en": "Calendar",
+     "tr": "Calendrier"
+    },
+    {
+     "en": "Today",
+     "tr": "Aujourd’hui"
+    },
+    {
+     "en": "Upcoming",
+     "tr": "À venir"
+    },
+    {
+     "en": "Closed",
+     "tr": "Terminé"
+    },
+    {
+     "en": "Open",
+     "tr": "Ouvert"
+    },
+    {
+     "en": "Details",
+     "tr": "Détails"
+    },
+    {
+     "en": "Daily",
+     "tr": "Quotidien"
+    },
+    {
+     "en": "Vote ↗",
+     "tr": "Voter ↗"
+    },
+    {
+     "en": "Vote now",
+     "tr": "Voter maintenant"
+    },
+    {
+     "en": "Download app",
+     "tr": "Télécharger l’appli"
+    },
+    {
+     "en": "Voting guide",
+     "tr": "Guide de vote"
+    },
+    {
+     "en": "Mark as done",
+     "tr": "Marquer comme fait"
+    },
+    {
+     "en": "Shows",
+     "tr": "Émissions"
+    },
+    {
+     "en": "Music awards",
+     "tr": "Cérémonies"
+    },
+    {
+     "en": "Show",
+     "tr": "Émission"
+    },
+    {
+     "en": "Award",
+     "tr": "Cérémonie"
+    },
+    {
+     "en": "App",
+     "tr": "Appli"
+    },
+    {
+     "en": "Open & upcoming",
+     "tr": "Ouverts & à venir"
+    },
+    {
+     "en": "Music shows this week",
+     "tr": "Émissions musicales de la semaine"
+    },
+    {
+     "en": "Day (KST)",
+     "tr": "Jour (KST)"
+    },
+    {
+     "en": "Voting app",
+     "tr": "Appli de vote"
+    },
+    {
+     "en": "Music sites counted",
+     "tr": "Sites musicaux comptés"
+    },
+    {
+     "en": "Voting team instructions",
+     "tr": "Consignes de la voting team"
+    },
+    {
+     "en": "Today’s to-do",
+     "tr": "À faire aujourd’hui"
+    },
+    {
+     "en": "All tasks",
+     "tr": "Toutes les tâches"
+    },
+    {
+     "en": "Votes open now",
+     "tr": "Votes ouverts"
+    },
+    {
+     "en": "All votes",
+     "tr": "Tous les votes"
+    },
+    {
+     "en": "Priority streaming goals",
+     "tr": "Objectifs de streaming prioritaires"
+    },
+    {
+     "en": "All goals",
+     "tr": "Tous les objectifs"
+    },
+    {
+     "en": "Support overview",
+     "tr": "Vue d’ensemble du soutien"
+    },
+    {
+     "en": "Albums & singles",
+     "tr": "Albums & singles"
+    },
+    {
+     "en": "Tracklist",
+     "tr": "Liste des titres"
+    },
+    {
+     "en": "Listen",
+     "tr": "Écouter"
+    },
+    {
+     "en": "Buy the album",
+     "tr": "Acheter l’album"
+    },
+    {
+     "en": "Released",
+     "tr": "Sorti"
+    },
+    {
+     "en": "Versions",
+     "tr": "Versions"
+    },
+    {
+     "en": "Sales",
+     "tr": "Ventes"
+    },
+    {
+     "en": "Profile",
+     "tr": "Profil"
+    },
+    {
+     "en": "Biography",
+     "tr": "Biographie"
+    },
+    {
+     "en": "Signature",
+     "tr": "Signature"
+    },
+    {
+     "en": "Facts & trivia",
+     "tr": "Anecdotes"
+    },
+    {
+     "en": "Stage name",
+     "tr": "Nom de scène"
+    },
+    {
+     "en": "Native name",
+     "tr": "Nom natif"
+    },
+    {
+     "en": "Full name",
+     "tr": "Nom complet"
+    },
+    {
+     "en": "Birth date",
+     "tr": "Date de naissance"
+    },
+    {
+     "en": "Birth date · Age",
+     "tr": "Naissance · Âge"
+    },
+    {
+     "en": "Age",
+     "tr": "Âge"
+    },
+    {
+     "en": "Nationality",
+     "tr": "Nationalité"
+    },
+    {
+     "en": "Position",
+     "tr": "Position"
+    },
+    {
+     "en": "Next birthday",
+     "tr": "Prochain anniversaire"
+    },
+    {
+     "en": "{n} years old",
+     "tr": "{n} ans"
+    },
+    {
+     "en": "Not officially confirmed",
+     "tr": "Non confirmé officiellement"
+    },
+    {
+     "en": "All members",
+     "tr": "Tous les membres"
+    },
+    {
+     "en": "← All members",
+     "tr": "← Tous les membres"
+    },
+    {
+     "en": "All",
+     "tr": "Tout"
+    },
+    {
+     "en": "Group",
+     "tr": "Groupe"
+    },
+    {
+     "en": "All origins",
+     "tr": "Toutes les provenances"
+    },
+    {
+     "en": "Collection",
+     "tr": "Collection"
+    },
+    {
+     "en": "Full photocard collection →",
+     "tr": "Toute la collection de photocards →"
+    },
+    {
+     "en": "Pre-order benefit",
+     "tr": "Bonus de précommande"
+    },
+    {
+     "en": "Lucky draw",
+     "tr": "Lucky draw"
+    },
+    {
+     "en": "Fansign",
+     "tr": "Fansign"
+    },
+    {
+     "en": "Event",
+     "tr": "Événement"
+    },
+    {
+     "en": "Broadcast",
+     "tr": "Émission TV"
+    },
+    {
+     "en": "Concert",
+     "tr": "Concert"
+    },
+    {
+     "en": "Buy ↗",
+     "tr": "Acheter ↗"
+    },
+    {
+     "en": "Source ↗",
+     "tr": "Source ↗"
+    },
+    {
+     "en": "Covers",
+     "tr": "Couvertures"
+    },
+    {
+     "en": "Music show win",
+     "tr": "Victoire en émission"
+    },
+    {
+     "en": "Chart",
+     "tr": "Classement"
+    },
+    {
+     "en": "Views",
+     "tr": "Vues"
+    },
+    {
+     "en": "Followers",
+     "tr": "Abonnés"
+    },
+    {
+     "en": "Milestone",
+     "tr": "Étape clé"
+    },
+    {
+     "en": "Message",
+     "tr": "Message"
+    },
+    {
+     "en": "Send",
+     "tr": "Envoyer"
+    },
+    {
+     "en": "💡 Suggestion",
+     "tr": "💡 Suggestion"
+    },
+    {
+     "en": "🐞 Bug",
+     "tr": "🐞 Bug"
+    },
+    {
+     "en": "✏️ Wrong info",
+     "tr": "✏️ Info erronée"
+    },
+    {
+     "en": "Help improve the site",
+     "tr": "Aidez à améliorer le site"
+    },
+    {
+     "en": "Show more",
+     "tr": "Voir plus"
+    },
+    {
+     "en": "Share",
+     "tr": "Partager"
+    },
+    {
+     "en": "Copy",
+     "tr": "Copier"
+    },
+    {
+     "en": "Install app",
+     "tr": "Installer l’appli"
+    },
+    {
+     "en": "Reset my progress",
+     "tr": "Réinitialiser ma progression"
+    },
+    {
+     "en": "Birthdays",
+     "tr": "Anniversaires"
+    },
+    {
+     "en": "Up next",
+     "tr": "À suivre"
+    },
+    {
+     "en": "Music videos",
+     "tr": "Clips"
+    },
+    {
+     "en": "Performances",
+     "tr": "Performances"
+    },
+    {
+     "en": "Shorts",
+     "tr": "Shorts"
+    },
+    {
+     "en": "Unofficial fan-made site",
+     "tr": "Site de fans non officiel"
+    }
+   ]
+  },
+  {
+   "code": "es",
+   "name": "Español",
+   "published": true,
+   "strings": [
+    {
+     "en": "Home",
+     "tr": "Inicio"
+    },
+    {
+     "en": "Notices",
+     "tr": "Avisos"
+    },
+    {
+     "en": "Support",
+     "tr": "Apoyo"
+    },
+    {
+     "en": "Members",
+     "tr": "Miembros"
+    },
+    {
+     "en": "Photocards",
+     "tr": "Photocards"
+    },
+    {
+     "en": "Magazines",
+     "tr": "Revistas"
+    },
+    {
+     "en": "Achievements & Milestones",
+     "tr": "Logros e hitos"
+    },
+    {
+     "en": "Videos",
+     "tr": "Videos"
+    },
+    {
+     "en": "Guide",
+     "tr": "Guía"
+    },
+    {
+     "en": "Updates",
+     "tr": "Novedades"
+    },
+    {
+     "en": "Streaming & vote guide",
+     "tr": "Guía de streaming y votos"
+    },
+    {
+     "en": "Official posts",
+     "tr": "Publicaciones oficiales"
+    },
+    {
+     "en": "Suggestions & bugs",
+     "tr": "Sugerencias y errores"
+    },
+    {
+     "en": "Search",
+     "tr": "Buscar"
+    },
+    {
+     "en": "Menu",
+     "tr": "Menú"
+    },
+    {
+     "en": "Language",
+     "tr": "Idioma"
+    },
+    {
+     "en": "Overview",
+     "tr": "Resumen"
+    },
+    {
+     "en": "To-Do",
+     "tr": "Tareas"
+    },
+    {
+     "en": "Voting",
+     "tr": "Votaciones"
+    },
+    {
+     "en": "Status",
+     "tr": "Estadísticas"
+    },
+    {
+     "en": "Streaming",
+     "tr": "Streaming"
+    },
+    {
+     "en": "Goals",
+     "tr": "Metas"
+    },
+    {
+     "en": "Album",
+     "tr": "Álbum"
+    },
+    {
+     "en": "Photos",
+     "tr": "Fotos"
+    },
+    {
+     "en": "Fancams",
+     "tr": "Fancams"
+    },
+    {
+     "en": "Posts",
+     "tr": "Publicaciones"
+    },
+    {
+     "en": "Last updated:",
+     "tr": "Última actualización:"
+    },
+    {
+     "en": "Latest stage",
+     "tr": "Última presentación"
+    },
+    {
+     "en": "Latest videos",
+     "tr": "Últimos videos"
+    },
+    {
+     "en": "Latest official posts",
+     "tr": "Últimas publicaciones oficiales"
+    },
+    {
+     "en": "Latest MV",
+     "tr": "Último MV"
+    },
+    {
+     "en": "Fancams from this stage",
+     "tr": "Fancams de esta presentación"
+    },
+    {
+     "en": "Calendar",
+     "tr": "Calendario"
+    },
+    {
+     "en": "Today",
+     "tr": "Hoy"
+    },
+    {
+     "en": "Upcoming",
+     "tr": "Próximamente"
+    },
+    {
+     "en": "Closed",
+     "tr": "Cerrado"
+    },
+    {
+     "en": "Open",
+     "tr": "Abierto"
+    },
+    {
+     "en": "Details",
+     "tr": "Detalles"
+    },
+    {
+     "en": "Daily",
+     "tr": "Diario"
+    },
+    {
+     "en": "Vote ↗",
+     "tr": "Votar ↗"
+    },
+    {
+     "en": "Vote now",
+     "tr": "Votar ahora"
+    },
+    {
+     "en": "Download app",
+     "tr": "Descargar la app"
+    },
+    {
+     "en": "Voting guide",
+     "tr": "Guía de votación"
+    },
+    {
+     "en": "Mark as done",
+     "tr": "Marcar como hecho"
+    },
+    {
+     "en": "Shows",
+     "tr": "Programas"
+    },
+    {
+     "en": "Music awards",
+     "tr": "Premios"
+    },
+    {
+     "en": "Show",
+     "tr": "Programa"
+    },
+    {
+     "en": "Award",
+     "tr": "Premio"
+    },
+    {
+     "en": "App",
+     "tr": "App"
+    },
+    {
+     "en": "Open & upcoming",
+     "tr": "Abiertos y próximos"
+    },
+    {
+     "en": "Music shows this week",
+     "tr": "Programas musicales de la semana"
+    },
+    {
+     "en": "Day (KST)",
+     "tr": "Día (KST)"
+    },
+    {
+     "en": "Voting app",
+     "tr": "App de votación"
+    },
+    {
+     "en": "Music sites counted",
+     "tr": "Plataformas contadas"
+    },
+    {
+     "en": "Voting team instructions",
+     "tr": "Instrucciones del equipo de votación"
+    },
+    {
+     "en": "Today’s to-do",
+     "tr": "Tareas de hoy"
+    },
+    {
+     "en": "All tasks",
+     "tr": "Todas las tareas"
+    },
+    {
+     "en": "Votes open now",
+     "tr": "Votaciones abiertas"
+    },
+    {
+     "en": "All votes",
+     "tr": "Todas las votaciones"
+    },
+    {
+     "en": "Priority streaming goals",
+     "tr": "Metas de streaming prioritarias"
+    },
+    {
+     "en": "All goals",
+     "tr": "Todas las metas"
+    },
+    {
+     "en": "Support overview",
+     "tr": "Resumen de apoyo"
+    },
+    {
+     "en": "Albums & singles",
+     "tr": "Álbumes y sencillos"
+    },
+    {
+     "en": "Tracklist",
+     "tr": "Lista de canciones"
+    },
+    {
+     "en": "Listen",
+     "tr": "Escuchar"
+    },
+    {
+     "en": "Buy the album",
+     "tr": "Comprar el álbum"
+    },
+    {
+     "en": "Released",
+     "tr": "Lanzado"
+    },
+    {
+     "en": "Versions",
+     "tr": "Versiones"
+    },
+    {
+     "en": "Sales",
+     "tr": "Ventas"
+    },
+    {
+     "en": "Profile",
+     "tr": "Perfil"
+    },
+    {
+     "en": "Biography",
+     "tr": "Biografía"
+    },
+    {
+     "en": "Signature",
+     "tr": "Firma"
+    },
+    {
+     "en": "Facts & trivia",
+     "tr": "Datos curiosos"
+    },
+    {
+     "en": "Stage name",
+     "tr": "Nombre artístico"
+    },
+    {
+     "en": "Native name",
+     "tr": "Nombre nativo"
+    },
+    {
+     "en": "Full name",
+     "tr": "Nombre completo"
+    },
+    {
+     "en": "Birth date",
+     "tr": "Fecha de nacimiento"
+    },
+    {
+     "en": "Birth date · Age",
+     "tr": "Nacimiento · Edad"
+    },
+    {
+     "en": "Age",
+     "tr": "Edad"
+    },
+    {
+     "en": "Nationality",
+     "tr": "Nacionalidad"
+    },
+    {
+     "en": "Position",
+     "tr": "Posición"
+    },
+    {
+     "en": "Next birthday",
+     "tr": "Próximo cumpleaños"
+    },
+    {
+     "en": "{n} years old",
+     "tr": "{n} años"
+    },
+    {
+     "en": "Not officially confirmed",
+     "tr": "No confirmado oficialmente"
+    },
+    {
+     "en": "All members",
+     "tr": "Todos los miembros"
+    },
+    {
+     "en": "← All members",
+     "tr": "← Todos los miembros"
+    },
+    {
+     "en": "All",
+     "tr": "Todo"
+    },
+    {
+     "en": "Group",
+     "tr": "Grupo"
+    },
+    {
+     "en": "All origins",
+     "tr": "Todos los orígenes"
+    },
+    {
+     "en": "Collection",
+     "tr": "Colección"
+    },
+    {
+     "en": "Full photocard collection →",
+     "tr": "Colección completa de photocards →"
+    },
+    {
+     "en": "Pre-order benefit",
+     "tr": "Beneficio de preventa"
+    },
+    {
+     "en": "Lucky draw",
+     "tr": "Lucky draw"
+    },
+    {
+     "en": "Fansign",
+     "tr": "Fansign"
+    },
+    {
+     "en": "Event",
+     "tr": "Evento"
+    },
+    {
+     "en": "Broadcast",
+     "tr": "Emisión"
+    },
+    {
+     "en": "Concert",
+     "tr": "Concierto"
+    },
+    {
+     "en": "Buy ↗",
+     "tr": "Comprar ↗"
+    },
+    {
+     "en": "Source ↗",
+     "tr": "Fuente ↗"
+    },
+    {
+     "en": "Covers",
+     "tr": "Portadas"
+    },
+    {
+     "en": "Music show win",
+     "tr": "Victoria en programa"
+    },
+    {
+     "en": "Chart",
+     "tr": "Lista"
+    },
+    {
+     "en": "Views",
+     "tr": "Vistas"
+    },
+    {
+     "en": "Followers",
+     "tr": "Seguidores"
+    },
+    {
+     "en": "Milestone",
+     "tr": "Hito"
+    },
+    {
+     "en": "Message",
+     "tr": "Mensaje"
+    },
+    {
+     "en": "Send",
+     "tr": "Enviar"
+    },
+    {
+     "en": "💡 Suggestion",
+     "tr": "💡 Sugerencia"
+    },
+    {
+     "en": "🐞 Bug",
+     "tr": "🐞 Error"
+    },
+    {
+     "en": "✏️ Wrong info",
+     "tr": "✏️ Dato incorrecto"
+    },
+    {
+     "en": "Help improve the site",
+     "tr": "Ayuda a mejorar el sitio"
+    },
+    {
+     "en": "Show more",
+     "tr": "Ver más"
+    },
+    {
+     "en": "Share",
+     "tr": "Compartir"
+    },
+    {
+     "en": "Copy",
+     "tr": "Copiar"
+    },
+    {
+     "en": "Install app",
+     "tr": "Instalar la app"
+    },
+    {
+     "en": "Reset my progress",
+     "tr": "Reiniciar mi progreso"
+    },
+    {
+     "en": "Birthdays",
+     "tr": "Cumpleaños"
+    },
+    {
+     "en": "Up next",
+     "tr": "A continuación"
+    },
+    {
+     "en": "Music videos",
+     "tr": "Videoclips"
+    },
+    {
+     "en": "Performances",
+     "tr": "Presentaciones"
+    },
+    {
+     "en": "Shorts",
+     "tr": "Shorts"
+    },
+    {
+     "en": "Unofficial fan-made site",
+     "tr": "Sitio de fans no oficial"
+    }
+   ]
+  },
+  {
+   "code": "pt",
+   "name": "Português",
+   "published": true,
+   "strings": [
+    {
+     "en": "Home",
+     "tr": "Início"
+    },
+    {
+     "en": "Notices",
+     "tr": "Avisos"
+    },
+    {
+     "en": "Support",
+     "tr": "Apoio"
+    },
+    {
+     "en": "Members",
+     "tr": "Membros"
+    },
+    {
+     "en": "Photocards",
+     "tr": "Photocards"
+    },
+    {
+     "en": "Magazines",
+     "tr": "Revistas"
+    },
+    {
+     "en": "Achievements & Milestones",
+     "tr": "Conquistas e marcos"
+    },
+    {
+     "en": "Videos",
+     "tr": "Vídeos"
+    },
+    {
+     "en": "Guide",
+     "tr": "Guia"
+    },
+    {
+     "en": "Updates",
+     "tr": "Novidades"
+    },
+    {
+     "en": "Streaming & vote guide",
+     "tr": "Guia de streaming e votos"
+    },
+    {
+     "en": "Official posts",
+     "tr": "Posts oficiais"
+    },
+    {
+     "en": "Suggestions & bugs",
+     "tr": "Sugestões e bugs"
+    },
+    {
+     "en": "Search",
+     "tr": "Pesquisar"
+    },
+    {
+     "en": "Menu",
+     "tr": "Menu"
+    },
+    {
+     "en": "Language",
+     "tr": "Idioma"
+    },
+    {
+     "en": "Overview",
+     "tr": "Visão geral"
+    },
+    {
+     "en": "To-Do",
+     "tr": "Tarefas"
+    },
+    {
+     "en": "Voting",
+     "tr": "Votação"
+    },
+    {
+     "en": "Status",
+     "tr": "Estatísticas"
+    },
+    {
+     "en": "Streaming",
+     "tr": "Streaming"
+    },
+    {
+     "en": "Goals",
+     "tr": "Metas"
+    },
+    {
+     "en": "Album",
+     "tr": "Álbum"
+    },
+    {
+     "en": "Photos",
+     "tr": "Fotos"
+    },
+    {
+     "en": "Fancams",
+     "tr": "Fancams"
+    },
+    {
+     "en": "Posts",
+     "tr": "Posts"
+    },
+    {
+     "en": "Last updated:",
+     "tr": "Última atualização:"
+    },
+    {
+     "en": "Latest stage",
+     "tr": "Última apresentação"
+    },
+    {
+     "en": "Latest videos",
+     "tr": "Últimos vídeos"
+    },
+    {
+     "en": "Latest official posts",
+     "tr": "Últimos posts oficiais"
+    },
+    {
+     "en": "Latest MV",
+     "tr": "Último MV"
+    },
+    {
+     "en": "Fancams from this stage",
+     "tr": "Fancams desta apresentação"
+    },
+    {
+     "en": "Calendar",
+     "tr": "Calendário"
+    },
+    {
+     "en": "Today",
+     "tr": "Hoje"
+    },
+    {
+     "en": "Upcoming",
+     "tr": "Em breve"
+    },
+    {
+     "en": "Closed",
+     "tr": "Encerrado"
+    },
+    {
+     "en": "Open",
+     "tr": "Aberto"
+    },
+    {
+     "en": "Details",
+     "tr": "Detalhes"
+    },
+    {
+     "en": "Daily",
+     "tr": "Diário"
+    },
+    {
+     "en": "Vote ↗",
+     "tr": "Votar ↗"
+    },
+    {
+     "en": "Vote now",
+     "tr": "Votar agora"
+    },
+    {
+     "en": "Download app",
+     "tr": "Baixar o app"
+    },
+    {
+     "en": "Voting guide",
+     "tr": "Guia de votação"
+    },
+    {
+     "en": "Mark as done",
+     "tr": "Marcar como feito"
+    },
+    {
+     "en": "Shows",
+     "tr": "Programas"
+    },
+    {
+     "en": "Music awards",
+     "tr": "Premiações"
+    },
+    {
+     "en": "Show",
+     "tr": "Programa"
+    },
+    {
+     "en": "Award",
+     "tr": "Premiação"
+    },
+    {
+     "en": "App",
+     "tr": "App"
+    },
+    {
+     "en": "Open & upcoming",
+     "tr": "Abertos e em breve"
+    },
+    {
+     "en": "Music shows this week",
+     "tr": "Programas musicais da semana"
+    },
+    {
+     "en": "Day (KST)",
+     "tr": "Dia (KST)"
+    },
+    {
+     "en": "Voting app",
+     "tr": "App de votação"
+    },
+    {
+     "en": "Music sites counted",
+     "tr": "Plataformas contadas"
+    },
+    {
+     "en": "Voting team instructions",
+     "tr": "Instruções da equipe de votação"
+    },
+    {
+     "en": "Today’s to-do",
+     "tr": "Tarefas de hoje"
+    },
+    {
+     "en": "All tasks",
+     "tr": "Todas as tarefas"
+    },
+    {
+     "en": "Votes open now",
+     "tr": "Votações abertas"
+    },
+    {
+     "en": "All votes",
+     "tr": "Todas as votações"
+    },
+    {
+     "en": "Priority streaming goals",
+     "tr": "Metas de streaming prioritárias"
+    },
+    {
+     "en": "All goals",
+     "tr": "Todas as metas"
+    },
+    {
+     "en": "Support overview",
+     "tr": "Visão geral do apoio"
+    },
+    {
+     "en": "Albums & singles",
+     "tr": "Álbuns e singles"
+    },
+    {
+     "en": "Tracklist",
+     "tr": "Faixas"
+    },
+    {
+     "en": "Listen",
+     "tr": "Ouvir"
+    },
+    {
+     "en": "Buy the album",
+     "tr": "Comprar o álbum"
+    },
+    {
+     "en": "Released",
+     "tr": "Lançado"
+    },
+    {
+     "en": "Versions",
+     "tr": "Versões"
+    },
+    {
+     "en": "Sales",
+     "tr": "Vendas"
+    },
+    {
+     "en": "Profile",
+     "tr": "Perfil"
+    },
+    {
+     "en": "Biography",
+     "tr": "Biografia"
+    },
+    {
+     "en": "Signature",
+     "tr": "Assinatura"
+    },
+    {
+     "en": "Facts & trivia",
+     "tr": "Curiosidades"
+    },
+    {
+     "en": "Stage name",
+     "tr": "Nome artístico"
+    },
+    {
+     "en": "Native name",
+     "tr": "Nome nativo"
+    },
+    {
+     "en": "Full name",
+     "tr": "Nome completo"
+    },
+    {
+     "en": "Birth date",
+     "tr": "Data de nascimento"
+    },
+    {
+     "en": "Birth date · Age",
+     "tr": "Nascimento · Idade"
+    },
+    {
+     "en": "Age",
+     "tr": "Idade"
+    },
+    {
+     "en": "Nationality",
+     "tr": "Nacionalidade"
+    },
+    {
+     "en": "Position",
+     "tr": "Posição"
+    },
+    {
+     "en": "Next birthday",
+     "tr": "Próximo aniversário"
+    },
+    {
+     "en": "{n} years old",
+     "tr": "{n} anos"
+    },
+    {
+     "en": "Not officially confirmed",
+     "tr": "Não confirmado oficialmente"
+    },
+    {
+     "en": "All members",
+     "tr": "Todos os membros"
+    },
+    {
+     "en": "← All members",
+     "tr": "← Todos os membros"
+    },
+    {
+     "en": "All",
+     "tr": "Tudo"
+    },
+    {
+     "en": "Group",
+     "tr": "Grupo"
+    },
+    {
+     "en": "All origins",
+     "tr": "Todas as origens"
+    },
+    {
+     "en": "Collection",
+     "tr": "Coleção"
+    },
+    {
+     "en": "Full photocard collection →",
+     "tr": "Coleção completa de photocards →"
+    },
+    {
+     "en": "Pre-order benefit",
+     "tr": "Brinde de pré-venda"
+    },
+    {
+     "en": "Lucky draw",
+     "tr": "Lucky draw"
+    },
+    {
+     "en": "Fansign",
+     "tr": "Fansign"
+    },
+    {
+     "en": "Event",
+     "tr": "Evento"
+    },
+    {
+     "en": "Broadcast",
+     "tr": "Transmissão"
+    },
+    {
+     "en": "Concert",
+     "tr": "Show"
+    },
+    {
+     "en": "Buy ↗",
+     "tr": "Comprar ↗"
+    },
+    {
+     "en": "Source ↗",
+     "tr": "Fonte ↗"
+    },
+    {
+     "en": "Covers",
+     "tr": "Capas"
+    },
+    {
+     "en": "Music show win",
+     "tr": "Vitória em programa"
+    },
+    {
+     "en": "Chart",
+     "tr": "Parada"
+    },
+    {
+     "en": "Views",
+     "tr": "Visualizações"
+    },
+    {
+     "en": "Followers",
+     "tr": "Seguidores"
+    },
+    {
+     "en": "Milestone",
+     "tr": "Marco"
+    },
+    {
+     "en": "Message",
+     "tr": "Mensagem"
+    },
+    {
+     "en": "Send",
+     "tr": "Enviar"
+    },
+    {
+     "en": "💡 Suggestion",
+     "tr": "💡 Sugestão"
+    },
+    {
+     "en": "🐞 Bug",
+     "tr": "🐞 Bug"
+    },
+    {
+     "en": "✏️ Wrong info",
+     "tr": "✏️ Info errada"
+    },
+    {
+     "en": "Help improve the site",
+     "tr": "Ajude a melhorar o site"
+    },
+    {
+     "en": "Show more",
+     "tr": "Ver mais"
+    },
+    {
+     "en": "Share",
+     "tr": "Compartilhar"
+    },
+    {
+     "en": "Copy",
+     "tr": "Copiar"
+    },
+    {
+     "en": "Install app",
+     "tr": "Instalar o app"
+    },
+    {
+     "en": "Reset my progress",
+     "tr": "Reiniciar meu progresso"
+    },
+    {
+     "en": "Birthdays",
+     "tr": "Aniversários"
+    },
+    {
+     "en": "Up next",
+     "tr": "A seguir"
+    },
+    {
+     "en": "Music videos",
+     "tr": "Clipes"
+    },
+    {
+     "en": "Performances",
+     "tr": "Apresentações"
+    },
+    {
+     "en": "Shorts",
+     "tr": "Shorts"
+    },
+    {
+     "en": "Unofficial fan-made site",
+     "tr": "Site de fãs não oficial"
+    }
+   ]
+  },
+  {
+   "code": "id",
+   "name": "Bahasa Indonesia",
+   "published": true,
+   "strings": [
+    {
+     "en": "Home",
+     "tr": "Beranda"
+    },
+    {
+     "en": "Notices",
+     "tr": "Pengumuman"
+    },
+    {
+     "en": "Support",
+     "tr": "Dukungan"
+    },
+    {
+     "en": "Members",
+     "tr": "Member"
+    },
+    {
+     "en": "Photocards",
+     "tr": "Photocard"
+    },
+    {
+     "en": "Magazines",
+     "tr": "Majalah"
+    },
+    {
+     "en": "Achievements & Milestones",
+     "tr": "Prestasi & Pencapaian"
+    },
+    {
+     "en": "Videos",
+     "tr": "Video"
+    },
+    {
+     "en": "Guide",
+     "tr": "Panduan"
+    },
+    {
+     "en": "Updates",
+     "tr": "Pembaruan"
+    },
+    {
+     "en": "Streaming & vote guide",
+     "tr": "Panduan streaming & voting"
+    },
+    {
+     "en": "Official posts",
+     "tr": "Postingan resmi"
+    },
+    {
+     "en": "Suggestions & bugs",
+     "tr": "Saran & bug"
+    },
+    {
+     "en": "Search",
+     "tr": "Cari"
+    },
+    {
+     "en": "Menu",
+     "tr": "Menu"
+    },
+    {
+     "en": "Language",
+     "tr": "Bahasa"
+    },
+    {
+     "en": "Overview",
+     "tr": "Ringkasan"
+    },
+    {
+     "en": "To-Do",
+     "tr": "To-Do"
+    },
+    {
+     "en": "Voting",
+     "tr": "Voting"
+    },
+    {
+     "en": "Status",
+     "tr": "Statistik"
+    },
+    {
+     "en": "Streaming",
+     "tr": "Streaming"
+    },
+    {
+     "en": "Goals",
+     "tr": "Target"
+    },
+    {
+     "en": "Album",
+     "tr": "Album"
+    },
+    {
+     "en": "Photos",
+     "tr": "Foto"
+    },
+    {
+     "en": "Fancams",
+     "tr": "Fancam"
+    },
+    {
+     "en": "Posts",
+     "tr": "Postingan"
+    },
+    {
+     "en": "Last updated:",
+     "tr": "Terakhir diperbarui:"
+    },
+    {
+     "en": "Latest stage",
+     "tr": "Panggung terbaru"
+    },
+    {
+     "en": "Latest videos",
+     "tr": "Video terbaru"
+    },
+    {
+     "en": "Latest official posts",
+     "tr": "Postingan resmi terbaru"
+    },
+    {
+     "en": "Latest MV",
+     "tr": "MV terbaru"
+    },
+    {
+     "en": "Fancams from this stage",
+     "tr": "Fancam dari panggung ini"
+    },
+    {
+     "en": "Calendar",
+     "tr": "Kalender"
+    },
+    {
+     "en": "Today",
+     "tr": "Hari ini"
+    },
+    {
+     "en": "Upcoming",
+     "tr": "Mendatang"
+    },
+    {
+     "en": "Closed",
+     "tr": "Ditutup"
+    },
+    {
+     "en": "Open",
+     "tr": "Dibuka"
+    },
+    {
+     "en": "Details",
+     "tr": "Detail"
+    },
+    {
+     "en": "Daily",
+     "tr": "Harian"
+    },
+    {
+     "en": "Vote ↗",
+     "tr": "Vote ↗"
+    },
+    {
+     "en": "Vote now",
+     "tr": "Vote sekarang"
+    },
+    {
+     "en": "Download app",
+     "tr": "Unduh aplikasi"
+    },
+    {
+     "en": "Voting guide",
+     "tr": "Panduan voting"
+    },
+    {
+     "en": "Mark as done",
+     "tr": "Tandai selesai"
+    },
+    {
+     "en": "Shows",
+     "tr": "Acara musik"
+    },
+    {
+     "en": "Music awards",
+     "tr": "Penghargaan musik"
+    },
+    {
+     "en": "Show",
+     "tr": "Acara"
+    },
+    {
+     "en": "Award",
+     "tr": "Penghargaan"
+    },
+    {
+     "en": "App",
+     "tr": "Aplikasi"
+    },
+    {
+     "en": "Open & upcoming",
+     "tr": "Dibuka & mendatang"
+    },
+    {
+     "en": "Music shows this week",
+     "tr": "Acara musik minggu ini"
+    },
+    {
+     "en": "Day (KST)",
+     "tr": "Hari (KST)"
+    },
+    {
+     "en": "Voting app",
+     "tr": "Aplikasi voting"
+    },
+    {
+     "en": "Music sites counted",
+     "tr": "Situs musik dihitung"
+    },
+    {
+     "en": "Voting team instructions",
+     "tr": "Instruksi tim voting"
+    },
+    {
+     "en": "Today’s to-do",
+     "tr": "To-do hari ini"
+    },
+    {
+     "en": "All tasks",
+     "tr": "Semua tugas"
+    },
+    {
+     "en": "Votes open now",
+     "tr": "Voting yang dibuka"
+    },
+    {
+     "en": "All votes",
+     "tr": "Semua voting"
+    },
+    {
+     "en": "Priority streaming goals",
+     "tr": "Target streaming prioritas"
+    },
+    {
+     "en": "All goals",
+     "tr": "Semua target"
+    },
+    {
+     "en": "Support overview",
+     "tr": "Ringkasan dukungan"
+    },
+    {
+     "en": "Albums & singles",
+     "tr": "Album & single"
+    },
+    {
+     "en": "Tracklist",
+     "tr": "Daftar lagu"
+    },
+    {
+     "en": "Listen",
+     "tr": "Dengarkan"
+    },
+    {
+     "en": "Buy the album",
+     "tr": "Beli album"
+    },
+    {
+     "en": "Released",
+     "tr": "Dirilis"
+    },
+    {
+     "en": "Versions",
+     "tr": "Versi"
+    },
+    {
+     "en": "Sales",
+     "tr": "Penjualan"
+    },
+    {
+     "en": "Profile",
+     "tr": "Profil"
+    },
+    {
+     "en": "Biography",
+     "tr": "Biografi"
+    },
+    {
+     "en": "Signature",
+     "tr": "Tanda tangan"
+    },
+    {
+     "en": "Facts & trivia",
+     "tr": "Fakta menarik"
+    },
+    {
+     "en": "Stage name",
+     "tr": "Nama panggung"
+    },
+    {
+     "en": "Native name",
+     "tr": "Nama asli"
+    },
+    {
+     "en": "Full name",
+     "tr": "Nama lengkap"
+    },
+    {
+     "en": "Birth date",
+     "tr": "Tanggal lahir"
+    },
+    {
+     "en": "Birth date · Age",
+     "tr": "Lahir · Usia"
+    },
+    {
+     "en": "Age",
+     "tr": "Usia"
+    },
+    {
+     "en": "Nationality",
+     "tr": "Kewarganegaraan"
+    },
+    {
+     "en": "Position",
+     "tr": "Posisi"
+    },
+    {
+     "en": "Next birthday",
+     "tr": "Ulang tahun berikutnya"
+    },
+    {
+     "en": "{n} years old",
+     "tr": "{n} tahun"
+    },
+    {
+     "en": "Not officially confirmed",
+     "tr": "Belum dikonfirmasi resmi"
+    },
+    {
+     "en": "All members",
+     "tr": "Semua member"
+    },
+    {
+     "en": "← All members",
+     "tr": "← Semua member"
+    },
+    {
+     "en": "All",
+     "tr": "Semua"
+    },
+    {
+     "en": "Group",
+     "tr": "Grup"
+    },
+    {
+     "en": "All origins",
+     "tr": "Semua asal"
+    },
+    {
+     "en": "Collection",
+     "tr": "Koleksi"
+    },
+    {
+     "en": "Full photocard collection →",
+     "tr": "Koleksi photocard lengkap →"
+    },
+    {
+     "en": "Pre-order benefit",
+     "tr": "Benefit pre-order"
+    },
+    {
+     "en": "Lucky draw",
+     "tr": "Lucky draw"
+    },
+    {
+     "en": "Fansign",
+     "tr": "Fansign"
+    },
+    {
+     "en": "Event",
+     "tr": "Acara"
+    },
+    {
+     "en": "Broadcast",
+     "tr": "Siaran"
+    },
+    {
+     "en": "Concert",
+     "tr": "Konser"
+    },
+    {
+     "en": "Buy ↗",
+     "tr": "Beli ↗"
+    },
+    {
+     "en": "Source ↗",
+     "tr": "Sumber ↗"
+    },
+    {
+     "en": "Covers",
+     "tr": "Sampul"
+    },
+    {
+     "en": "Music show win",
+     "tr": "Menang acara musik"
+    },
+    {
+     "en": "Chart",
+     "tr": "Tangga lagu"
+    },
+    {
+     "en": "Views",
+     "tr": "Penayangan"
+    },
+    {
+     "en": "Followers",
+     "tr": "Pengikut"
+    },
+    {
+     "en": "Milestone",
+     "tr": "Pencapaian"
+    },
+    {
+     "en": "Message",
+     "tr": "Pesan"
+    },
+    {
+     "en": "Send",
+     "tr": "Kirim"
+    },
+    {
+     "en": "💡 Suggestion",
+     "tr": "💡 Saran"
+    },
+    {
+     "en": "🐞 Bug",
+     "tr": "🐞 Bug"
+    },
+    {
+     "en": "✏️ Wrong info",
+     "tr": "✏️ Info salah"
+    },
+    {
+     "en": "Help improve the site",
+     "tr": "Bantu tingkatkan situs"
+    },
+    {
+     "en": "Show more",
+     "tr": "Lihat lagi"
+    },
+    {
+     "en": "Share",
+     "tr": "Bagikan"
+    },
+    {
+     "en": "Copy",
+     "tr": "Salin"
+    },
+    {
+     "en": "Install app",
+     "tr": "Pasang aplikasi"
+    },
+    {
+     "en": "Reset my progress",
+     "tr": "Reset progres saya"
+    },
+    {
+     "en": "Birthdays",
+     "tr": "Ulang tahun"
+    },
+    {
+     "en": "Up next",
+     "tr": "Berikutnya"
+    },
+    {
+     "en": "Music videos",
+     "tr": "Video musik"
+    },
+    {
+     "en": "Performances",
+     "tr": "Penampilan"
+    },
+    {
+     "en": "Shorts",
+     "tr": "Shorts"
+    },
+    {
+     "en": "Unofficial fan-made site",
+     "tr": "Situs penggemar tidak resmi"
+    }
+   ]
+  },
+  {
+   "code": "ko",
+   "name": "한국어",
+   "published": true,
+   "strings": [
+    {
+     "en": "Home",
+     "tr": "홈"
+    },
+    {
+     "en": "Notices",
+     "tr": "공지"
+    },
+    {
+     "en": "Support",
+     "tr": "서포트"
+    },
+    {
+     "en": "Members",
+     "tr": "멤버"
+    },
+    {
+     "en": "Photocards",
+     "tr": "포토카드"
+    },
+    {
+     "en": "Magazines",
+     "tr": "매거진"
+    },
+    {
+     "en": "Achievements & Milestones",
+     "tr": "성과 & 기록"
+    },
+    {
+     "en": "Videos",
+     "tr": "영상"
+    },
+    {
+     "en": "Guide",
+     "tr": "가이드"
+    },
+    {
+     "en": "Updates",
+     "tr": "업데이트"
+    },
+    {
+     "en": "Streaming & vote guide",
+     "tr": "스트리밍 & 투표 가이드"
+    },
+    {
+     "en": "Official posts",
+     "tr": "공식 게시물"
+    },
+    {
+     "en": "Suggestions & bugs",
+     "tr": "제안 & 버그 신고"
+    },
+    {
+     "en": "Search",
+     "tr": "검색"
+    },
+    {
+     "en": "Menu",
+     "tr": "메뉴"
+    },
+    {
+     "en": "Language",
+     "tr": "언어"
+    },
+    {
+     "en": "Overview",
+     "tr": "개요"
+    },
+    {
+     "en": "To-Do",
+     "tr": "할 일"
+    },
+    {
+     "en": "Voting",
+     "tr": "투표"
+    },
+    {
+     "en": "Status",
+     "tr": "현황"
+    },
+    {
+     "en": "Streaming",
+     "tr": "스트리밍"
+    },
+    {
+     "en": "Goals",
+     "tr": "목표"
+    },
+    {
+     "en": "Album",
+     "tr": "앨범"
+    },
+    {
+     "en": "Photos",
+     "tr": "사진"
+    },
+    {
+     "en": "Fancams",
+     "tr": "직캠"
+    },
+    {
+     "en": "Posts",
+     "tr": "게시물"
+    },
+    {
+     "en": "Last updated:",
+     "tr": "최근 업데이트:"
+    },
+    {
+     "en": "Latest stage",
+     "tr": "최신 무대"
+    },
+    {
+     "en": "Latest videos",
+     "tr": "최신 영상"
+    },
+    {
+     "en": "Latest official posts",
+     "tr": "최신 공식 게시물"
+    },
+    {
+     "en": "Latest MV",
+     "tr": "최신 MV"
+    },
+    {
+     "en": "Fancams from this stage",
+     "tr": "이 무대 직캠"
+    },
+    {
+     "en": "Calendar",
+     "tr": "캘린더"
+    },
+    {
+     "en": "Today",
+     "tr": "오늘"
+    },
+    {
+     "en": "Upcoming",
+     "tr": "예정"
+    },
+    {
+     "en": "Closed",
+     "tr": "마감"
+    },
+    {
+     "en": "Open",
+     "tr": "진행 중"
+    },
+    {
+     "en": "Details",
+     "tr": "상세"
+    },
+    {
+     "en": "Daily",
+     "tr": "매일"
+    },
+    {
+     "en": "Vote ↗",
+     "tr": "투표하기 ↗"
+    },
+    {
+     "en": "Vote now",
+     "tr": "지금 투표"
+    },
+    {
+     "en": "Download app",
+     "tr": "앱 다운로드"
+    },
+    {
+     "en": "Voting guide",
+     "tr": "투표 가이드"
+    },
+    {
+     "en": "Mark as done",
+     "tr": "완료 표시"
+    },
+    {
+     "en": "Shows",
+     "tr": "음악방송"
+    },
+    {
+     "en": "Music awards",
+     "tr": "시상식"
+    },
+    {
+     "en": "Show",
+     "tr": "방송"
+    },
+    {
+     "en": "Award",
+     "tr": "시상식"
+    },
+    {
+     "en": "App",
+     "tr": "앱"
+    },
+    {
+     "en": "Open & upcoming",
+     "tr": "진행 & 예정"
+    },
+    {
+     "en": "Music shows this week",
+     "tr": "이번 주 음악방송"
+    },
+    {
+     "en": "Day (KST)",
+     "tr": "요일 (KST)"
+    },
+    {
+     "en": "Voting app",
+     "tr": "투표 앱"
+    },
+    {
+     "en": "Music sites counted",
+     "tr": "반영 음원사이트"
+    },
+    {
+     "en": "Voting team instructions",
+     "tr": "투표팀 안내"
+    },
+    {
+     "en": "Today’s to-do",
+     "tr": "오늘의 할 일"
+    },
+    {
+     "en": "All tasks",
+     "tr": "모든 할 일"
+    },
+    {
+     "en": "Votes open now",
+     "tr": "진행 중인 투표"
+    },
+    {
+     "en": "All votes",
+     "tr": "모든 투표"
+    },
+    {
+     "en": "Priority streaming goals",
+     "tr": "우선 스트리밍 목표"
+    },
+    {
+     "en": "All goals",
+     "tr": "모든 목표"
+    },
+    {
+     "en": "Support overview",
+     "tr": "서포트 개요"
+    },
+    {
+     "en": "Albums & singles",
+     "tr": "앨범 & 싱글"
+    },
+    {
+     "en": "Tracklist",
+     "tr": "트랙리스트"
+    },
+    {
+     "en": "Listen",
+     "tr": "듣기"
+    },
+    {
+     "en": "Buy the album",
+     "tr": "앨범 구매"
+    },
+    {
+     "en": "Released",
+     "tr": "발매"
+    },
+    {
+     "en": "Versions",
+     "tr": "버전"
+    },
+    {
+     "en": "Sales",
+     "tr": "판매량"
+    },
+    {
+     "en": "Profile",
+     "tr": "프로필"
+    },
+    {
+     "en": "Biography",
+     "tr": "소개"
+    },
+    {
+     "en": "Signature",
+     "tr": "사인"
+    },
+    {
+     "en": "Facts & trivia",
+     "tr": "TMI"
+    },
+    {
+     "en": "Stage name",
+     "tr": "활동명"
+    },
+    {
+     "en": "Native name",
+     "tr": "본명 표기"
+    },
+    {
+     "en": "Full name",
+     "tr": "본명"
+    },
+    {
+     "en": "Birth date",
+     "tr": "생년월일"
+    },
+    {
+     "en": "Birth date · Age",
+     "tr": "생년월일 · 나이"
+    },
+    {
+     "en": "Age",
+     "tr": "나이"
+    },
+    {
+     "en": "Nationality",
+     "tr": "국적"
+    },
+    {
+     "en": "Position",
+     "tr": "포지션"
+    },
+    {
+     "en": "Next birthday",
+     "tr": "다음 생일"
+    },
+    {
+     "en": "{n} years old",
+     "tr": "{n}세"
+    },
+    {
+     "en": "Not officially confirmed",
+     "tr": "공식 미확인"
+    },
+    {
+     "en": "All members",
+     "tr": "전체 멤버"
+    },
+    {
+     "en": "← All members",
+     "tr": "← 전체 멤버"
+    },
+    {
+     "en": "All",
+     "tr": "전체"
+    },
+    {
+     "en": "Group",
+     "tr": "단체"
+    },
+    {
+     "en": "All origins",
+     "tr": "전체 출처"
+    },
+    {
+     "en": "Collection",
+     "tr": "컬렉션"
+    },
+    {
+     "en": "Full photocard collection →",
+     "tr": "전체 포토카드 컬렉션 →"
+    },
+    {
+     "en": "Pre-order benefit",
+     "tr": "예약 판매 특전"
+    },
+    {
+     "en": "Lucky draw",
+     "tr": "럭키드로우"
+    },
+    {
+     "en": "Fansign",
+     "tr": "팬사인회"
+    },
+    {
+     "en": "Event",
+     "tr": "이벤트"
+    },
+    {
+     "en": "Broadcast",
+     "tr": "방송"
+    },
+    {
+     "en": "Concert",
+     "tr": "콘서트"
+    },
+    {
+     "en": "Buy ↗",
+     "tr": "구매 ↗"
+    },
+    {
+     "en": "Source ↗",
+     "tr": "출처 ↗"
+    },
+    {
+     "en": "Covers",
+     "tr": "커버"
+    },
+    {
+     "en": "Music show win",
+     "tr": "음악방송 1위"
+    },
+    {
+     "en": "Chart",
+     "tr": "차트"
+    },
+    {
+     "en": "Views",
+     "tr": "조회수"
+    },
+    {
+     "en": "Followers",
+     "tr": "팔로워"
+    },
+    {
+     "en": "Milestone",
+     "tr": "기록"
+    },
+    {
+     "en": "Message",
+     "tr": "메시지"
+    },
+    {
+     "en": "Send",
+     "tr": "보내기"
+    },
+    {
+     "en": "💡 Suggestion",
+     "tr": "💡 제안"
+    },
+    {
+     "en": "🐞 Bug",
+     "tr": "🐞 버그"
+    },
+    {
+     "en": "✏️ Wrong info",
+     "tr": "✏️ 잘못된 정보"
+    },
+    {
+     "en": "Help improve the site",
+     "tr": "사이트 개선 돕기"
+    },
+    {
+     "en": "Show more",
+     "tr": "더 보기"
+    },
+    {
+     "en": "Share",
+     "tr": "공유"
+    },
+    {
+     "en": "Copy",
+     "tr": "복사"
+    },
+    {
+     "en": "Install app",
+     "tr": "앱 설치"
+    },
+    {
+     "en": "Reset my progress",
+     "tr": "진행 초기화"
+    },
+    {
+     "en": "Birthdays",
+     "tr": "생일"
+    },
+    {
+     "en": "Up next",
+     "tr": "다음 일정"
+    },
+    {
+     "en": "Music videos",
+     "tr": "뮤직비디오"
+    },
+    {
+     "en": "Performances",
+     "tr": "무대"
+    },
+    {
+     "en": "Shorts",
+     "tr": "쇼츠"
+    },
+    {
+     "en": "Unofficial fan-made site",
+     "tr": "비공식 팬사이트"
+    }
+   ]
+  }
+ ]
+}

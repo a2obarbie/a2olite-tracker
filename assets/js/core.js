@@ -5,11 +5,13 @@ export const LOCAL_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC
 
 // ---------- data ----------
 const FILES = ['site', 'members', 'events', 'todo', 'guides', 'videos', 'videos_manual', 'posts', 'feed', 'meta',
-  'votes', 'stats', 'youtube_history', 'goals', 'streaming', 'albums', 'tips', 'notices', 'cheer', 'updates'];
+  'votes', 'stats', 'youtube_history', 'goals', 'streaming', 'albums', 'tips', 'notices', 'cheer', 'updates',
+  'achievements', 'magazines', 'photocards', 'i18n'];
 const FALLBACK = { site: { group: {} }, members: { members: [] }, events: { events: [] }, todo: { tasks: [] }, guides: { categories: [], guides: [] },
   videos: { videos: [] }, videos_manual: { videos: [] }, posts: { posts: [] }, feed: { items: [] }, meta: {},
   votes: { votes: [], shows: [] }, stats: { songs: [] }, youtube_history: {}, goals: { goals: [] }, streaming: { platforms: [] },
-  albums: { albums: [] }, tips: { tips: [] }, notices: { notices: [] }, cheer: { fanchants: [], radio: [] }, updates: { updates: [] } };
+  albums: { albums: [] }, tips: { tips: [] }, notices: { notices: [] }, cheer: { fanchants: [], radio: [] }, updates: { updates: [] },
+  achievements: { items: [] }, magazines: { magazines: [] }, photocards: { sets: [] }, i18n: { languages: [] } };
 export async function loadAll() {
   const v = Math.floor(Date.now() / 3e5); // refresh cache every 5 min
   await Promise.all(FILES.map(async f => {
@@ -172,6 +174,11 @@ export function openPlayer(v) {
 // ---------- icons ----------
 const i = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const ICON = {
+  trophy: i('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/>'),
+  magazine: i('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h5"/><circle cx="14" cy="16" r="2"/>'),
+  card: i('<rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M3.5 7.5 6 6.8M20.5 7.5 18 6.8"/><circle cx="12" cy="10" r="2.4"/><path d="M9 16c.6-1.6 1.6-2.3 3-2.3s2.4.7 3 2.3"/>'),
+  chat: i('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
+  globe: i('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5"/>'),
   home: i('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'),
   members: i('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.3.2 3.9 1.8 4.5 4.5"/>'),
   todo: i('<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8.5 12l2.3 2.3L15.5 9.5"/>'),

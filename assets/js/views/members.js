@@ -1,4 +1,5 @@
 import { D, esc, asset, photo, toAdd, member, fmtKey, nextYearly, diffDays, todayKey, KST, openModal, getBias, setBias, heart } from '../core.js';
+import { photocardsBlock, bindPhotocards, pcSets, magazinesOf, magCard } from './extras.js';
 import { memberCarousel, mountCarousel } from './carousel.js';
 import { videoCard, bindVideoClicks } from './videos.js';
 import { postCard, mountPosts } from './social.js';
@@ -27,7 +28,7 @@ export function ageOf(m) {
   return y - by - ((mo < bm || (mo === bm && d < bd)) ? 1 : 0);
 }
 
-const TABS = [['overview', 'Overview'], ['photos', 'Photos'], ['fancams', 'Fancams'], ['videos', 'Videos'], ['posts', 'Posts'], ['photocards', 'Photocards']];
+const TABS = [['overview', 'Overview'], ['photos', 'Photos'], ['fancams', 'Fancams'], ['videos', 'Videos'], ['posts', 'Posts'], ['photocards', 'Photocards'], ['magazines', 'Magazines']];
 
 export function memberPage(id) {
   const m = member(id);
@@ -35,7 +36,8 @@ export function memberPage(id) {
   const idx = D.memberList.indexOf(m), prev = D.memberList[(idx - 1 + D.memberList.length) % D.memberList.length], next = D.memberList[(idx + 1) % D.memberList.length];
   const mine = v => (v.members || []).includes(m.id);
   const data = {
-    photos: m.gallery || [], photocards: m.photocards || [],
+    photos: m.gallery || [], photocards: m.photocards || [], magazines: magazinesOf(m.id),
+    pcCount: pcSets().reduce((n, s) => n + (s.cards || []).filter(c => c.member === m.id).length, 0),
     fancams: D.allVideos.filter(v => mine(v) && v.category === 'fancam'),
     videos: D.allVideos.filter(v => mine(v) && v.category !== 'fancam'),
     posts: D.allPosts.filter(p => p.members.includes(m.id)),
@@ -56,7 +58,7 @@ export function memberPage(id) {
         </div>
       </section>
       <div class="tabs" role="tablist" aria-label="${esc(m.stage_name)} profile sections" style="--c:${esc(m.color)}">
-        ${TABS.map(([k, l], i) => `<button role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${i === 0}" data-tab="${k}">${l}${k !== 'overview' ? `<span>${data[k].length}</span>` : ''}</button>`).join('')}</div>
+        ${TABS.map(([k, l], i) => `<button role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${i === 0}" data-tab="${k}">${l}${k !== 'overview' ? `<span>${k === 'photocards' ? data.photocards.length + data.pcCount : data[k].length}</span>` : ''}</button>`).join('')}</div>
       <div id="panel" role="tabpanel"></div>
       <div class="mnav"><a class="btn ghost" href="#member-${esc(prev.id)}">← ${esc(prev.stage_name)}</a><a class="btn ghost" href="#member-${esc(next.id)}">${esc(next.stage_name)} →</a></div>`,
     mount(root) {
@@ -77,15 +79,17 @@ export function memberPage(id) {
         fancams: () => data.fancams.length ? `<div class="vgrid">${data.fancams.map(videoCard).join('')}</div>` : empty('fancams', 'Fancams appear automatically after each update, or can be added from a YouTube link.'),
         videos: () => data.videos.length ? `<div class="vgrid">${data.videos.map(videoCard).join('')}</div>` : empty('videos', 'Videos tagged with this member will appear here.'),
         posts: () => data.posts.length ? `<div class="posts">${data.posts.map(postCard).join('')}</div>` : empty('posts', 'Posts tagged with this member will appear here.'),
-        photocards: () => data.photocards.length ? `<div class="pcards">${data.photocards.map((p, i) => `<div><button class="pcard" data-pc="${i}" style="border:0;padding:0;width:100%;background:none"><img src="${esc(asset(p.image))}" alt="${esc(p.name || 'Photocard')}" loading="lazy"></button>
-            <p class="small" style="margin-top:6px;font-weight:700">${esc(p.name || '')}</p><p class="tiny mute">${esc(p.release || '')}</p></div>`).join('')}</div>`
-          : empty('photocards', 'Photocards will be added from the admin space.'),
+        photocards: () => `${data.pcCount ? photocardsBlock(m.id) : ''}${data.photocards.length ? `<div class="pcards" style="margin-top:14px">${data.photocards.map((p, i) => `<div><button class="pcard" data-pc="${i}" style="border:0;padding:0;width:100%;background:none"><img src="${esc(asset(p.image))}" alt="${esc(p.name || 'Photocard')}" loading="lazy"></button>
+            <p class="small" style="margin-top:6px;font-weight:700">${esc(p.name || '')}</p><p class="tiny mute">${esc(p.release || '')}</p></div>`).join('')}</div>` : ''}${!data.pcCount && !data.photocards.length ? empty('photocards', 'Photocards will be added from the admin space.') : ''}
+          <p class="small" style="margin-top:12px"><a href="#photocards-${esc(m.id)}" style="color:var(--neon);font-weight:700">Full photocard collection →</a></p>`,
+        magazines: () => data.magazines.length ? `<div class="mag-grid">${data.magazines.map(magCard).join('')}</div>` : empty('magazine covers', 'Magazine covers featuring this member will appear here.'),
       };
       const show = k => {
         root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === k)));
         panel.innerHTML = `<div class="tab-panel">${R[k]()}</div>`;
         if (k === 'posts') mountPosts(panel);
       };
+      bindPhotocards(panel); 
       root.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) show(b.dataset.tab); });
       root.querySelector('.tabs').addEventListener('keydown', e => {
         if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;

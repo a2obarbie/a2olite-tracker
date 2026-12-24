@@ -22,17 +22,7 @@ export function overviewPage() {
   const today = new Intl.DateTimeFormat('en-US', { timeZone: KST, weekday: 'long' }).format(new Date());
   return {
     title: 'Support',
-    html: `${subnav('support')}${head('Support A2O LITE', 'Support overview', 'Your coordination centre: today’s tasks, open votes, streaming goals, stats and guides in one place.')}
-      <div class="hub-tiles">
-        ${tile('todo', ICON.todo, 'To-Do', `${done}/${tasks.length}`, `${pc}% of today’s tasks done`)}
-        ${tile('voting', ICON.vote, 'Voting', votes.length, nextClose ? `open · next closes in <span class="cd" data-cd="${esc(nextClose.closes)}"></span>` : up.length ? `${up.length} upcoming` : 'open votes')}
-        ${tile('goals', ICON.goal, 'Streaming goals', goals.length, pri.length ? `${pri.length} priority goal${pri.length > 1 ? 's' : ''}` : 'active goals')}
-        ${tile('status', ICON.chart, 'Status', yt.length ? '+' + short(ytDaily) : '—', yt.length ? 'MV views in the last day' : 'stats appear after the first update')}
-        ${tile('album', ICON.album, 'Album', rel ? esc(rel.title) : '—', rel ? `${esc(rel.type || '')} · ${rel.release_date ? fmtKey(rel.release_date, { day: 'numeric', month: 'short', year: 'numeric' }) : ''}` : 'releases')}
-        ${tile('fanevents', ICON.party, 'Fan events', fanEv.length, 'upcoming concerts & fan events')}
-        ${tile('guides-support', ICON.guides, 'Guides', guides, 'published guides')}
-        ${tile('tips', ICON.tips, 'Tips', (D.tips.tips || []).length, 'quick streaming & voting tips')}
-      </div>
+    html: `${subnav('support')}${head('Support A2O LITE', 'Support overview', 'Today’s tasks, open votes and streaming goals.')}
       <section class="section grid g2">
         <div class="card" id="ovTasks">${sectionHead("Today’s to-do", 'todo', 'All tasks', `${done} of ${tasks.length} done`)}
           <div class="progress" style="margin:-4px 0 8px"><div style="width:${pc}%"></div></div>
@@ -47,8 +37,7 @@ export function overviewPage() {
       <section class="section grid g2">
         <a class="card hover" href="#guides-support"><p class="kicker">Support guides</p><h2>How to support A2O LITE</h2><p class="small mute" style="margin-top:6px">Votes, apps, comebacks, music show points, fan projects and albums.</p></a>
         <a class="card hover" href="#guides-streaming"><p class="kicker">Streaming guides</p><h2>Stream the right way</h2><p class="small mute" style="margin-top:6px">Spotify, YouTube MVs, playlists, new releases and mistakes to avoid.</p></a>
-      </section>
-      ${tipStrip('support', 3, 'Quick tips')}`,
+      </section>`,
     mount(root) {
       bindChecks(root.querySelector('#ovTasks'), () => {
         const all = activeTasks(), n = all.filter(isDone).length, p = all.length ? Math.round(n / all.length * 100) : 0;

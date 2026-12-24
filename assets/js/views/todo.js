@@ -78,7 +78,6 @@ export function page() {
         <select id="tsort" aria-label="Sort tasks"><option value="priority">Sort: priority</option><option value="deadline">Sort: deadline</option><option value="category">Sort: category</option><option value="frequency">Sort: frequency</option></select></div>
       <div class="grid g2" id="list" style="margin-top:6px"></div>
       <details class="section" id="expiredBox"><summary class="mute small" style="cursor:pointer">Ended tasks</summary><div class="grid g2" id="expired" style="margin-top:12px"></div></details>
-      ${tipStrip('support', 3, 'Quick tips')}
       <p class="small mute" style="margin-top:28px">Your ticks are stored only in this browser. <button class="btn ghost sm" id="reset" style="margin-left:6px">Reset my progress</button></p>`,
     mount,
   };

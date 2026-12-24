@@ -293,8 +293,18 @@ collections:
               - { name: agency, label: Agency, widget: string }
               - { name: debut_date, label: "Debut date (YYYY-MM-DD)", widget: string }
               - { name: debut_song, label: Debut song, widget: string }
+              - { name: era, label: "Current era (shown as « … ERA » at the top, e.g. NEON)", widget: string, required: false }
               - { name: fandom_name, label: Fandom name, widget: string, required: false }
               - { name: search_terms, label: "Names used to find the group's videos", widget: list }
+          - name: feedback
+            label: "Suggestions & bugs form"
+            widget: object
+            required: false
+            hint: "Fill ONE of these. Endpoint = a free Formspree form (https://formspree.io/f/xxxx): messages arrive in your e-mail."
+            fields:
+              - { name: endpoint, label: "Form endpoint (Formspree link)", widget: string, required: false }
+              - { name: google_form, label: "Or: Google Form link", widget: string, required: false }
+              - { name: email, label: "Contact e-mail shown on the page (optional)", widget: string, required: false }
           - { name: hero_image, label: "Home banner photo (landscape)", widget: image, required: false }
           - { name: hero_credit, label: Banner photo credit, widget: string, required: false }
           - name: socials
@@ -351,6 +361,22 @@ collections:
         file: data/votes.json
         format: json
         fields:
+          - name: team
+            label: Voting team instructions (top of the Voting page)
+            widget: object
+            required: false
+            fields:
+              - { name: title, label: Title, widget: string, default: "Voting team instructions" }
+              - { name: name, label: "Team name (e.g. @A2OLITE_VOTING)", widget: string, required: false }
+              - { name: updated, label: "Updated on (text, e.g. 24 Dec)", widget: string, required: false }
+              - name: notes
+                label: Instructions
+                widget: list
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Title, widget: string, required: false }
+                  - { name: text, label: Text, widget: text, required: false }
           - name: votes
             label: Votes
             widget: list
@@ -636,3 +662,139 @@ collections:
               - { name: body, label: Text, widget: text, required: false }
               - { name: link, label: "Link (e.g. #support or https://…)", widget: string, required: false }
               - { name: link_label, label: Button text, widget: string, required: false }
+
+  # ------------------------------------------------------------------ PHOTOCARDS
+  - name: photocards
+    label: Photocards
+    files:
+      - name: photocards
+        label: Photocard sets
+        file: data/photocards.json
+        format: json
+        fields:
+          - name: sets
+            label: "Sets (one set = one album version, one pre-order benefit, one event…)"
+            widget: list
+            summary: "{{fields.album}} — {{fields.version}} ({{fields.source_type}})"
+            fields:
+              - { name: id, label: "ID (unique, e.g. neon-ver-a)", widget: string }
+              - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
+              - { name: album, label: "Album / release (use the album ID from Albums, e.g. neon)", widget: string }
+              - { name: version, label: "Version or set name (e.g. Ver. A, Soundwave POB, Music Bank)", widget: string, required: false }
+              - name: source_type
+                label: Origin
+                widget: select
+                options:
+                  - { label: Album, value: album }
+                  - { label: Pre-order benefit, value: pob }
+                  - { label: Lucky draw, value: lucky_draw }
+                  - { label: Fansign, value: fansign }
+                  - { label: Event, value: event }
+                  - { label: Broadcast, value: broadcast }
+                  - { label: Concert, value: concert }
+                  - { label: Merch, value: merch }
+                  - { label: "Season's greetings", value: season }
+                  - { label: Other, value: other }
+              - { name: source_name, label: "Where exactly (store, show, event name)", widget: string, required: false }
+              - { name: date, label: "Date (YYYY-MM-DD)", widget: string, required: false }
+              - { name: note, label: Note, widget: string, required: false }
+              - name: cards
+                label: Cards
+                widget: list
+                summary: "{{fields.member}} {{fields.label}}"
+                fields:
+                  - { name: member, label: "Member ID (young, vora, ayune, himeki, xili, merci, aijing, rada, oa)", widget: string }
+                  - { name: label, label: "Label (optional, e.g. 1, B-side, unit)", widget: string, required: false }
+                  - { name: image, label: "Photo (front)", widget: image, required: false }
+
+  # ------------------------------------------------------------------ MAGAZINES
+  - name: magazines
+    label: Magazines
+    files:
+      - name: magazines
+        label: Magazine covers
+        file: data/magazines.json
+        format: json
+        fields:
+          - name: magazines
+            label: Magazines
+            widget: list
+            summary: "{{fields.date}} — {{fields.magazine}} {{fields.issue}}"
+            fields:
+              - { name: id, label: "ID (unique)", widget: string }
+              - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
+              - { name: magazine, label: Magazine, widget: string }
+              - { name: issue, label: "Issue (e.g. January 2027)", widget: string, required: false }
+              - { name: date, label: "Release date (YYYY-MM-DD)", widget: string, required: false }
+              - { name: group_cover, label: "Group cover (whole group)", widget: boolean, default: false }
+              - { name: members, label: "Members featured (IDs) — they also appear in each member's profile", widget: list, required: false }
+              - name: covers
+                label: Covers
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: image, label: Cover photo, widget: image }
+                  - { name: label, label: "Label (e.g. Ver. A, Oa cover)", widget: string, required: false }
+              - { name: buy_url, label: Where to buy (link), widget: string, required: false }
+              - { name: source_url, label: Official source (link), widget: string, required: false }
+
+  # ------------------------------------------------------------------ ACHIEVEMENTS
+  - name: achievements
+    label: Achievements & Milestones
+    files:
+      - name: achievements
+        label: Achievements & Milestones
+        file: data/achievements.json
+        format: json
+        fields:
+          - name: items
+            label: Items
+            widget: list
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { name: id, label: "ID (unique)", widget: string }
+              - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
+              - { name: date, label: "Date (YYYY-MM-DD)", widget: string }
+              - name: type
+                label: Type
+                widget: select
+                options:
+                  - { label: Music show win, value: win }
+                  - { label: Award, value: award }
+                  - { label: Chart, value: chart }
+                  - { label: Views, value: views }
+                  - { label: Sales, value: sales }
+                  - { label: Followers, value: followers }
+                  - { label: Milestone, value: milestone }
+                  - { label: Other, value: other }
+              - { name: title, label: Title, widget: string }
+              - { name: description, label: Details, widget: text, required: false }
+              - { name: members, label: "Members concerned (IDs, empty = group)", widget: list, required: false }
+              - { name: image, label: Photo, widget: image, required: false }
+              - { name: source_url, label: Source (link), widget: string }
+
+  # ------------------------------------------------------------------ LANGUAGES
+  - name: i18n
+    label: Languages
+    files:
+      - name: i18n
+        label: Site languages
+        file: data/i18n.json
+        format: json
+        fields:
+          - name: languages
+            label: Languages
+            widget: list
+            summary: "{{fields.name}} ({{fields.code}})"
+            hint: "English is the original. Each language translates menus, titles and buttons. Add a line with the English text exactly as it appears on the site and its translation. Use {n} for a number."
+            fields:
+              - { name: code, label: "Code (fr, es, pt, id, ko…)", widget: string }
+              - { name: name, label: "Name shown in the menu", widget: string }
+              - { name: published, label: "Available on the site", widget: boolean, default: true }
+              - name: strings
+                label: Translations
+                widget: list
+                summary: "{{fields.en}} → {{fields.tr}}"
+                fields:
+                  - { name: en, label: English, widget: string }
+                  - { name: tr, label: Translation, widget: string }

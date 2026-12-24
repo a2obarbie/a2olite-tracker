@@ -11,7 +11,8 @@
       "A2OLITE",
       "에이투오 라이트",
       "에이투오라이트"
-    ]
+    ],
+    "era": "NEON"
   },
   "hero_image": "/assets/uploads/pasted-image-1797803606625.png",
   "hero_credit": "",
@@ -120,5 +121,10 @@
     "timezone": "Asia/Seoul"
   },
   "site_url": "",
-  "donate_url": ""
+  "donate_url": "",
+  "feedback": {
+    "endpoint": "",
+    "google_form": "",
+    "email": ""
+  }
 }

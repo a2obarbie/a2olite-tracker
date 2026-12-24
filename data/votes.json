@@ -207,5 +207,11 @@
   ],
   "weights_checked": "",
   "weights_source": "",
-  "_note": "Votes shown in Support > Voting. Status (Upcoming/Open/Closed) is computed from opens/closes. Set published=false to keep a vote as a draft."
+  "_note": "Votes shown in Support > Voting. Status (Upcoming/Open/Closed) is computed from opens/closes. Set published=false to keep a vote as a draft.",
+  "team": {
+    "title": "Voting team instructions",
+    "name": "",
+    "updated": "",
+    "notes": []
+  }
 }
