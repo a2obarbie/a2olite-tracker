@@ -34,7 +34,6 @@ const MENU = () => [
   { id: 'magazines', label: 'Magazines', icon: ICON.magazine },
   { id: 'achievements', label: 'Achievements & Milestones', icon: ICON.trophy },
   { id: 'videos', label: 'Videos', icon: ICON.videos },
-  { id: 'guides', label: 'Guide', icon: ICON.guides },
   { id: 'updates', label: 'Updates', icon: ICON.bell },
 ];
 const SMALL_LINKS = [['guides-streaming', 'Streaming & vote guide', '📖'], ['social', 'Official posts', '🌐'], ['feedback', 'Suggestions & bugs', '💬']];

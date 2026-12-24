@@ -9,14 +9,7 @@ export function listPage() {
     title: 'Members',
     html: `<div class="page-head"><div><p class="kicker">${D.memberList.length} members</p><h1>Meet A2O LITE</h1>
         <p>Swipe or drag the carousel, then tap a member to open her full profile.</p></div></div>
-      ${memberCarousel()}
-      <section class="section"><div class="section-head"><h2>All members</h2></div>
-        <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))">${D.memberList.map(m => `
-          <a class="card hover row" href="#member-${esc(m.id)}" style="--c:${esc(m.color)};flex-wrap:nowrap">
-            <div class="avatar">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '' })}</div>
-            <div><b style="font-size:1.05rem">${esc(m.stage_name)}${heart(m.id)}</b>${m.native_name ? ` <span class="mute small">${esc(m.native_name)}</span>` : ''}
-              <div class="small mute">${[m.position_confirmed && m.position ? m.position : '', m.nationality, ageOf(m) != null ? ageOf(m) + ' years old' : ''].filter(Boolean).map(esc).join(' · ')}</div>
-              <span class="small" style="color:${esc(m.color)};font-weight:700">View profile →</span></div></a>`).join('')}</div></section>`,
+      ${memberCarousel()}`,
     mount: root => mountCarousel(root.querySelector('.carousel')),
   };
 }
