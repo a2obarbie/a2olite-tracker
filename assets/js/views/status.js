@@ -1,4 +1,4 @@
-import { D, esc, safeUrl, num, short, signed, pct, pctText, trendClass, fmtKey, ago, KST, fmtDate } from '../core.js';
+import { D, esc, safeUrl, num, short, todayKey, signed, pct, pctText, trendClass, fmtKey, ago, KST, fmtDate } from '../core.js';
 import { subnav, head, emptyBox, sectionHead } from './hub.js';
 import { goalCard, activeGoals } from './streaming.js';
 
@@ -28,13 +28,16 @@ export function series(song, platform) {
   }
   else { const id = ytIdFor(song); pts = (D.youtube_history[id]?.points || []).map(p => ({ d: p.d, v: +p.v })); }
   pts = pts.filter(p => !isNaN(p.v)).sort((a, b) => a.d.localeCompare(b.d));
-  return pts.map((p, i) => ({ ...p, daily: p.kd != null ? p.kd : i && dayGap(pts[i - 1].d, p.d) === 1 ? p.v - pts[i - 1].v : null }));
+  const out = pts.map((p, i) => ({ ...p, daily: p.kd != null ? p.kd : i && dayGap(pts[i - 1].d, p.d) === 1 ? p.v - pts[i - 1].v : null }));
+  // YouTube: today (KST) isn't over yet, so its daily figure would look like a drop — keep its total, not its daily
+  if (platform !== 'spotify' && out.length && out.at(-1).d === todayKey(KST)) out.at(-1).daily = null;
+  return out;
 }
 const dayGap = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 export function summary(pts) {
-  const last = pts[pts.length - 1], prev = pts[pts.length - 2];
-  if (!last) return null;
-  const daily = last.daily, prevDaily = prev?.daily ?? null;
+  const last = pts[pts.length - 1]; if (!last) return null;
+  const withD = pts.filter(p => p.daily != null), ld = withD.at(-1), pd = withD.at(-2);
+  const daily = ld?.daily ?? null, prevDaily = pd && ld && dayGap(pd.d, ld.d) === 1 ? pd.daily : null;
   return { total: last.v, date: last.d, daily, dDaily: daily != null && prevDaily != null ? daily - prevDaily : null, pDaily: daily != null && prevDaily ? pct(daily, prevDaily) : null };
 }
 const cell = s => !s ? '<td class="n mute">—</td><td class="n mute">—</td>'
@@ -47,19 +50,24 @@ function drawChart(box, pts, mode, color) {
   const vals = pts.map(p => mode === 'daily' ? p.daily : p.v);
   const okVals = vals.filter(v => v != null);
   if (pts.length < 2 || !okVals.length) { box.innerHTML = emptyBox('Not enough data yet', 'The chart needs at least two days of figures for this song.'); return; }
-  const max = Math.max(...okVals), min = mode === 'daily' ? 0 : Math.min(...okVals);
+  const hi = Math.max(...okVals), lo = Math.min(...okVals), pad = (hi - lo || hi || 1) * .12;
+  const max = hi + pad, min = Math.max(0, lo - pad);
   const x = i => P.l + (pts.length === 1 ? 0 : i * (W - P.l - P.r) / (pts.length - 1));
   const y = v => P.t + (H - P.t - P.b) * (1 - (v - min) / ((max - min) || 1));
   const ticks = [0, .25, .5, .75, 1].map(f => min + (max - min) * f);
-  const bw = Math.max(3, (W - P.l - P.r) / pts.length * .62);
-  const grid = ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" stroke="#20262d"/><text x="${P.l - 8}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="#8d978f">${short(Math.round(t))}</text>`).join('');
-  const body = mode === 'daily'
-    ? vals.map((v, i) => v == null ? '' : `<rect x="${x(i) - bw / 2}" y="${y(v)}" width="${bw}" height="${Math.max(1, y(min) - y(v))}" rx="3" fill="${color}" opacity=".85"/>`).join('')
-    : `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${x(i)},${y(p.v)}`).join('')} L${x(pts.length - 1)},${y(min)} L${x(0)},${y(min)}Z" fill="${color}" opacity=".12"/>
-       <path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${x(i)},${y(p.v)}`).join('')}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const grid = ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" stroke="#20262d" stroke-dasharray="2 4"/><text x="${P.l - 8}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="#8d978f">${short(Math.round(t))}</text>`).join('');
+  // connected dots: smooth line through each day, soft glow area underneath; a missing day breaks the line
+  const segs = []; let cur = [];
+  vals.forEach((v, i) => { if (v == null) { if (cur.length) segs.push(cur); cur = []; } else cur.push([x(i), y(v)]); }); if (cur.length) segs.push(cur);
+  const curve = sg => sg.map(([px, py], i) => { if (!i) return `M${px},${py}`; const [qx, qy] = sg[i - 1], mx = (qx + px) / 2; return `C${mx},${qy} ${mx},${py} ${px},${py}`; }).join('');
+  const gid = 'g' + Math.random().toString(36).slice(2, 7), r = pts.length > 90 ? 1.8 : pts.length > 45 ? 2.6 : 3.6;
+  const body = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".22"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    ${segs.map(sg => sg.length > 1 ? `<path d="${curve(sg)} L${sg.at(-1)[0]},${y(min)} L${sg[0][0]},${y(min)}Z" fill="url(#${gid})"/>` : '').join('')}
+    ${segs.map(sg => `<path d="${curve(sg)}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" style="filter:drop-shadow(0 0 4px ${color}88)"/>`).join('')}
+    ${segs.flat().map(([px, py]) => `<circle cx="${px}" cy="${py}" r="${r}" fill="#0b0d0b" stroke="${color}" stroke-width="2"/>`).join('')}`;
   const labels = [0, Math.floor((pts.length - 1) / 2), pts.length - 1].filter((v, i, a) => a.indexOf(v) === i)
     .map(i => `<text x="${x(i)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}" font-size="11" fill="#8d978f">${fmtKey(pts[i].d, { day: 'numeric', month: 'short' })}</text>`).join('');
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart">${grid}${body}${labels}<line id="cx" y1="${P.t}" y2="${H - P.b}" stroke="#f2f6f1" stroke-dasharray="3 3" opacity="0"/><circle id="cdot" r="5" fill="${color}" opacity="0"/></svg><div class="chart-tip" hidden></div>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart">${grid}${body}${labels}<line id="cx" y1="${P.t}" y2="${H - P.b}" stroke="#f2f6f1" stroke-dasharray="3 3" opacity="0"/><circle id="cdot" r="6" fill="${color}" stroke="#0b0d0b" stroke-width="2" opacity="0"/></svg><div class="chart-tip" hidden></div>`;
   const svg = box.querySelector('svg'), tip = box.querySelector('.chart-tip'), cx = svg.querySelector('#cx'), dot = svg.querySelector('#cdot');
   const move = e => {
     const r = svg.getBoundingClientRect(), mx = (e.clientX - r.left) * W / r.width;

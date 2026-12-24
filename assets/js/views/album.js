@@ -7,7 +7,7 @@ function albumBlock(a, open) {
   const latestSales = (a.sales || []).filter(s => s.value !== '' && s.value != null).sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')))[0];
   const goal = +a.sales_goal || 0, gp = latestSales && goal ? Math.min(100, +latestSales.value / goal * 100) : 0;
   const preorderOpen = a.preorder_until && new Date(a.preorder_until) > Date.now();
-  const guide = a.guide ? (String(a.guide).startsWith('http') ? safeUrl(a.guide) : `#guide-${a.guide}`) : '#guides-support';
+  const guide = String(a.guide || '').startsWith('http') ? safeUrl(a.guide) : '';
   return `<details class="card al-item" id="al-${esc(a.id)}" ${open ? 'open' : ''}><summary class="al-sum">
       <span class="al-thumb">${photo(a.cover, a.title, { letter: a.title[0], note: '' })}</span>
       <span class="al-meta"><b>${esc(a.title)}</b><span class="tiny mute">${esc(a.type || 'Release')} · ${a.release_date ? fmtKey(a.release_date, { day: 'numeric', month: 'short', year: 'numeric' }) : 'TBA'}</span></span>
@@ -31,7 +31,7 @@ function albumBlock(a, open) {
       ${(a.sales || []).length || goal ? `<h3 style="margin:18px 0 6px">Sales</h3>
         ${latestSales ? `<p><b style="font-family:var(--f-display);font-size:1.5rem">${num(latestSales.value)}</b> <span class="small mute">${esc(latestSales.label || 'copies')} · ${esc(latestSales.source || '')}${latestSales.date ? ' · ' + fmtKey(String(latestSales.date).slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</span></p>` : ''}
         ${goal ? `<div class="goal"><div class="bar"><div style="width:${gp}%"></div></div><p class="small mute">Goal: ${num(goal)} · ${gp.toFixed(1)}%</p></div>` : ''}` : ''}
-      <div class="btn-row"><a class="btn ghost" href="${esc(guide)}">Album buying guide</a></div>
+      ${guide ? `<div class="btn-row"><a class="btn ghost" href="${esc(guide)}" target="_blank" rel="noopener">Album buying guide ↗</a></div>` : ''}
     </div></div></details>`;
 }
 export function page(arg) {

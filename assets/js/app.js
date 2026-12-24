@@ -36,7 +36,7 @@ const MENU = () => [
   { id: 'videos', label: 'Videos', icon: ICON.videos },
   { id: 'updates', label: 'Updates', icon: ICON.bell },
 ];
-const SMALL_LINKS = [['guides-streaming', 'Streaming & vote guide', '📖'], ['social', 'Official posts', '🌐'], ['feedback', 'Suggestions & bugs', '💬']];
+const SMALL_LINKS = [['social', 'Official posts', '🌐'], ['feedback', 'Suggestions & bugs', '💬']];
 const SUPPORT_ROUTES = ['support', 'todo', 'voting', 'status', 'streaming', 'goals', 'album', 'tips', 'cheer', 'fanevents', 'calendar'];
 const TABBAR = [['home', 'Home', ICON.home], ['support', 'Support', ICON.support], ['videos', 'Videos', ICON.videos], ['members', 'Members', ICON.members]];
 

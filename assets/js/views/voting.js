@@ -26,7 +26,7 @@ export function voteCard(v, { compact = false, noSteps = false } = {}) {
   const p = platformInfo(v.app_id || 'other'), logo = asset(v.logo);
   const cd = st === 'open' && v.closes ? `<span class="cd" data-cd="${esc(v.closes)}"></span> left` : st === 'upcoming' && v.opens ? `Opens in <span class="cd" data-cd="${esc(v.opens)}"></span>` : '';
   const steps = (v.instructions || []).filter(Boolean);
-  const guide = v.guide ? (String(v.guide).startsWith('http') ? safeUrl(v.guide) : `#guide-${v.guide}`) : '';
+  const guide = String(v.guide || '').startsWith('http') ? safeUrl(v.guide) : '';
   return `<article class="card vote ${done ? 'done' : ''}" data-vote="${esc(v.id)}">
     <div class="logo" style="background:${p[1]}">${logo ? `<img src="${esc(logo)}" alt="${esc(v.show)}">` : esc((v.show || '?').slice(0, 2).toUpperCase())}</div>
     <div>

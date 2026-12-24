@@ -25,7 +25,6 @@ function buildIndex() {
   D.memberList.forEach(m => (m.photocards || []).forEach(p => add('photocard', p.name || `${m.stage_name} photocard`, `${m.stage_name}${p.release ? ' · ' + p.release : ''}`, { href: `#member-${m.id}` }, '🃏', m.stage_name)));
   allEvents().forEach(e => add('event', e.title, `${evCat(e.cat)[1]} · ${e.allDay ? e.date : fmtDate(e.start, LOCAL_TZ)}`, { event: e.id }, '📅', e.location || ''));
   (D.votes.votes || []).forEach(v => add('vote', `${v.show}${v.title ? ' — ' + v.title : ''}`, `${v.app || ''} · ${v.type === 'award' ? 'Award' : 'Music show'}`, { href: '#voting' }, '🗳️'));
-  (D.guides.guides || []).filter(g => g.published !== false).forEach(g => add('guide', g.title, g.intro || '', { href: `#guide-${g.slug}` }, '📖'));
   D.allPosts.forEach(p => add('post', (p.text || p.url).slice(0, 90), `${p.platform} · ${p.date ? ago(p.date) : ''}`, { url: p.url }, '💬'));
   [...generalNotices(), ...alertItems()].forEach(n => add('notice', n.title, n.body || '', { href: '#notices' }, n.kind === 'alert' ? '🔔' : '📣'));
   (D.tips.tips || []).forEach(t => add('tip', t.title, t.text, { href: '#tips' }, t.icon || '💡'));

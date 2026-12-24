@@ -63,7 +63,7 @@ export function page(arg) {
           ${pl.note ? `<p class="small mute" style="margin-top:4px">${esc(pl.note)}</p>` : ''}
           ${(pl.tracks || []).length ? `<ol class="tracks" style="margin-top:8px">${pl.tracks.map(t => `<li><span style="flex:1">${esc(t)}</span></li>`).join('')}</ol>` : emptyBox('Playlist to add', '')}</div>
         <div class="card"><h2 style="margin-bottom:10px">Streaming guides</h2><p class="small mute">Step-by-step guides for each platform and the mistakes to avoid.</p>
-          <div class="btn-row"><a class="btn" href="#guides-streaming">View streaming guides</a><a class="btn ghost" href="#tips">Streaming tips</a><a class="btn ghost" href="#goals">Goals</a></div></div>
+          <div class="btn-row"><a class="btn" href="#tips">Streaming tips</a><a class="btn ghost" href="#goals">Goals</a></div></div>
       </section>`,
     mount(root) {
       const sel = plats.find(p => p.id === arg) ? arg : store.get('stream.plat', plats[0]?.id);
@@ -73,10 +73,10 @@ export function page(arg) {
         root.querySelectorAll('#plats .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.p === p.id)));
         const goals = (D.goals.goals || []).filter(g => g.status !== 'archived' && (g.platform === p.id || (p.id === 'ytmusic' && g.platform === 'youtube' && false)));
         const tips = [...(p.tips || []).map(t => ({ title: t, text: '', icon: '✔️' })), ...tipsFor(p.id)];
-        const guide = p.guide ? (String(p.guide).startsWith('http') ? safeUrl(p.guide) : `#guide-${p.guide}`) : '#guides-streaming';
+        const guide = String(p.guide || '').startsWith('http') ? safeUrl(p.guide) : '';
         root.querySelector('#plat').innerHTML = `<section class="card" style="margin-top:6px">
           <div class="spread" style="flex-wrap:wrap"><div class="plat-head"><span class="plat-ic" style="background:${esc(p.color || '#333')}">${esc(p.name.slice(0, 2).toUpperCase())}</span><div><h2>${esc(p.name)}</h2><p class="small mute">Songs, playlists and MVs to play</p></div></div>
-            <div class="row">${safeUrl(p.stream_url) ? `<a class="btn" href="${esc(p.stream_url)}" target="_blank" rel="noopener">Stream now ↗</a>` : ''}<a class="btn ghost" href="${esc(guide)}">View streaming guide</a></div></div>
+            <div class="row">${safeUrl(p.stream_url) ? `<a class="btn" href="${esc(p.stream_url)}" target="_blank" rel="noopener">Stream now ↗</a>` : ''}${guide ? `<a class="btn ghost" href="${esc(guide)}" target="_blank" rel="noopener">Guide ↗</a>` : ''}</div></div>
           <div class="grid g3" style="margin-top:18px">
             <div><h3 style="margin-bottom:6px">Priority songs</h3><div class="link-list">${(p.songs || []).length ? p.songs.map(s => linkRow(s.title, s.url, 'Stream now')).join('') : '<p class="small mute">To be added</p>'}</div></div>
             <div><h3 style="margin-bottom:6px">Recommended playlists</h3><div class="link-list">${(p.playlists || []).length ? p.playlists.map(s => linkRow(s.name, s.url, 'Open playlist')).join('') : '<p class="small mute">To be added</p>'}</div></div>

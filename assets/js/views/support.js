@@ -33,11 +33,7 @@ export function overviewPage() {
       <section class="section" id="ovVotes">${sectionHead('Votes open now', 'voting', 'All votes')}
         ${votes.length ? `<div class="grid g2">${votes.slice(0, 4).map(v => voteCard(v, { compact: true })).join('')}</div>` : emptyBox('No open vote right now', up.length ? `${up.length} vote(s) opening soon — see Voting.` : 'New votes will appear here.')}</section>
       <section class="section">${sectionHead('Priority streaming goals', 'goals', 'All goals')}
-        ${(pri.length ? pri : goals).length ? `<div class="grid g2">${(pri.length ? pri : goals).slice(0, 4).map(goalCard).join('')}</div>` : emptyBox('No goal yet', 'Community goals will appear here.')}</section>
-      <section class="section grid g2">
-        <a class="card hover" href="#guides-support"><p class="kicker">Support guides</p><h2>How to support A2O LITE</h2><p class="small mute" style="margin-top:6px">Votes, apps, comebacks, music show points, fan projects and albums.</p></a>
-        <a class="card hover" href="#guides-streaming"><p class="kicker">Streaming guides</p><h2>Stream the right way</h2><p class="small mute" style="margin-top:6px">Spotify, YouTube MVs, playlists, new releases and mistakes to avoid.</p></a>
-      </section>`,
+        ${(pri.length ? pri : goals).length ? `<div class="grid g2">${(pri.length ? pri : goals).slice(0, 4).map(goalCard).join('')}</div>` : emptyBox('No goal yet', 'Community goals will appear here.')}</section>`,
     mount(root) {
       bindChecks(root.querySelector('#ovTasks'), () => {
         const all = activeTasks(), n = all.filter(isDone).length, p = all.length ? Math.round(n / all.length * 100) : 0;
