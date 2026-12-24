@@ -2,9 +2,13 @@
   "team": {
     "title": "Voting team instructions",
     "name": "",
-    "link": "",
     "updated": "",
-    "notes": []
+    "notes": [
+      {
+        "title": "h",
+        "text": "h"
+      }
+    ]
   },
   "votes": [
     {
@@ -12,7 +16,6 @@
       "published": true,
       "type": "award",
       "show": "2027 MBN K-Music Awards (MKMA).",
-      "short": "",
       "title": "Fandora Choice – Group (Female) / Popularity Award",
       "logo": "",
       "app": "Fandora",
@@ -23,7 +26,9 @@
       "daily": true,
       "votes_allowed": "",
       "priority": "high",
-      "instructions": [],
+      "instructions": [
+        "A2O LITE — 2027 MKMA Pre-Round 2 Voting Guide (Goal: Top 10 by Jan 7) • Collect points: Open the FANDORA app, claim your daily check-in, exchange free Jellies with friends, and watch ads in +Station for Jelly and Hearts (50 points per ad). • Spend daily Jelly: Ad Jellies expire every night at 12:00 AM KST (4:00 PM CET), so drop them every day. • Save Hearts: Hearts expire at the end of the month—use December Hearts before Dec 31 if needed to protect Top 10, and save January Hearts for Main Round 1 (starts Jan 7). • Cast votes: Tap the 2027 MKMA banner on the home screen → FANDORA CHOICE – GROUP (Female) → select A2O LITE and vote (minimum 100 points per vote)."
+      ],
       "vote_url": "https://play.google.com/store/apps/details?id=com.thefandora.fandora",
       "download_url": "https://play.google.com/store/apps/details?id=com.thefandora.fandora",
       "app_store_url": "https://play.google.com/store/apps/details?id=com.thefandora.fandora",
@@ -35,7 +40,6 @@
       "published": true,
       "type": "award",
       "show": "41st Golden Disc Awards",
-      "short": "",
       "title": "Rookie Popular Artist Award",
       "logo": "",
       "app": "CHOEAEDOL",
@@ -46,7 +50,9 @@
       "daily": true,
       "votes_allowed": "",
       "priority": "high",
-      "instructions": [],
+      "instructions": [
+        "For the Golden Disc CHOEAEDOL Most Popular Artist Award and Golden Disc CHOEAEDOL Rookie Popular Artist Award, daily heart-vote rankings earn points that are added up across the voting period. First place earns as many points as there are nominees in the category. Each following rank earns one point less, down to one point for last place."
+      ],
       "vote_url": "https://www.choeaedol.com/",
       "download_url": "https://www.choeaedol.com/",
       "app_store_url": "",
@@ -58,7 +64,6 @@
       "published": true,
       "type": "award",
       "show": "D-Awards 2027",
-      "short": "",
       "title": "Best Rising Star-Female",
       "logo": "",
       "app": "Kiwing",
@@ -69,7 +74,9 @@
       "daily": true,
       "votes_allowed": "",
       "priority": "high",
-      "instructions": [],
+      "instructions": [
+        "Go to the Collect tab to earn free Daily PICKs through daily attendance check-ins (5 PICKs) and watching up to 20 video ads per day (1 PICK per ad, plus 2 bonus Star PICKs upon completing all 20). Note: Daily PICKs expire at 11:59 PM KST each day, so spend them before the daily reset"
+      ],
       "vote_url": "https://play.google.com/store/apps/details?id=kr.donga.kiwingAOS",
       "download_url": "https://play.google.com/store/apps/details?id=kr.donga.kiwingAOS",
       "app_store_url": "",
@@ -81,7 +88,6 @@
       "published": true,
       "type": "award",
       "show": "Annual MPick 2026",
-      "short": "",
       "title": "Rookie-New Female Artist",
       "logo": "",
       "app": "Muniverse",
