@@ -110,6 +110,7 @@ function drawTop() {
     ${D.site.group?.era ? `<span class="era-tag">${esc(D.site.group.era)} ERA</span>` : ''}
     <div class="top-actions">
       <div class="top-status">${upd ? `Last updated: <b>${esc(upd)}</b>` : ''}${visitors ? `<br>Today’s visitors: <b>${visitors.today.toLocaleString('en-US')}</b>` : ''}</div>
+      ${biasButton()}
       ${langButton()}
       <button class="search-btn" id="searchBtn" aria-label="Search">${ICON.search}<span>Search</span><kbd>/</kbd></button>
       <button class="icon-btn top-ic" data-open="notices" aria-label="Notices" title="Notices">${ICON.notices}<span class="badge" data-badge="notices" hidden></span></button>
@@ -123,6 +124,7 @@ document.getElementById('topbar').addEventListener('click', e => {
   if (e.target.closest('#searchBtn')) return openSearch();
   if (e.target.closest('#installBtn')) return openInstall();
   if (e.target.closest('#langBtn')) return openLangPicker();
+  if (e.target.closest('#biasBtn')) return openBiasChooser();
   const o = e.target.closest('[data-open]'); if (o) openPanel(o.dataset.open);
 });
 

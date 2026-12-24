@@ -788,3 +788,13 @@ details[open]>summary.fold h2::after{transform:rotate(45deg)}
 .mw-bar.cont-l{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
 .mw-bar.cont-r{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
 @media(max-width:640px){.mw{min-height:56px}.mw-bar{height:14px;font-size:.55rem;padding:0 5px;margin:0 2px}.mw-bar .mw-end{display:none}.mw-n{font-size:.66rem;padding:3px 4px 1px}}
+
+/* ===== v4.8: bias ===== */
+.member-dots .avatar{position:relative;overflow:visible}
+.member-dots .avatar>img,.member-dots .avatar>.ph{border-radius:50%;overflow:hidden}
+.member-dots a.is-bias .avatar{box-shadow:0 0 0 2px var(--c),0 0 16px color-mix(in srgb,var(--c) 60%,transparent)}
+.member-dots a.is-bias .nm{color:var(--ink)}
+.dot-heart{position:absolute;right:-4px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--hot);color:#fff;font-style:normal;font-size:.7rem;display:grid;place-items:center;border:2px solid var(--bg)}
+.bias-toggle{border:1px solid var(--c);background:transparent;color:var(--c);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.82rem;cursor:pointer}
+.bias-toggle.on{background:var(--c);color:#0b0d0b}
+@media(max-width:420px){.topbar .era-tag{display:none}}

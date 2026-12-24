@@ -43,10 +43,11 @@ export function memberPage(id) {
       <section class="mhero" style="--c:${esc(m.color)};margin-top:12px">
         <div class="mhero-photo">${photo(m.cover || m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: 'Main photo to add' })}</div>
         <div><p class="kicker" style="color:${esc(m.color)}">A2O LITE</p>
-          <h1>${esc(m.stage_name)}<small>${m.native_name ? esc(m.native_name) + ' · ' : ''}${m.full_name ? esc(m.full_name) : 'Full name: ' + toAdd()}</small></h1>
+          <h1>${esc(m.stage_name)}${heart(m.id)}<small>${m.native_name ? esc(m.native_name) + ' · ' : ''}${m.full_name ? esc(m.full_name) : 'Full name: ' + toAdd()}</small></h1>
           <div class="facts">${fact('Birth date · Age', m.birthday ? `${esc(fmtKey(m.birthday, { day: 'numeric', month: 'long', year: 'numeric' }))}${ageOf(m) != null ? `<span class="small mute" style="display:block">${ageOf(m)} years old</span>` : ''}` : '')}
             ${fact('Nationality', esc(m.nationality))}
             ${fact('Position', m.position_confirmed && m.position ? esc(m.position) : '<span class="mute">Not officially confirmed</span>')}
+            ${fact('My bias', `<button class="bias-toggle ${getBias() === m.id ? 'on' : ''}" id="biasToggle" style="--c:${esc(m.color)}">${getBias() === m.id ? '♥ My bias' : '♡ Set as my bias'}</button>`)}
             ${fact('Next birthday', bdNext ? `<span class="cd">${diffDays(todayKey(KST), bdNext) === 0 ? 'Today!' : 'D-' + diffDays(todayKey(KST), bdNext)}</span>` : '')}</div>
         </div>
       </section>
@@ -82,7 +83,8 @@ export function memberPage(id) {
         panel.innerHTML = `<div class="tab-panel">${R[k]()}</div>`;
         if (k === 'posts') mountPosts(panel);
       };
-      bindPhotocards(panel); 
+      bindPhotocards(panel);
+      root.querySelector('#biasToggle').onclick = () => { setBias(getBias() === m.id ? 'all' : m.id); };
       root.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) show(b.dataset.tab); });
       root.querySelector('.tabs').addEventListener('keydown', e => {
         if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;

@@ -1,7 +1,7 @@
 // Home: small member photos, latest stage (+ its fancams + latest MV), folded latest videos and posts.
 // Right column: highlights, votes closing soon, upcoming calendar, notices.
 import { D, esc, asset, safeUrl, photo, debutDay, fmtKey, fmtTime, LOCAL_TZ, KST, ICON, store, todayKey, addDays, diffDays,
-  fromKey, ago, generalNotices, dayKeyIn, thumbOf, openPlayer, vcat } from '../core.js';
+  fromKey, ago, generalNotices, dayKeyIn, thumbOf, openPlayer, vcat, getBias, heart, biasFirst } from '../core.js';
 import { allEvents, upcoming, evRow, bindEventClicks, birthdayList, cat as evCat } from './calendar.js';
 import { videoCard, bindVideoClicks } from './videos.js';
 import { latestPosts, postCard, mountPosts } from './social.js';
@@ -24,7 +24,7 @@ function fancamsOf(st) {
   const code = dateCode(st.title);
   let l = code ? cams.filter(v => dateCode(v.title) === code) : [];
   if (!l.length && st.published) { const t = new Date(st.published); l = cams.filter(v => v.published && new Date(v.published) - t >= -864e5 && new Date(v.published) - t < 3 * 864e5); }
-  return l.slice(0, 6);
+  return biasFirst(l).slice(0, 6);
 }
 const thumbBtn = (v, big = false) => `<button class="vcard" data-vid="${esc(v.id)}" aria-label="Play ${esc(v.title)}">
   <div class="vthumb"><img src="${esc(thumbOf(v))}" alt="" loading="lazy"><div class="play"><span>${ICON.play}</span></div></div>
@@ -46,10 +46,13 @@ function stageBlock(i) {
 
 // ---------- right column ----------
 function highlights() {
-  const today = todayKey(KST), bd = birthdayList().find(b => b.next), ms = upcoming(20, e => e.cat === 'anniversary')[0];
+  const today = todayKey(KST), b = getBias(), all = birthdayList().filter(x => x.next);
+  const bdBias = all.find(x => x.m.id === b), bdNext = [...all].sort((x, y) => x.days - y.days).find(x => x.m.id !== b);
+  const ms = upcoming(20, e => e.cat === 'anniversary')[0];
+  const bdRow = bd => `<a class="mini-row" href="#member-${esc(bd.m.id)}"><div class="avatar" style="--c:${esc(bd.m.color)};width:36px;height:36px">${photo(bd.m.photo, '', { letter: bd.m.stage_name[0], color: bd.m.color, note: '' })}</div><span style="flex:1"><b>🎂 ${esc(bd.m.stage_name)}’s birthday</b>${heart(bd.m.id)}</span><b class="cd">${bd.days === 0 ? 'Today' : 'D-' + bd.days}</b></a>`;
   const todays = allEvents().filter(e => (e.allDay ? e.date <= today && e.endKey >= today : dayKeyIn(e.start, KST) === today));
   return `<div class="card">
-    ${bd ? `<a class="mini-row" href="#member-${esc(bd.m.id)}"><div class="avatar" style="--c:${esc(bd.m.color)};width:36px;height:36px">${photo(bd.m.photo, '', { letter: bd.m.stage_name[0], color: bd.m.color, note: '' })}</div><span style="flex:1"><b>🎂 ${esc(bd.m.stage_name)}’s birthday</b></span><b class="cd">${bd.days === 0 ? 'Today' : 'D-' + bd.days}</b></a>` : ''}
+    ${bdBias ? bdRow(bdBias) : ''}${bdNext ? bdRow(bdNext) : ''}
     ${ms ? `<div class="mini-row" data-ev="${esc(ms.id)}" role="button" tabindex="0" style="cursor:pointer"><span style="flex:1">🎉 <b>${esc(ms.title)}</b></span><b class="cd">D-${diffDays(today, ms.date)}</b></div>` : ''}
     <a class="mini-row" href="#calendar"><span style="flex:1">📅 <b>Today · ${todays.length}</b></span>${todays.slice(0, 2).map(e => `<span class="pill" style="color:${evCat(e.cat)[2]}">${e.allDay ? esc(e.title.slice(0, 14)) : fmtTime(e.start, KST)}</span>`).join('')}<span class="mute">›</span></a>
   </div>`;
@@ -96,8 +99,8 @@ export function page() {
     title: '',
     html: `
     <div class="home-title">${g.era ? `<p class="era-kicker">${esc(g.era)} ERA</p>` : ''}<h1>${esc(g.name || 'A2O LITE').replace('LITE', '<span>LITE</span>')}${dd ? ` <em>D+${dd}</em>` : ''}</h1>${g.debut_date ? `<p class="small mute">Debut ${esc(g.debut_date.replace(/-/g, '.'))}</p>` : ''}</div>
-    <nav class="member-dots" aria-label="Members">${D.memberList.map(m => `<a href="#member-${esc(m.id)}" style="--c:${esc(m.color)}" title="${esc(m.stage_name)}">
-      <span class="avatar">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '' })}</span><span class="nm">${esc(m.stage_name)}</span></a>`).join('')}</nav>
+    <nav class="member-dots" aria-label="Members">${[...D.memberList].sort((x, y) => (y.id === getBias()) - (x.id === getBias())).map(m => `<a href="#member-${esc(m.id)}" class="${m.id === getBias() ? 'is-bias' : ''}" style="--c:${esc(m.color)}" title="${esc(m.stage_name)}">
+      <span class="avatar">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '' })}${m.id === getBias() ? '<i class="dot-heart">♥</i>' : ''}</span><span class="nm">${esc(m.stage_name)}</span></a>`).join('')}</nav>
     ${alertBar()}
     <div class="home-grid">
       <section class="card hg-stage"><details open><summary class="fold"><h2>Latest stage</h2><span class="stage-nav" id="stageNav"></span></summary><div id="stage">${stageBlock(0)}</div></details></section>
@@ -105,7 +108,7 @@ export function page() {
         ${generalNotices().length ? `<div class="card"><div class="spread"><h3>📣 Notices</h3><a class="small" href="#notices" style="color:var(--neon)">All ›</a></div>${generalNotices().slice(0, 2).map(n => `<a class="mini-row" href="#notices"><div><b class="small">${esc(n.title)}</b><div class="tiny mute">${n.date ? ago(n.date) : ''}</div></div></a>`).join('')}</div>` : ''}</aside>
       <div class="hg-fold">
         <section class="card"><details id="foldVideos"><summary class="fold"><h2>Latest videos</h2><span class="mute small">${nVideos}</span></summary>
-          <div class="chips" id="hvTabs" style="margin-top:12px">${[['all', 'All'], ['mv', 'MV'], ['perf', 'Performances'], ['fancam', 'Fancams'], ['shorts', 'Shorts']].map(([k, l], i) => `<button class="chip" data-hv="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
+          <div class="chips" id="hvTabs" style="margin-top:12px">${[...(getBias() ? [['bias', '♥ ' + (D.memberList.find(m => m.id === getBias())?.stage_name || 'Bias')]] : []), ['all', 'All'], ['mv', 'MV'], ['perf', 'Performances'], ['fancam', 'Fancams'], ['shorts', 'Shorts']].map(([k, l], i) => `<button class="chip" data-hv="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
           <div id="hvList"></div></details></section>
         <section class="card" id="homePosts"><details><summary class="fold"><h2>Latest official posts</h2><span class="mute small">${D.allPosts.length}</span></summary>
           <div style="margin-top:12px">${posts.length ? `<div class="posts">${posts.map(postCard).join('')}</div><a class="small" href="#social" style="color:var(--neon);font-weight:700">All posts ›</a>` : emptyBox('No posts yet', 'Official posts appear here once they are added.')}</div></details></section>
@@ -121,11 +124,11 @@ export function page() {
       nav();
       // latest videos tabs (filled when opened)
       const hv = k => {
-        const l = k === 'mv' ? D.allVideos.filter(v => v.category === 'mv') : k === 'perf' ? D.allVideos.filter(v => ['musicshow', 'performance', 'practice'].includes(v.category)) : k === 'fancam' ? D.allVideos.filter(v => ['fancam', 'groupcam'].includes(v.category)) : k === 'shorts' ? D.allVideos.filter(v => v.category === 'shorts') : D.allVideos;
+        const l = k === 'bias' ? D.allVideos.filter(v => (v.members || []).includes(getBias())) : k === 'fancam' ? biasFirst(D.allVideos.filter(v => ['fancam', 'groupcam'].includes(v.category))) : k === 'mv' ? D.allVideos.filter(v => v.category === 'mv') : k === 'perf' ? D.allVideos.filter(v => ['musicshow', 'performance', 'practice'].includes(v.category)) : k === 'fancam' ? D.allVideos.filter(v => ['fancam', 'groupcam'].includes(v.category)) : k === 'shorts' ? D.allVideos.filter(v => v.category === 'shorts') : D.allVideos;
         root.querySelector('#hvList').innerHTML = l.length ? `<div class="hscroll">${l.slice(0, 12).map(videoCard).join('')}</div>` : emptyBox('No videos here yet', '');
       };
       root.querySelector('#hvTabs').onclick = e => { const b = e.target.closest('[data-hv]'); if (!b) return; root.querySelectorAll('#hvTabs .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); hv(b.dataset.hv); };
-      hv('all');
+      hv(getBias() ? 'bias' : 'all');
       root.querySelector('#homePosts details').addEventListener('toggle', e => { if (e.target.open) mountPosts(root.querySelector('#homePosts')); }, { once: true });
       root.addEventListener('click', e => { const d = e.target.closest('[data-dismiss]'); if (d) { const bar = d.closest('.alert-bar'); store.set('alertbar.off', bar.dataset.id); bar.remove(); } });
       const S = { cursor: todayKey(LOCAL_TZ), f: 'all', day: '' }, box = root.querySelector('#miniCal');
