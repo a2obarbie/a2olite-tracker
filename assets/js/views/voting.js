@@ -104,15 +104,27 @@ function weekView(list, wk) {
 }
 function monthView(list, mk) {
   const first = mk + '-01', start = mondayOf(first), today = todayKey(KST), m = mk.slice(5, 7);
-  const cells = []; for (let i = 0; i < 42; i++) { const k = addD(start, i); if (i >= 35 && k.slice(5, 7) !== m) break; cells.push(k); }
-  return `<div class="mc-grid">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<span class="mc-dow">${d}</span>`).join('')}
-    ${cells.map(k => { const a = +keyDate(k), on = list.filter(v => overlaps(v, a, a + DAY));
-      return `<div class="mc-day ${k.slice(5, 7) !== m ? 'out' : ''} ${k === today ? 'td' : ''}"><span class="mc-n">${+k.slice(8)}</span>
-        ${on.map(v => { const st = v.opens && kKey(new Date(v.opens)) === k, en = v.closes && kKey(new Date(v.closes)) === k;
-          return `<a class="mc-chip" href="#vi-${esc(v.id)}" style="--c:${colorOf(v)}" title="${esc(v.show)}">${st ? '▶ ' : ''}${esc(short(v))}${en ? ' ⏹' : ''}</a>`; }).join('')}</div>`; }).join('')}</div>
-    <div class="mc-legend">${list.filter(v => voteStatus(v) !== 'closed' || overlaps(v, +keyDate(start), +keyDate(start) + 42 * DAY)).filter(v => overlaps(v, +keyDate(start), +keyDate(start) + 42 * DAY))
-      .map(v => `<a href="#vi-${esc(v.id)}"><i style="background:${colorOf(v)}"></i>${esc(short(v))}<small>${v.opens ? fmtDate(new Date(v.opens), KST, { day: 'numeric', month: 'short' }) : ''} → ${v.closes ? fmtDate(new Date(v.closes), KST, { day: 'numeric', month: 'short' }) + ' ' + hm(v.closes) : ''}</small></a>`).join('')}</div>
-    <p class="tiny mute" style="margin-top:8px">▶ voting opens · ⏹ last day · times in KST</p>`;
+  const [yy, mm] = mk.split('-').map(Number), last = new Date(Date.UTC(yy, mm, 0)).toISOString().slice(0, 10);
+  const weeks = []; for (let k = start; k <= last; k = addD(k, 7)) weeks.push(k);
+  const dayIdx = (iso, wk) => Math.round((+keyDate(kKey(new Date(iso))) - +keyDate(wk)) / DAY);
+  const shown = new Set();
+  const weekHtml = wk => {
+    const days = Array.from({ length: 7 }, (_, i) => addD(wk, i)), a = +keyDate(wk), b = a + 7 * DAY;
+    const on = list.filter(v => overlaps(v, a, b)); on.forEach(v => shown.add(v));
+    const bg = days.map((k, i) => `<span class="mw-bg ${k.slice(5, 7) !== m ? 'out' : ''} ${k === today ? 'td' : ''}" style="grid-column:${i + 1}"></span>`).join('');
+    const nums = days.map((k, i) => `<span class="mw-n ${k === today ? 'td' : ''} ${k.slice(5, 7) !== m ? 'out' : ''}" style="grid-column:${i + 1}">${+k.slice(8)}</span>`).join('');
+    const bars = on.map((v, lane) => {
+      const s0 = v.opens && +new Date(v.opens) >= a ? dayIdx(v.opens, wk) : 0;
+      const e0 = v.closes && +new Date(v.closes) <= b ? dayIdx(new Date(+new Date(v.closes) - 1).toISOString(), wk) : 6;
+      const sIn = v.opens && +new Date(v.opens) >= a, eIn = v.closes && +new Date(v.closes) <= b;
+      return `<a class="mw-bar ${sIn ? '' : 'cont-l'} ${eIn ? '' : 'cont-r'}" href="#vi-${esc(v.id)}" title="${esc(v.show)}" style="grid-column:${Math.max(0, s0) + 1}/${Math.min(6, Math.max(s0, e0)) + 2};grid-row:${lane + 2};--c:${colorOf(v)}">
+        <span>${sIn ? hm(v.opens) + ' · ' : ''}${esc(short(v))}</span>${eIn ? `<span class="mw-end">${hm(v.closes)}</span>` : ''}</a>`; }).join('');
+    return `<div class="mw" style="grid-template-rows:auto repeat(${Math.max(1, on.length)},auto)">${bg}${nums}${bars}</div>`;
+  };
+  const body = weeks.map(weekHtml).join('');
+  return `<div class="mc-dows">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<span>${d}</span>`).join('')}</div>${body}
+    <div class="mc-legend">${[...shown].map(v => `<a href="#vi-${esc(v.id)}"><i style="background:${colorOf(v)}"></i>${esc(short(v))}<small>${v.opens ? fmtDate(new Date(v.opens), KST, { day: 'numeric', month: 'short' }) : ''} → ${v.closes ? fmtDate(new Date(v.closes), KST, { day: 'numeric', month: 'short' }) + ' ' + hm(v.closes) : ''}</small></a>`).join('')}</div>
+    <p class="tiny mute" style="margin-top:8px">Times in KST.</p>`;
 }
 
 export function page() {
