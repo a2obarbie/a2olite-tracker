@@ -1,6 +1,6 @@
 // Home: small member photos, latest stage (+ its fancams + latest MV), folded latest videos and posts.
 // Right column: highlights, votes closing soon, upcoming calendar, notices.
-import { D, esc, asset, safeUrl, photo, debutDay, fmtKey, fmtTime, LOCAL_TZ, KST, ICON, store, todayKey, addDays, diffDays,
+import { D, esc, asset, thumb, safeUrl, photo, debutDay, fmtKey, fmtTime, LOCAL_TZ, KST, ICON, store, todayKey, addDays, diffDays,
   fromKey, ago, generalNotices, dayKeyIn, thumbOf, openPlayer, vcat, getBias, heart, biasFirst } from '../core.js';
 import { allEvents, upcoming, evRow, bindEventClicks, birthdayList, cat as evCat } from './calendar.js';
 import { videoCard, bindVideoClicks } from './videos.js';
@@ -49,7 +49,7 @@ function highlights() {
   const today = todayKey(KST), b = getBias(), all = birthdayList().filter(x => x.next);
   const bdBias = all.find(x => x.m.id === b), bdNext = [...all].sort((x, y) => x.days - y.days).find(x => x.m.id !== b);
   const ms = upcoming(20, e => e.cat === 'anniversary')[0];
-  const bdRow = bd => `<a class="mini-row" href="#member-${esc(bd.m.id)}"><div class="avatar" style="--c:${esc(bd.m.color)};width:36px;height:36px">${photo(bd.m.photo, '', { letter: bd.m.stage_name[0], color: bd.m.color, note: '' })}</div><span style="flex:1"><b>🎂 ${esc(bd.m.stage_name)}’s birthday</b>${heart(bd.m.id)}</span><b class="cd">${bd.days === 0 ? 'Today' : 'D-' + bd.days}</b></a>`;
+  const bdRow = bd => `<a class="mini-row" href="#member-${esc(bd.m.id)}"><div class="avatar" style="--c:${esc(bd.m.color)};width:36px;height:36px">${photo(bd.m.photo, '', { letter: bd.m.stage_name[0], color: bd.m.color, note: '', size: 't' })}</div><span style="flex:1"><b>🎂 ${esc(bd.m.stage_name)}’s birthday</b>${heart(bd.m.id)}</span><b class="cd">${bd.days === 0 ? 'Today' : 'D-' + bd.days}</b></a>`;
   const todays = allEvents().filter(e => (e.allDay ? e.date <= today && e.endKey >= today : dayKeyIn(e.start, KST) === today));
   return `<div class="card">
     ${bdBias ? bdRow(bdBias) : ''}${bdNext ? bdRow(bdNext) : ''}
@@ -61,7 +61,7 @@ function votesCard() {
   const l = sortVotes((D.votes.votes || []).filter(v => voteStatus(v) === 'open' && v.closes)).sort((a, b) => a.closes.localeCompare(b.closes)).slice(0, 5);
   const n = openVotes().length;
   return `<div class="card votes-card"><div class="spread"><h3>⏰ Votes closing soon <span class="vc-count">${n}</span></h3><a class="small" href="#voting" style="color:var(--neon)">See all ›</a></div>
-    ${l.length ? l.map(v => { const p = platformInfo(v.app_id || 'other'), logo = asset(v.logo), urgent = new Date(v.closes) - Date.now() < 24 * 36e5, url = safeUrl(v.vote_url);
+    ${l.length ? l.map(v => { const p = platformInfo(v.app_id || 'other'), logo = thumb(v.logo), urgent = new Date(v.closes) - Date.now() < 24 * 36e5, url = safeUrl(v.vote_url);
       return `<div class="vc-row ${urgent ? 'urgent' : ''}">
         <span class="logo" style="background:${p[1]}">${logo ? `<img src="${esc(logo)}" alt="">` : esc((v.app || v.show || '?').slice(0, 2).toUpperCase())}</span>
         <div class="vc-txt"><b>${esc(v.show)}</b>${v.title ? `<span class="vc-sub">${esc(v.title)}</span>` : ''}
@@ -100,7 +100,7 @@ export function page() {
     html: `
     <div class="home-title">${g.era ? `<p class="era-kicker">${esc(g.era)} ERA</p>` : ''}<h1>${esc(g.name || 'A2O LITE').replace('LITE', '<span>LITE</span>')}${dd ? ` <em>D+${dd}</em>` : ''}</h1>${g.debut_date ? `<p class="small mute">Debut ${esc(g.debut_date.replace(/-/g, '.'))}</p>` : ''}</div>
     <nav class="member-dots" aria-label="Members">${[...D.memberList].sort((x, y) => (y.id === getBias()) - (x.id === getBias())).map(m => `<a href="#member-${esc(m.id)}" class="${m.id === getBias() ? 'is-bias' : ''}" style="--c:${esc(m.color)}" title="${esc(m.stage_name)}">
-      <span class="avatar">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '' })}${m.id === getBias() ? '<i class="dot-heart">♥</i>' : ''}</span><span class="nm">${esc(m.stage_name)}</span></a>`).join('')}</nav>
+      <span class="avatar">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '', size: 't' })}${m.id === getBias() ? '<i class="dot-heart">♥</i>' : ''}</span><span class="nm">${esc(m.stage_name)}</span></a>`).join('')}</nav>
     ${alertBar()}
     <div class="home-grid">
       <section class="card hg-stage"><details open><summary class="fold"><h2>Latest stage</h2><span class="stage-nav" id="stageNav"></span></summary><div id="stage">${stageBlock(0)}</div></details></section>

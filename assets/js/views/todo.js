@@ -1,4 +1,4 @@
-import { D, esc, safeUrl, asset, store, KST, todayKey, addDays, fromKey, fmtDate, LOCAL_TZ, fmtTime } from '../core.js';
+import { D, esc, safeUrl, asset, thumb, store, KST, todayKey, addDays, fromKey, fmtDate, LOCAL_TZ, fmtTime } from '../core.js';
 import { subnav, tipStrip } from './hub.js';
 
 export const TASK_CATS = [
@@ -33,7 +33,7 @@ export const sortTasks = list => [...list].sort((a, b) => isDone(a) - isDone(b) 
   || (a.order ?? 99) - (b.order ?? 99) || String(a.deadline || '9').localeCompare(String(b.deadline || '9')));
 
 export function taskCard(t, { compact = false } = {}) {
-  const p = platformInfo(t.platform), done = isDone(t), link = safeUrl(t.link), logo = asset(t.logo);
+  const p = platformInfo(t.platform), done = isDone(t), link = safeUrl(t.link), logo = thumb(t.logo);
   const steps = (t.instructions || []).filter(Boolean);
   const resets = t.frequency === 'daily' ? 'Resets at midnight KST' : t.frequency === 'weekly' ? 'Resets Monday 00:00 KST' : '';
   return `<article class="card task ${done ? 'done' : ''}" data-task="${esc(t.id)}">
@@ -51,7 +51,7 @@ export function taskCard(t, { compact = false } = {}) {
     </div></article>`;
 }
 export function checkRow(t) {
-  const p = platformInfo(t.platform), done = isDone(t), link = safeUrl(t.link), logo = asset(t.logo);
+  const p = platformInfo(t.platform), done = isDone(t), link = safeUrl(t.link), logo = thumb(t.logo);
   return `<div class="check-row ${done ? 'done' : ''}" data-task="${esc(t.id)}"><label class="check" aria-label="Mark ${esc(t.title)} as done"><input type="checkbox" ${done ? 'checked' : ''} data-check="${esc(t.id)}"><span hidden>${done ? 'Done' : 'Mark as done'}</span></label>
     <div class="logo" style="background:${p[1]}">${logo ? `<img src="${esc(logo)}" alt="">` : esc(p[2])}</div>
     <div><div class="t" style="font-weight:700">${esc(t.title)}</div><div class="tiny mute">${esc(FREQ[t.frequency] || '')}${t.deadline ? ` · <span class="cd" data-cd="${esc(t.deadline)}"></span> left` : ''}</div></div>

@@ -1,6 +1,6 @@
 // Photocards, Magazines, Achievements & Milestones, Suggestions & bugs.
 // Everything shown here comes from the admin space — nothing is generated.
-import { D, esc, safeUrl, asset, store, photo, member, fmtKey, openModal } from '../core.js';
+import { D, esc, safeUrl, asset, thumb, store, photo, member, fmtKey, openModal } from '../core.js';
 
 const pub = l => (l || []).filter(x => x && x.published !== false);
 const emptyBox = (t, s) => `<div class="empty"><b>${t}</b>${s}</div>`;
@@ -21,10 +21,10 @@ const pcId = (set, i) => `${set.id}#${i}`;
 export const pcSets = () => pub(D.photocards.sets);
 
 function cardHtml(set, c, i, have) {
-  const id = pcId(set, i), m = member(c.member), img = asset(c.image), on = have.has(id);
+  const id = pcId(set, i), m = member(c.member), img = asset(c.image), sm = thumb(c.image), on = have.has(id);
   return `<div class="pc ${on ? 'have' : ''}" data-pcid="${esc(id)}">
     <button class="pc-img" data-zoom="${esc(img || '')}" data-cap="${esc(`${memberName(c.member)} · ${set.title}${set.version ? ' · ' + set.version : ''}`)}" ${img ? '' : 'disabled'} aria-label="Enlarge">
-      ${img ? `<img src="${esc(img)}" alt="${esc(memberName(c.member))} photocard" loading="lazy">` : photo('', '', { letter: (m?.stage_name || '?')[0], color: m?.color || '#39ff14', note: 'Photo to add' })}</button>
+      ${img ? `<img src="${esc(sm)}" alt="${esc(memberName(c.member))} photocard" loading="lazy" decoding="async">` : photo('', '', { letter: (m?.stage_name || '?')[0], color: m?.color || '#39ff14', note: 'Photo to add' })}</button>
     <label class="pc-have"><input type="checkbox" ${on ? 'checked' : ''} data-have="${esc(id)}"><span>${esc(m?.stage_name || c.member || '—')}${c.label ? ` <em>${esc(c.label)}</em>` : ''}</span></label></div>`;
 }
 function setHtml(set, memberId, have) {
@@ -103,13 +103,13 @@ export function magCard(g, focus = '') {
   const cov = orderCovers(g, focus), main = cov[0], b = store.get('bias', '');
   const who = g.group_cover ? 'A2O LITE' : (g.members || []).map(memberName).join(', ');
   return `<article class="mag" data-mag="${esc(g.id)}" data-focus="${esc(focus)}"><button class="mag-cover" data-cov="0" ${main ? '' : 'disabled'}>
-      ${main ? `<img src="${esc(asset(main.image))}" alt="${esc(g.magazine)} cover" loading="lazy">` : photo('', '', { note: 'Cover to add' })}
+      ${main ? `<img src="${esc(thumb(main.image))}" alt="${esc(g.magazine)} cover" loading="lazy" decoding="async">` : photo('', '', { note: 'Cover to add' })}
       ${main?.who ? `<span class="mag-who" style="--c:${esc(member(main.who)?.color || '#39ff14')}">${esc(whoName(main.who))}${main.who === b ? ' ♥' : ''}</span>` : ''}
       ${cov.length > 1 ? `<span class="mag-n">${cov.length} covers</span>` : ''}</button>
     <div class="mag-info"><b>${esc(g.magazine)}</b><span class="tiny mute">${esc(g.issue || '')}${g.issue && g.date ? ' · ' : ''}${dateTxt(g.date)}</span>
       ${who ? `<span class="tiny">${esc(who)}</span>` : ''}
       <div class="row" style="gap:6px;margin-top:6px">${safeUrl(g.buy_url) ? `<a class="btn sm" href="${esc(g.buy_url)}" target="_blank" rel="noopener">Buy ↗</a>` : ''}${safeUrl(g.source_url) ? `<a class="btn sm ghost" href="${esc(g.source_url)}" target="_blank" rel="noopener">Source ↗</a>` : ''}</div></div>
-    ${cov.length > 1 ? `<div class="mag-more">${cov.slice(1).map((c, i) => `<button data-cov="${i + 1}" title="${esc(whoName(c.who) || c.label || '')}" ${c.who === b ? 'class="is-bias"' : ''}><img src="${esc(asset(c.image))}" alt="" loading="lazy"><span>${esc(whoName(c.who) || c.label || '')}</span></button>`).join('')}</div>` : ''}</article>`;
+    ${cov.length > 1 ? `<div class="mag-more">${cov.slice(1).map((c, i) => `<button data-cov="${i + 1}" title="${esc(whoName(c.who) || c.label || '')}" ${c.who === b ? 'class="is-bias"' : ''}><img src="${esc(thumb(c.image))}" alt="" loading="lazy" decoding="async"><span>${esc(whoName(c.who) || c.label || '')}</span></button>`).join('')}</div>` : ''}</article>`;
 }
 // Full-screen cover gallery: all covers of the magazine, arrows / swipe, member name under each one
 function openGallery(g, focus, start) {
@@ -117,9 +117,11 @@ function openGallery(g, focus, start) {
   const html = () => { const c = cov[i];
     return `<figure class="zoom mag-zoom"><div class="mz-stage">${cov.length > 1 ? '<button class="mz-nav" data-mz="-1" aria-label="Previous">‹</button>' : ''}<img src="${esc(asset(c.image))}" alt="">${cov.length > 1 ? '<button class="mz-nav" data-mz="1" aria-label="Next">›</button>' : ''}</div>
       <figcaption><b>${esc(g.magazine)}</b>${g.issue ? ' · ' + esc(g.issue) : ''}<br><span style="color:${esc(member(c.who)?.color || 'var(--neon)')};font-weight:800">${esc(whoName(c.who) || c.label || '')}${c.who === b ? ' ♥' : ''}</span> <span class="tiny mute">${i + 1}/${cov.length}</span></figcaption>
-      ${cov.length > 1 ? `<div class="mz-thumbs">${cov.map((x, k) => `<button data-mzi="${k}" class="${k === i ? 'on' : ''}"><img src="${esc(asset(x.image))}" alt=""><span>${esc(whoName(x.who) || '')}</span></button>`).join('')}</div>` : ''}</figure>`; };
+      ${cov.length > 1 ? `<div class="mz-thumbs">${cov.map((x, k) => `<button data-mzi="${k}" class="${k === i ? 'on' : ''}"><img src="${esc(thumb(x.image))}" alt=""><span>${esc(whoName(x.who) || '')}</span></button>`).join('')}</div>` : ''}</figure>`; };
   openModal(`<div id="mzBox">${html()}</div>`);
-  const box = document.getElementById('mzBox'), go = n => { i = (n + cov.length) % cov.length; box.innerHTML = html(); };
+  const box = document.getElementById('mzBox'), pre = k => { const c = cov[(k + cov.length) % cov.length]; if (c) new Image().src = asset(c.image); };
+  const go = n => { i = (n + cov.length) % cov.length; box.innerHTML = html(); pre(i + 1); pre(i - 1); };
+  pre(i + 1); pre(i - 1);
   box.onclick = e => { const n = e.target.closest('[data-mz]'), t = e.target.closest('[data-mzi]'); if (n) go(i + +n.dataset.mz); if (t) go(+t.dataset.mzi); };
   let x0 = null; box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
@@ -162,7 +164,7 @@ export function achievementsPage() {
         if (!l.length) { root.querySelector('#achList').innerHTML = emptyBox('Nothing here yet', 'Achievements and milestones are added in the admin space (Achievements & Milestones).'); return; }
         const years = new Map(); l.forEach(x => { const y = String(x.date || '').slice(0, 4); if (!years.has(y)) years.set(y, []); years.get(y).push(x); });
         const dated = [...years.keys()].some(Boolean);
-        root.querySelector('#achList').innerHTML = [...years].map(([y, items]) => `<section class="section">${dated ? `<h2 class="ach-year">${esc(y || 'More')}</h2>` : ''}<ol class="ach-tl">${items.map(x => { const t = ACH_TYPES[x.type] || ACH_TYPES.other, img = asset(x.image);
+        root.querySelector('#achList').innerHTML = [...years].map(([y, items]) => `<section class="section">${dated ? `<h2 class="ach-year">${esc(y || 'More')}</h2>` : ''}<ol class="ach-tl">${items.map(x => { const t = ACH_TYPES[x.type] || ACH_TYPES.other, img = thumb(x.image);
           return `<li class="ach"><span class="ach-ic" aria-hidden="true">${t[0]}</span><div class="card ach-card">${img ? `<img class="ach-img" src="${esc(img)}" alt="" loading="lazy">` : ''}<div>
             <span class="tiny mute">${[dateTxt(x.date), t[1], (x.members || []).map(memberName).join(', ')].filter(Boolean).map(esc).join(' · ')}</span>
             <h3>${esc(x.title)}</h3>${x.description ? `<p class="small">${esc(x.description)}</p>` : ''}

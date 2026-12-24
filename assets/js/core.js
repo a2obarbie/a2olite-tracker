@@ -6,12 +6,12 @@ export const LOCAL_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC
 // ---------- data ----------
 const FILES = ['site', 'members', 'events', 'todo', 'guides', 'videos', 'videos_manual', 'posts', 'feed', 'meta',
   'votes', 'stats', 'youtube_history', 'goals', 'streaming', 'albums', 'tips', 'notices', 'cheer', 'updates',
-  'achievements', 'magazines', 'photocards', 'i18n', 'spotify_history'];
+  'achievements', 'magazines', 'photocards', 'i18n', 'spotify_history', 'images'];
 const FALLBACK = { site: { group: {} }, members: { members: [] }, events: { events: [] }, todo: { tasks: [] }, guides: { categories: [], guides: [] },
   videos: { videos: [] }, videos_manual: { videos: [] }, posts: { posts: [] }, feed: { items: [] }, meta: {},
   votes: { votes: [], shows: [] }, stats: { songs: [] }, youtube_history: {}, goals: { goals: [] }, streaming: { platforms: [] },
   albums: { albums: [] }, tips: { tips: [] }, notices: { notices: [] }, cheer: { fanchants: [], radio: [] }, updates: { updates: [] },
-  achievements: { items: [] }, magazines: { magazines: [] }, photocards: { sets: [] }, i18n: { languages: [] }, spotify_history: { tracks: {} } };
+  achievements: { items: [] }, magazines: { magazines: [] }, photocards: { sets: [] }, i18n: { languages: [] }, spotify_history: { tracks: {} }, images: {} };
 export async function loadAll() {
   const v = Math.floor(Date.now() / 3e5); // refresh cache every 5 min
   await Promise.all(FILES.map(async f => {
@@ -34,7 +34,11 @@ export async function loadAll() {
 // ---------- text / urls ----------
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const safeUrl = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
-export const asset = p => !p ? '' : /^https?:\/\//.test(p) ? p : String(p).replace(/^\//, '');
+// Uploaded photos: use the light WebP copy made by the hourly update when it exists (data/images.json), else the original.
+const rawAsset = p => !p ? '' : /^https?:\/\//.test(p) ? p : String(p).replace(/^\//, '');
+export const asset = (p, size = 'm') => { const r = rawAsset(p), o = D.images?.[r]; return (o && o[size]) || r; };
+export const thumb = p => asset(p, 't');
+export const original = p => rawAsset(p);
 export const member = id => D.memberList.find(m => m.id === id);
 export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
@@ -104,8 +108,8 @@ export function debutDay() { // D+N, debut day = D+1
 }
 
 // ---------- placeholders (real photos only: added by the admin) ----------
-export function photo(src, alt, { letter = '', color = '#39ff14', note = 'Photo to add' } = {}) {
-  const s = asset(src);
+export function photo(src, alt, { letter = '', color = '#39ff14', note = 'Photo to add', size = 'm' } = {}) {
+  const s = asset(src, size);
   if (s) return `<img class="media-img" src="${esc(s)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
   return `<div class="ph" style="--c:${esc(color)}"><div class="ph-in">${letter ? `<span class="ph-letter">${esc(letter)}</span>` : ''}${note ? `<span class="ph-note">${esc(note)}</span>` : ''}</div></div>`;
 }

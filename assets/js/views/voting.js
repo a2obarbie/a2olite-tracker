@@ -1,4 +1,4 @@
-import { D, esc, safeUrl, asset, store, todayKey, KST, fmtDate, fmtTime, LOCAL_TZ, countdownText, tickCountdowns } from '../core.js';
+import { D, esc, safeUrl, asset, thumb, store, todayKey, KST, fmtDate, fmtTime, LOCAL_TZ, countdownText, tickCountdowns } from '../core.js';
 import { subnav, head, emptyBox } from './hub.js';
 import { platformInfo } from './todo.js';
 
@@ -23,7 +23,7 @@ const btn = (url, label, cls = 'btn sm') => safeUrl(url) ? `<a class="${cls}" hr
 
 export function voteCard(v, { compact = false, noSteps = false } = {}) {
   const st = voteStatus(v), done = voteDone(v);
-  const p = platformInfo(v.app_id || 'other'), logo = asset(v.logo);
+  const p = platformInfo(v.app_id || 'other'), logo = thumb(v.logo);
   const cd = st === 'open' && v.closes ? `<span class="cd" data-cd="${esc(v.closes)}"></span> left` : st === 'upcoming' && v.opens ? `Opens in <span class="cd" data-cd="${esc(v.opens)}"></span>` : '';
   const steps = (v.instructions || []).filter(Boolean);
   const guide = String(v.guide || '').startsWith('http') ? safeUrl(v.guide) : '';

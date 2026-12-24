@@ -12,7 +12,7 @@ function buildIndex() {
   const I = [];
   const add = (type, title, sub, go, icon, extra = '') => I.push({ type, title, sub, go, icon, text: norm(`${title} ${sub} ${extra}`) });
   D.memberList.forEach(m => add('member', m.stage_name, [m.native_name, m.nationality].filter(Boolean).join(' · '), { href: `#member-${m.id}` },
-    photo(m.photo, '', { letter: m.stage_name[0], color: m.color, note: '' }), `${m.full_name} ${(m.search_names || []).join(' ')}`));
+    photo(m.photo, '', { letter: m.stage_name[0], color: m.color, note: '', size: 't' }), `${m.full_name} ${(m.search_names || []).join(' ')}`));
   const songs = new Map();
   (D.albums.albums || []).forEach(a => {
     add('album', a.title, `${a.type || 'Release'}${a.release_date ? ' · ' + a.release_date : ''}`, { href: `#album-${a.id}` }, '💿');
@@ -100,7 +100,7 @@ export function closePanel() { const el = document.getElementById('panel'); el.h
 // =============================================================== CHOOSE YOUR BIAS
 export function biasButton() {
   const m = member(getBias());
-  return m ? `<button class="bias-btn" id="biasBtn" style="--c:${esc(m.color)}" aria-label="Your bias: ${esc(m.stage_name)}. Change"><span class="avatar">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '' })}</span><span class="bl">${esc(m.stage_name)} <span class="heart">♥</span></span></button>`
+  return m ? `<button class="bias-btn" id="biasBtn" style="--c:${esc(m.color)}" aria-label="Your bias: ${esc(m.stage_name)}. Change"><span class="avatar">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '', size: 't' })}</span><span class="bl">${esc(m.stage_name)} <span class="heart">♥</span></span></button>`
     : `<button class="bias-btn" id="biasBtn" style="padding:0 14px"><span class="heart" style="margin:0">♥</span><span class="bl">Choose your bias</span></button>`;
 }
 export function openBiasChooser() {
@@ -109,7 +109,7 @@ export function openBiasChooser() {
     <p class="small mute" style="margin-top:6px">Content about your favourite member comes first everywhere. Nothing is hidden. Your choice is saved on this device.</p>
     <div class="bias-grid">
       <button class="bias-opt" data-bias="all" aria-pressed="${cur === 'all'}"><div class="ph-wrap"><div class="ph" style="--c:#39ff14"><div class="ph-in"><span class="ph-letter" style="font-size:2rem">ALL</span></div></div></div><b>All members</b><span class="tick">✓</span></button>
-      ${D.memberList.map(m => `<button class="bias-opt" data-bias="${esc(m.id)}" style="--c:${esc(m.color)}" aria-pressed="${cur === m.id}"><div class="ph-wrap">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '' })}</div><b>${esc(m.stage_name)}</b><span class="tick">♥</span></button>`).join('')}
+      ${D.memberList.map(m => `<button class="bias-opt" data-bias="${esc(m.id)}" style="--c:${esc(m.color)}" aria-pressed="${cur === m.id}"><div class="ph-wrap">${photo(m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: '', size: 't' })}</div><b>${esc(m.stage_name)}</b><span class="tick">♥</span></button>`).join('')}
     </div>`, { wide: true });
   document.querySelector('#modal .bias-grid').onclick = e => {
     const b = e.target.closest('[data-bias]'); if (!b) return;
