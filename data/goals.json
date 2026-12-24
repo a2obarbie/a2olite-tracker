@@ -32,7 +32,7 @@
       "current": null,
       "current_date": "",
       "deadline": "",
-      "priority": false,
+      "priority": true,
       "status": "active",
       "note": "",
       "link": "",
