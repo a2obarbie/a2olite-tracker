@@ -343,6 +343,12 @@ collections:
               - { name: alert_bar, label: "Show the urgent vote bar at the top", widget: boolean, default: true }
               - { name: show_on_this_day, label: "Show “On this day”", widget: boolean, default: true }
               - { name: featured_video, label: "Featured video (YouTube link, optional)", widget: string, required: false }
+          - name: spotify
+            label: Spotify streams (automatic)
+            widget: object
+            required: false
+            fields:
+              - { name: kworb_url, label: "A2O LITE kworb page (https://kworb.net/spotify/artist/…_songs.html)", widget: string, required: false }
           - name: analytics
             label: Visitor counter
             widget: object
@@ -362,12 +368,13 @@ collections:
         format: json
         fields:
           - name: team
-            label: Voting team instructions (top of the Voting page)
+            label: "📣 Voting team instructions — general message at the top of the Voting page"
             widget: object
             required: false
             fields:
               - { name: title, label: Title, widget: string, default: "Voting team instructions" }
-              - { name: name, label: "Team name (e.g. @A2OLITE_VOTING)", widget: string, required: false }
+              - { name: name, label: "Team account (e.g. @a2olitevote)", widget: string, required: false }
+              - { name: link, label: "Team account link (optional, otherwise X link from the @name)", widget: string, required: false }
               - { name: updated, label: "Updated on (text, e.g. 24 Dec)", widget: string, required: false }
               - name: notes
                 label: Instructions
@@ -375,8 +382,8 @@ collections:
                 required: false
                 summary: "{{fields.title}}"
                 fields:
-                  - { name: title, label: Title, widget: string, required: false }
-                  - { name: text, label: Text, widget: text, required: false }
+                  - { name: title, label: "Title (e.g. HMA Rookie of the Year: current strategy)", widget: string, required: false }
+                  - { name: text, label: "Steps — one per line (they are numbered automatically)", widget: text, required: false }
           - name: votes
             label: Votes
             widget: list
@@ -387,6 +394,7 @@ collections:
               - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
               - { name: type, label: Category, widget: select, options: [{ label: Music show, value: musicshow }, { label: Award / ranking / competition, value: award }] }
               - { name: show, label: "Show or ceremony (e.g. Music Bank)", widget: string }
+              - { name: short, label: "Short name for the calendar (optional, e.g. MKMA)", widget: string, required: false }
               - { name: title, label: "Song or nomination", widget: string, required: false }
               - { name: logo, label: Logo, widget: image, required: false }
               - { name: app, label: "Voting app name", widget: string, required: false }
@@ -397,7 +405,7 @@ collections:
               - { name: daily, label: "Daily vote (Mark as done resets every day)", widget: boolean, default: false }
               - { name: votes_allowed, label: "Number of votes allowed", widget: string, required: false }
               - { name: priority, label: Priority, widget: select, options: [high, medium, low], default: medium }
-              - { name: instructions, label: "Voting instructions (one step per line)", widget: list, required: false }
+              - { name: instructions, label: "📋 Voting instructions for this vote (tap « Add » for each step) — shown under the calendar", widget: list, required: false }
               - { name: vote_url, label: "Vote Now link", widget: string, required: false }
               - { name: download_url, label: "Download App link", widget: string, required: false }
               - { name: app_store_url, label: "App Store link (iPhone)", widget: string, required: false }
@@ -444,7 +452,7 @@ collections:
             label: Songs
             widget: list
             summary: "{{fields.title}}"
-            hint: "YouTube views are collected automatically every day (fill the MV's YouTube ID, or it is found from the MV title). Spotify totals are typed here: Spotify has no public API for play counts."
+            hint: "YouTube views and Spotify streams (from kworb.net, set in Site settings) are collected automatically every day. Fill the Spotify link so the song is matched. A figure typed here replaces the automatic one for that day."
             fields:
               - { name: id, label: ID, widget: string }
               - { name: title, label: Song, widget: string }
@@ -484,6 +492,7 @@ collections:
               - { name: unit, label: "Unit shown (optional, e.g. views)", widget: string, required: false }
               - { name: target, label: Goal, widget: number, value_type: int }
               - { name: youtube_id, label: "YouTube ID — for automatic progress (YouTube goals only)", widget: string, required: false }
+              - { name: spotify_url, label: "Spotify song link — for automatic progress (Spotify goals; otherwise found by song title)", widget: string, required: false }
               - { name: current, label: "Current value (if not automatic)", widget: number, value_type: int, required: false }
               - { name: current_date, label: "Current value date (YYYY-MM-DD)", widget: string, required: false }
               - { name: deadline, label: "Deadline (2027-01-20T00:00:00+09:00, optional)", widget: string, required: false }
