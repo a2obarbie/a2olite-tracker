@@ -1,3 +1,67 @@
 {
-  "magazines": []
+  "magazines": [
+    {
+      "id": "harpers-bazaar-korea-dec-26",
+      "published": true,
+      "magazine": "Harper’s BAZAAR Korea",
+      "issue": "December 2026",
+      "date": "2026-12-07",
+      "group_cover": true,
+      "members": [
+        "aijing",
+        "vora",
+        "himeki",
+        "oa",
+        "rada",
+        "xili",
+        "merci",
+        "young",
+        "ayune"
+      ],
+      "covers": [
+        {
+          "image": "/assets/uploads/pasted-image-1798133280541.png",
+          "label": "Group cover"
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1798133298077.png",
+          "label": "vora cover"
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1798133311714.png",
+          "label": "xili cover"
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1798133325044.png",
+          "label": "oa cover"
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1798133334275.png",
+          "label": "aijing cover"
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1798133346771.png",
+          "label": "rada cover"
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1798133357613.png",
+          "label": "merci cover"
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1798133368492.png",
+          "label": "himeki cover"
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1798133380222.png",
+          "label": "young cover"
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1798133391754.png",
+          "label": "ayune cover"
+        }
+      ],
+      "buy_url": "",
+      "source_url": ""
+    }
+  ]
 }
