@@ -1,3 +1,37 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "rak-neon",
+      "published": true,
+      "date": "",
+      "type": "chart",
+      "title": "The 2nd fastest debut song to achieve a RAK — 2 days 4 hours after BLACKPINK",
+      "description": "",
+      "members": [],
+      "image": "",
+      "source_url": ""
+    },
+    {
+      "id": "first-win-neon",
+      "published": true,
+      "date": "",
+      "type": "win",
+      "title": "A2O LITE joins other groups like VIVIZ and IVE for the entire history of K-Pop girl groups who achieved a music show first win the fastest (7-days)",
+      "description": "",
+      "members": [],
+      "image": "",
+      "source_url": ""
+    },
+    {
+      "id": "a3",
+      "published": true,
+      "date": "",
+      "type": "chart",
+      "title": "They debut at rank 3 music chart QQ Music",
+      "description": "",
+      "members": [],
+      "image": "",
+      "source_url": ""
+    }
+  ]
 }
