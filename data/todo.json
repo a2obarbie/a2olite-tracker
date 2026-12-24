@@ -17,36 +17,16 @@
       "button_label": ""
     },
     {
-      "id": "stream-neon-melon",
+      "id": "stream-neon-",
       "active": true,
-      "title": "Stream “NEON” on Melon",
+      "title": "Stream “NEON”",
       "category": "streaming",
-      "platform": "melon",
-      "logo": "",
-      "frequency": "daily",
-      "priority": "high",
-      "order": 1,
-      "description": "Starter task — edit or delete it in the admin space.",
-      "instructions": [
-        "Open Melon and search for A2O LITE “NEON”.",
-        "Play the full song with the sound on.",
-        "Mix in other songs between plays."
-      ],
-      "deadline": "",
-      "link": "https://www.melon.com/search/total/index.htm?q=A2O+LITE+NEON",
-      "button_label": "Open Melon"
-    },
-    {
-      "id": "stream-neon-spotify",
-      "active": true,
-      "title": "Stream “NEON” on Spotify",
-      "category": "spotify",
-      "platform": "spotify",
+      "platform": "other",
       "logo": "",
       "frequency": "daily",
       "priority": "medium",
       "order": 2,
-      "description": "Starter task — edit or delete it in the admin space.",
+      "description": "",
       "instructions": [
         "Search for A2O LITE “NEON” on Spotify.",
         "Listen to the full song while logged in."
