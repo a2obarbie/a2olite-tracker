@@ -18,7 +18,7 @@ function albumBlock(a, open) {
       <div class="row" style="gap:6px"><span class="pill">${esc(a.type || 'Release')}</span><span class="status-pill ${upcoming ? 'st-upcoming' : 'st-open'}">${upcoming ? 'Upcoming' : 'Released'}</span>${preorderOpen ? '<span class="status-pill st-upcoming">Pre-order open</span>' : ''}</div>
       <p class="mute" style="margin-top:8px">${a.release_date ? fmtKey(a.release_date, { day: 'numeric', month: 'long', year: 'numeric' }) : 'Release date to be announced'}${a.release_time ? ' · ' + esc(a.release_time) : ''}</p>
       ${upcoming && a.release_date ? `<p style="margin-top:8px">Release in <span class="cd" data-cd="${esc(a.release_date)}T18:00:00+09:00"></span></p>` : ''}
-      ${a.description ? `<p style="margin-top:12px;color:#d3dbd4">${esc(a.description)}</p>` : ''}
+      ${a.description ? `<p style="margin-top:12px;color:var(--ink2)">${esc(a.description)}</p>` : ''}
       ${a.comeback_info ? `<div class="card" style="margin-top:12px;border-color:#39ff1455"><b>Comeback info</b><p class="small" style="margin-top:4px;white-space:pre-line">${esc(a.comeback_info)}</p></div>` : ''}
       <div class="grid g2" style="margin-top:18px">
         <div><h3 style="margin-bottom:6px">Tracklist</h3>${(a.tracklist || []).length ? `<ol class="tracks">${a.tracklist.map(t => `<li><span style="flex:1">${esc(t.title)}</span>${t.title_track ? '<span class="pill" style="color:var(--neon)">Title</span>' : ''}</li>`).join('')}</ol>` : '<span class="todo-flag">To be added</span>'}</div>

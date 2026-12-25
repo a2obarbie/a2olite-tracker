@@ -91,7 +91,7 @@ export function cheerPage() {
       <section class="section" style="margin-top:0">${sectionHead('📣 Fanchants', '', '', 'Learn the member call and the chant for each song.')}
         ${fc.length ? `<div class="grid g2">${fc.map(f => `<article class="card"><h3 style="font-size:1.1rem">${esc(f.song)}</h3>
           ${(f.member_call || []).length ? `<p class="small mute" style="margin-top:8px">Member call (in order)</p><div class="row" style="gap:6px;margin-top:6px">${f.member_call.map(x => `<span class="pill" style="color:var(--ink)">${esc(x)}</span>`).join('')}</div>` : ''}
-          ${f.text ? `<p style="white-space:pre-line;margin-top:12px;color:#d3dbd4">${esc(f.text)}</p>` : ''}
+          ${f.text ? `<p style="white-space:pre-line;margin-top:12px;color:var(--ink2)">${esc(f.text)}</p>` : ''}
           ${asset(f.image) ? `<div style="margin-top:12px;border-radius:12px;overflow:hidden">${photo(f.image, f.song)}</div>` : ''}
           ${safeUrl(f.link) ? `<a class="btn ghost sm" style="margin-top:12px" href="${esc(f.link)}" target="_blank" rel="noopener">Official post ↗</a>` : ''}</article>`).join('')}</div>`
           : emptyBox('Fanchants to be added', 'Official fanchants will be added here as soon as they are published.')}</section>
@@ -137,7 +137,7 @@ export function updatesPage() {
     html: `${head('LITE Tracker', 'Updates', 'New features and changes on the site.')}
       <div style="max-width:760px">${list.length ? Object.entries(byDate).map(([d, us]) => `<section class="card" style="margin-bottom:14px">
         <p class="small mute" style="margin-bottom:6px">${d ? fmtKey(d.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' }) : ''}</p>
-        ${us.map(u => `<div class="mini-row" style="align-items:flex-start"><div style="flex:1"><b>${esc(u.title)}</b>${u.body ? `<p class="small" style="color:#cdd6cf;margin-top:3px">${esc(u.body)}</p>` : ''}</div>
+        ${us.map(u => `<div class="mini-row" style="align-items:flex-start"><div style="flex:1"><b>${esc(u.title)}</b>${u.body ? `<p class="small" style="color:var(--ink2);margin-top:3px">${esc(u.body)}</p>` : ''}</div>
           ${u.link ? `<a class="small" style="color:var(--neon);font-weight:700;white-space:nowrap" href="${esc(String(u.link).startsWith('#') ? u.link : safeUrl(u.link))}" ${String(u.link).startsWith('#') ? '' : 'target="_blank" rel="noopener"'}>${esc(u.link_label || 'Open')} ›</a>` : ''}</div>`).join('')}</section>`).join('')
         : emptyBox('No update yet', 'Site news will be posted here.')}</div>`,
   };

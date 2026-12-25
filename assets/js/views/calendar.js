@@ -111,7 +111,7 @@ export function eventModal(ev) {
       ${ev.location ? `<div class="info-row"><dt>Where</dt><dd>${esc(ev.location)}</dd></div>` : ''}
       ${mem.length ? `<div class="info-row"><dt>Members</dt><dd>${mem.map(m => `<a href="#member-${esc(m.id)}" style="color:${inkOf(m.color)}">${esc(m.stage_name)}</a>`).join(', ')}</dd></div>` : ''}
     </dl>
-    ${ev.description ? `<p style="margin-top:14px;color:#d3dbd4">${esc(ev.description)}</p>` : ''}
+    ${ev.description ? `<p style="margin-top:14px;color:var(--ink2)">${esc(ev.description)}</p>` : ''}
     <div class="row" style="margin-top:18px">${link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">More info ↗</a>` : ''}
       <a class="btn ghost" href="${esc(gcal)}" target="_blank" rel="noopener">Add to Google Calendar</a></div>`);
 }

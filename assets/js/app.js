@@ -142,7 +142,8 @@ function footer() {
     <p><b style="color:var(--mute)">LITE Tracker</b> — unofficial fan-made site, not affiliated with ${esc(D.site.group?.agency || 'the agency')}.</p>
     <p>${upd ? `Last updated: ${esc(upd)}` : ''}${visitors ? ` · Today’s visitors: ${visitors.today.toLocaleString('en-US')} (unique, resets at midnight KST)` : ''}</p>
     <p>Videos are embedded from YouTube and posts link to their original source. Statistics always show their source and date. Photos are removed promptly at the rights holder's request.</p>
-    ${socials.length ? `<p>Official accounts: ${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(' · ')}</p>` : ''}`;
+    ${socials.length ? `<p>Official accounts: ${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(' · ')}</p>` : ''}
+    <p>Design inspired by the member profile templates of <a href="https://x.com/kkuras_cat" target="_blank" rel="noopener">X: kkuras_cat</a>.</p>`;
 }
 
 async function init() {

@@ -977,3 +977,9 @@ table.data th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;tex
 .ep{background:color-mix(in srgb,var(--c) 30%,#fff);color:color-mix(in srgb,var(--c) 45%,#111);box-shadow:inset 3px 0 0 var(--c)}
 .wev{color:var(--ink)}
 .wev b{color:color-mix(in srgb,var(--c) 50%,#111)}
+
+/* text over video thumbnails stays white */
+.stage-cap,.stage-cap b,.mcard-cap,.mcard-cap b{color:#fff}
+.stage-pill{background:#fff;color:#111;border:1.5px solid #111}
+.stage-cap b{color:var(--st-title,#fff)}
+.stage-pill{background:var(--st-label,#fff);color:var(--st-label-ink,#111)}

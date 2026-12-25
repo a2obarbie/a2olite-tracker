@@ -354,6 +354,20 @@ collections:
               - { name: alert_bar, label: "Show the urgent vote bar at the top", widget: boolean, default: true }
               - { name: show_on_this_day, label: "Show “On this day”", widget: boolean, default: true }
               - { name: featured_video, label: "Featured video (YouTube link, optional)", widget: string, required: false }
+              - { name: stage_title_color, label: "Latest stage — title colour on the video (empty = white)", widget: color, required: false }
+              - { name: stage_label_color, label: "Latest stage — small label colour (empty = white)", widget: color, required: false }
+              - name: stage
+                label: "Latest stage — your own choice (leave empty = automatic)"
+                widget: object
+                required: false
+                collapsed: true
+                hint: "Video: a YouTube link to show first (the automatic ones stay behind it with the arrows). Title only, without a video: renames the automatic latest stage."
+                fields:
+                  - { name: video, label: "Video (YouTube link)", widget: string, required: false }
+                  - { name: title, label: "Title to show", widget: string, required: false }
+                  - { name: label, label: "Small label (e.g. SBS Inkigayo)", widget: string, required: false }
+                  - { name: date, label: "Date (YYYY-MM-DD)", widget: string, required: false }
+                  - { name: fancams, label: "Fancams of this stage (YouTube links, optional)", widget: list, required: false }
           - name: category_colors
             label: "Calendar colours (leave empty to keep the default)"
             widget: object
