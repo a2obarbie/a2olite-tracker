@@ -1,6 +1,6 @@
 // Photocards, Magazines, Achievements & Milestones, Suggestions & bugs.
 // Everything shown here comes from the admin space — nothing is generated.
-import { D, esc, safeUrl, asset, thumb, store, photo, member, fmtKey, openModal } from '../core.js';
+import { D, esc, safeUrl, asset, thumb, inkOf, store, photo, member, fmtKey, openModal } from '../core.js';
 
 const pub = l => (l || []).filter(x => x && x.published !== false);
 const emptyBox = (t, s) => `<div class="empty"><b>${t}</b>${s}</div>`;
@@ -27,15 +27,14 @@ function cardHtml(set, c, i, have) {
       ${img ? `<img src="${esc(sm)}" alt="${esc(memberName(c.member))} photocard" loading="lazy" decoding="async">` : photo('', '', { letter: (m?.stage_name || '?')[0], color: m?.color || '#39ff14', note: 'Photo to add' })}</button>
     <label class="pc-have"><input type="checkbox" ${on ? 'checked' : ''} data-have="${esc(id)}"><span>${esc(m?.stage_name || c.member || '—')}${c.label ? ` <em>${esc(c.label)}</em>` : ''}</span></label></div>`;
 }
-function setHtml(set, memberId, have) {
-  const cards = (set.cards || []).map((c, i) => [c, i]).filter(([c]) => !memberId || c.member === memberId);
+// Album box: one column group per origin (vertical label: ALBUM, BROADCAST, EVENTS…); each card captioned with its version / place.
+function originGroup(type, sets, memberId, have) {
+  const cards = sets.flatMap(set => (set.cards || []).map((c, i) => [set, c, i]).filter(([, c]) => !memberId || c.member === memberId));
   if (!cards.length) return '';
-  const n = cards.filter(([, i]) => have.has(pcId(set, i))).length;
-  return `<section class="pc-set"><div class="pc-set-head"><div><b>${esc(set.version || PC_SOURCES[set.source_type] || 'Set')}</b>
-    <span class="tiny mute">${esc(PC_SOURCES[set.source_type] || '')}${set.source_name ? ' · ' + esc(set.source_name) : ''}${set.date ? ' · ' + dateTxt(set.date) : ''}</span></div>
-    <span class="pc-count">${n}/${cards.length}</span></div>
-    ${set.note ? `<p class="tiny mute" style="margin:-4px 0 10px">${esc(set.note)}</p>` : ''}
-    <div class="pc-grid">${cards.map(([c, i]) => cardHtml(set, c, i, have)).join('')}</div></section>`;
+  const n = cards.filter(([set, , i]) => have.has(pcId(set, i))).length;
+  return `<div class="pc-origin"><span class="pc-origin-l">${esc(PC_SOURCES[type] || type || 'Other')}</span>
+    <div class="pc-origin-cards">${cards.map(([set, c, i]) => `<div class="pc-cell">${cardHtml(set, c, i, have)}<p class="pc-cap">${esc(set.version || set.source_name || '')}${set.version && set.source_name ? `<br>${esc(set.source_name)}` : ''}</p></div>`).join('')}</div>
+    <span class="pc-count">${n}/${cards.length}</span></div>`;
 }
 // Groups sets by release ("album"), then by version / source inside it.
 export function photocardsBlock(memberId = '', source = '') {
@@ -44,7 +43,10 @@ export function photocardsBlock(memberId = '', source = '') {
   const groups = new Map();
   for (const s of sets) { const k = s.album || 'Other'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); }
   const albumTitle = k => (D.albums.albums || []).find(a => a.id === k)?.title || k;
-  const html = [...groups].map(([k, l]) => { const inner = l.map(s => setHtml(s, memberId, have)).join(''); return inner ? `<details class="card pc-album" open><summary class="fold"><h2>${esc(albumTitle(k))}</h2><span class="small mute">${l.length} set${l.length > 1 ? 's' : ''}</span></summary>${inner}</details>` : ''; }).join('');
+  const html = [...groups].map(([k, l]) => {
+    const byType = new Map(); l.forEach(s => { const t = s.source_type || 'other'; if (!byType.has(t)) byType.set(t, []); byType.get(t).push(s); });
+    const inner = [...byType].map(([t, ss]) => originGroup(t, ss, memberId, have)).join('');
+    return inner ? `<section class="pc-album"><h2 class="pc-album-t">${esc(albumTitle(k))}</h2><div class="pc-box">${inner}</div></section>` : ''; }).join('');
   return html || emptyBox('No photocards yet', 'Photocards are added in the admin space (Photocards), sorted by album, version and where they come from.');
 }
 export function bindPhotocards(root, onChange) {
@@ -116,7 +118,7 @@ function openGallery(g, focus, start) {
   const cov = orderCovers(g, focus), b = store.get('bias', ''); let i = start;
   const html = () => { const c = cov[i];
     return `<figure class="zoom mag-zoom"><div class="mz-stage">${cov.length > 1 ? '<button class="mz-nav" data-mz="-1" aria-label="Previous">‹</button>' : ''}<img src="${esc(asset(c.image))}" alt="">${cov.length > 1 ? '<button class="mz-nav" data-mz="1" aria-label="Next">›</button>' : ''}</div>
-      <figcaption><b>${esc(g.magazine)}</b>${g.issue ? ' · ' + esc(g.issue) : ''}<br><span style="color:${esc(member(c.who)?.color || 'var(--neon)')};font-weight:800">${esc(whoName(c.who) || c.label || '')}${c.who === b ? ' ♥' : ''}</span> <span class="tiny mute">${i + 1}/${cov.length}</span></figcaption>
+      <figcaption><b>${esc(g.magazine)}</b>${g.issue ? ' · ' + esc(g.issue) : ''}<br><span style="color:${inkOf(member(c.who)?.color)};font-weight:800">${esc(whoName(c.who) || c.label || '')}${c.who === b ? ' ♥' : ''}</span> <span class="tiny mute">${i + 1}/${cov.length}</span></figcaption>
       ${cov.length > 1 ? `<div class="mz-thumbs">${cov.map((x, k) => `<button data-mzi="${k}" class="${k === i ? 'on' : ''}"><img src="${esc(thumb(x.image))}" alt=""><span>${esc(whoName(x.who) || '')}</span></button>`).join('')}</div>` : ''}</figure>`; };
   openModal(`<div id="mzBox">${html()}</div>`);
   const box = document.getElementById('mzBox'), pre = k => { const c = cov[(k + cov.length) % cov.length]; if (c) new Image().src = asset(c.image); };

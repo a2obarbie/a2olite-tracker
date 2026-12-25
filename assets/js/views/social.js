@@ -1,4 +1,4 @@
-import { D, esc, safeUrl, asset, member, PLATFORMS, ago, fmtDate, LOCAL_TZ, getBias, heart } from '../core.js';
+import { D, esc, safeUrl, asset, member, PLATFORMS, ago, fmtDate, LOCAL_TZ, getBias, heart, inkOf } from '../core.js';
 
 // Official embeds are loaded only for posts added without text or media, so nothing is ever made up.
 const EMBED_JS = { x: 'https://platform.twitter.com/widgets.js', instagram: 'https://www.instagram.com/embed.js', tiktok: 'https://www.tiktok.com/embed.js' };
@@ -30,7 +30,7 @@ export function postCard(p) {
     ${p.text ? `<p class="post-text">${esc(p.text)}</p>` : ''}
     ${media.length ? `<div class="post-media">${media.slice(0, 4).map(m => `<img src="${esc(m)}" alt="" loading="lazy">`).join('')}</div>` : ''}
     ${emb ? `<div data-embed="${esc(p.platform)}" style="margin-top:12px">${emb}</div>` : bare ? `<p class="small mute" style="margin-top:10px">Open the post to see it on ${esc(pl[0])}.</p>` : ''}
-    ${mem.length ? `<div class="row" style="margin-top:10px;gap:6px">${mem.map(m => `<a class="pill" href="#member-${esc(m.id)}" style="color:${esc(m.color)}">${esc(m.stage_name)}${heart(m.id)}</a>`).join('')}</div>` : ''}
+    ${mem.length ? `<div class="row" style="margin-top:10px;gap:6px">${mem.map(m => `<a class="pill" href="#member-${esc(m.id)}" style="color:${inkOf(m.color)}">${esc(m.stage_name)}${heart(m.id)}</a>`).join('')}</div>` : ''}
   </article>`;
 }
 export const latestPosts = n => D.allPosts.slice(0, n);

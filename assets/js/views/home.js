@@ -1,7 +1,7 @@
 // Home: small member photos, latest stage (+ its fancams + latest MV), folded latest videos and posts.
 // Right column: highlights, votes closing soon, upcoming calendar, notices.
 import { D, esc, asset, thumb, safeUrl, photo, debutDay, fmtKey, fmtTime, LOCAL_TZ, KST, ICON, store, todayKey, addDays, diffDays,
-  fromKey, ago, generalNotices, dayKeyIn, thumbOf, openPlayer, vcat, getBias, heart, biasFirst } from '../core.js';
+  fromKey, ago, generalNotices, dayKeyIn, thumbOf, openPlayer, vcat, getBias, heart, biasFirst, inkOf } from '../core.js';
 import { allEvents, upcoming, evRow, bindEventClicks, birthdayList, cat as evCat } from './calendar.js';
 import { videoCard, bindVideoClicks } from './videos.js';
 import { latestPosts, postCard, mountPosts } from './social.js';
@@ -54,7 +54,7 @@ function highlights() {
   return `<div class="card">
     ${bdBias ? bdRow(bdBias) : ''}${bdNext ? bdRow(bdNext) : ''}
     ${ms ? `<div class="mini-row" data-ev="${esc(ms.id)}" role="button" tabindex="0" style="cursor:pointer"><span style="flex:1">🎉 <b>${esc(ms.title)}</b></span><b class="cd">D-${diffDays(today, ms.date)}</b></div>` : ''}
-    <a class="mini-row" href="#calendar"><span style="flex:1">📅 <b>Today · ${todays.length}</b></span>${todays.slice(0, 2).map(e => `<span class="pill" style="color:${evCat(e.cat)[2]}">${e.allDay ? esc(e.title.slice(0, 14)) : fmtTime(e.start, KST)}</span>`).join('')}<span class="mute">›</span></a>
+    <a class="mini-row" href="#calendar"><span style="flex:1">📅 <b>Today · ${todays.length}</b></span>${todays.slice(0, 2).map(e => `<span class="pill" style="color:${inkOf(e.color || evCat(e.cat)[2])}">${e.allDay ? esc(e.title.slice(0, 14)) : fmtTime(e.start, KST)}</span>`).join('')}<span class="mute">›</span></a>
   </div>`;
 }
 function votesCard() {
@@ -79,7 +79,7 @@ function drawMiniCal(box, S) {
     <div class="chips" style="margin-top:8px">${MINI_FILTERS.map(([k, l]) => `<button class="chip" style="min-height:32px;font-size:.76rem" data-mf="${k}" aria-pressed="${S.f === k}">${l}</button>`).join('')}</div>
     <div class="spread" style="margin:4px 0 8px"><button class="icon-btn" style="width:34px;height:34px" data-mn="-1" aria-label="Previous month">${ICON.left}</button><b class="small">${fmtKey(first, { month: 'long', year: 'numeric' })}</b><button class="icon-btn" style="width:34px;height:34px" data-mn="1" aria-label="Next month">${ICON.right}</button></div>
     <div class="minical">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => `<span>${d}</span>`).join('')}${Array.from({ length: 42 }, (_, i) => { const k = addDays(start, i), ev = map[k] || [];
-      return `<button class="${+k.slice(5, 7) !== m ? 'o' : ''} ${k === today ? 't' : ''}" data-mday="${k}" aria-label="${fmtKey(k)}${ev.length ? ', ' + ev.length + ' events' : ''}">${+k.slice(8)}${ev.length ? `<i>${ev.slice(0, 3).map(e => `<b style="background:${evCat(e.cat)[2]}"></b>`).join('')}</i>` : ''}</button>`; }).join('')}</div>
+      return `<button class="${+k.slice(5, 7) !== m ? 'o' : ''} ${k === today ? 't' : ''}" data-mday="${k}" aria-label="${fmtKey(k)}${ev.length ? ', ' + ev.length + ' events' : ''}">${+k.slice(8)}${ev.length ? `<i>${ev.slice(0, 3).map(e => `<b style="background:${e.color || evCat(e.cat)[2]}"></b>`).join('')}</i>` : ''}</button>`; }).join('')}</div>
     <div style="margin-top:10px">${S.day ? (map[S.day] || []).map(e => evRow(e)).join('') || `<p class="small mute">No event on ${fmtKey(S.day, { day: 'numeric', month: 'short' })}.</p>` : list.map(e => evRow(e)).join('') || '<p class="small mute">No upcoming event.</p>'}</div>
     <a class="small" style="color:var(--neon);font-weight:700;display:inline-block;margin-top:8px" href="${new URL('calendar.ics', location.href).href.replace(/^https?:/, 'webcal:')}">📅 Subscribe to calendar</a>`;
 }

@@ -1,4 +1,4 @@
-import { D, esc, member, VIDEO_CATS, vcat, thumbOf, openPlayer, fmtDate, LOCAL_TZ, ago, ICON, getBias, heart } from '../core.js';
+import { D, esc, member, VIDEO_CATS, vcat, thumbOf, openPlayer, fmtDate, LOCAL_TZ, ago, ICON, getBias, heart, inkOf } from '../core.js';
 
 const dur = s => !s ? '' : s >= 3600 ? `${s / 3600 | 0}:${String(s % 3600 / 60 | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`;
 export function videoCard(v) {
@@ -9,7 +9,7 @@ export function videoCard(v) {
       <div class="play"><span>${ICON.play}</span></div>${v.seconds ? `<span class="dur">${dur(v.seconds)}</span>` : ''}</div>
     <h3>${esc(v.title)}</h3>
     <div class="meta"><span class="pill" style="color:${c[2]}"><i></i>${esc(c[1])}</span>
-      ${mem.map(m => `<span style="color:${esc(m.color)};font-weight:700">${esc(m.stage_name)}${heart(m.id)}</span>`).join(' ')}</div>
+      ${mem.map(m => `<span style="color:${inkOf(m.color)};font-weight:700">${esc(m.stage_name)}${heart(m.id)}</span>`).join(' ')}</div>
     <div class="meta">${esc(v.channel || '')}${v.published ? ` · <time datetime="${esc(v.published)}">${ago(v.published)}</time>` : ''}</div>
   </button>`;
 }

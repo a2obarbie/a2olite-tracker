@@ -1,4 +1,4 @@
-import { D, esc, safeUrl, asset, thumb, store, todayKey, KST, fmtDate, fmtTime, LOCAL_TZ, countdownText, tickCountdowns } from '../core.js';
+import { D, esc, safeUrl, asset, thumb, store, todayKey, KST, fmtDate, fmtTime, LOCAL_TZ, countdownText, tickCountdowns, onColor } from '../core.js';
 import { subnav, head, emptyBox } from './hub.js';
 import { platformInfo } from './todo.js';
 
@@ -79,10 +79,10 @@ const keyDate = k => new Date(k + 'T00:00:00+09:00');
 const addD = (k, n) => kKey(new Date(+keyDate(k) + n * DAY + 6 * 36e5));
 const mondayOf = k => { const d = new Date(+keyDate(k) + 9 * 36e5); return addD(k, -((d.getUTCDay() + 6) % 7)); };
 const hm = iso => fmtTime(new Date(iso), KST);
-const PALETTE = ['#39ff14', '#ff3d6e', '#4dc3ff', '#ffd23f', '#b26bff', '#ff8a1f', '#3df5c8', '#ff6bd6'];
+const PALETTE = ['#ff3d6e', '#3b6cff', '#ff8a1f', '#9b30ff', '#00a37a', '#e0a400', '#ff5fd2', '#2bb6c4'];
 let COLORS = new Map();
 const setColors = l => { COLORS = new Map(); let i = 0; l.forEach(v => { const c = platformInfo(v.app_id || 'other')[1]; COLORS.set(v.id, !c || c === '#3a424b' || [...COLORS.values()].includes(c) ? PALETTE[i++ % PALETTE.length] : c); }); };
-const colorOf = v => COLORS.get(v.id) || 'var(--neon)';
+const colorOf = v => v.color || COLORS.get(v.id) || '#111';
 const short = v => v.short || v.show.replace(/\s*\(.*?\)\.?$/, '').replace(/^\d{4}\s+/, '').replace(/^\d+(st|nd|rd|th)\s+/, '');
 const overlaps = (v, a, b) => (v.opens ? +new Date(v.opens) : -Infinity) < b && (v.closes ? +new Date(v.closes) : Infinity) > a;
 
@@ -97,7 +97,7 @@ function weekView(list, wk) {
     const startsHere = v.opens && +new Date(v.opens) >= a, endsHere = v.closes && +new Date(v.closes) <= b;
     return `<div class="wk-row"><a class="wk-name" href="#vi-${esc(v.id)}"><i style="background:${c0}"></i><span><b>${esc(short(v))}</b><small>${esc(v.app || '')}${v.vote_type ? ' · ' + esc(v.vote_type) : ''}</small></span></a>
       <div class="wk-track">${days.map(k => `<span class="${k === today ? 'td' : ''}"></span>`).join('')}
-        <a class="wk-bar ${startsHere ? '' : 'cont-l'} ${endsHere ? '' : 'cont-r'}" href="#vi-${esc(v.id)}" style="left:${l}%;width:${w}%;--c:${c0}">
+        <a class="wk-bar ${startsHere ? '' : 'cont-l'} ${endsHere ? '' : 'cont-r'}" href="#vi-${esc(v.id)}" style="left:${l}%;width:${w}%;--c:${c0};--t:${onColor(c0)}">
           <span>${startsHere ? hm(v.opens) : '◀'}</span><span>${endsHere ? hm(v.closes) : '▶'}</span></a>
         ${nowPct != null ? `<i class="wk-now" style="left:${nowPct}%"></i>` : ''}</div></div>`; }).join('')
     : `<p class="small mute" style="padding:18px 0;text-align:center">No vote this week.</p>`);
@@ -117,7 +117,7 @@ function monthView(list, mk) {
       const s0 = v.opens && +new Date(v.opens) >= a ? dayIdx(v.opens, wk) : 0;
       const e0 = v.closes && +new Date(v.closes) <= b ? dayIdx(new Date(+new Date(v.closes) - 1).toISOString(), wk) : 6;
       const sIn = v.opens && +new Date(v.opens) >= a, eIn = v.closes && +new Date(v.closes) <= b;
-      return `<a class="mw-bar ${sIn ? '' : 'cont-l'} ${eIn ? '' : 'cont-r'}" href="#vi-${esc(v.id)}" title="${esc(v.show)}" style="grid-column:${Math.max(0, s0) + 1}/${Math.min(6, Math.max(s0, e0)) + 2};grid-row:${lane + 2};--c:${colorOf(v)}">
+      return `<a class="mw-bar ${sIn ? '' : 'cont-l'} ${eIn ? '' : 'cont-r'}" href="#vi-${esc(v.id)}" title="${esc(v.show)}" style="grid-column:${Math.max(0, s0) + 1}/${Math.min(6, Math.max(s0, e0)) + 2};grid-row:${lane + 2};--c:${colorOf(v)};--t:${onColor(colorOf(v))}">
         <span>${sIn ? hm(v.opens) + ' · ' : ''}${esc(short(v))}</span>${eIn ? `<span class="mw-end">${hm(v.closes)}</span>` : ''}</a>`; }).join('');
     return `<div class="mw" style="grid-template-rows:auto repeat(${Math.max(1, on.length)},auto)">${bg}${nums}${bars}</div>`;
   };

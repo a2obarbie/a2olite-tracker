@@ -42,6 +42,15 @@ collections:
               - { name: photo, label: "Profile photo (carousel, portrait 3:4)", widget: image, required: false }
               - { name: cover, label: "Large profile photo (optional)", widget: image, required: false }
               - { name: signature, label: Signature, widget: image, required: false }
+              - name: tags
+                label: "Profile tags (hobby, MBTI, emoji…) — zodiac signs are added automatically from the birth date"
+                widget: list
+                required: false
+                summary: "{{fields.icon}} {{fields.label}}: {{fields.value}}"
+                fields:
+                  - { name: label, label: "Label (e.g. Hobby)", widget: string }
+                  - { name: value, label: "Value (e.g. Dancing)", widget: string }
+                  - { name: icon, label: "Icon (one emoji, e.g. 💃)", widget: string, required: false }
               - { name: bio, label: Biography, widget: text, required: false }
               - name: facts
                 label: Facts & trivia
@@ -85,6 +94,7 @@ collections:
               - { name: id, label: "ID (unique, e.g. musicbank-1225)", widget: string }
               - { name: published, label: "Published (off = draft)", widget: boolean, default: true }
               - { name: title, label: Title, widget: string }
+              - { name: color, label: "Colour (optional — replaces the category colour for this event)", widget: color, required: false }
               - name: category
                 label: Category
                 widget: select
@@ -293,6 +303,7 @@ collections:
               - { name: agency, label: Agency, widget: string }
               - { name: debut_date, label: "Debut date (YYYY-MM-DD)", widget: string }
               - { name: debut_song, label: Debut song, widget: string }
+              - { name: description, label: "Group description (shown on member profiles)", widget: text, required: false }
               - { name: era, label: "Current era (shown as « … ERA » at the top, e.g. NEON)", widget: string, required: false }
               - { name: fandom_name, label: Fandom name, widget: string, required: false }
               - { name: search_terms, label: "Names used to find the group's videos", widget: list }
@@ -343,6 +354,25 @@ collections:
               - { name: alert_bar, label: "Show the urgent vote bar at the top", widget: boolean, default: true }
               - { name: show_on_this_day, label: "Show “On this day”", widget: boolean, default: true }
               - { name: featured_video, label: "Featured video (YouTube link, optional)", widget: string, required: false }
+          - name: category_colors
+            label: "Calendar colours (leave empty to keep the default)"
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { name: birthday, label: "Member birthdays", widget: color, required: false }
+              - { name: anniversary, label: "Group anniversaries", widget: color, required: false }
+              - { name: release, label: "Releases", widget: color, required: false }
+              - { name: comeback, label: "Comebacks", widget: color, required: false }
+              - { name: musicshow, label: "Music shows", widget: color, required: false }
+              - { name: voting, label: "Voting periods", widget: color, required: false }
+              - { name: vote_deadline, label: "Vote deadlines", widget: color, required: false }
+              - { name: performance, label: "Performances", widget: color, required: false }
+              - { name: interview, label: "Interviews", widget: color, required: false }
+              - { name: live, label: "Lives", widget: color, required: false }
+              - { name: official, label: "Official events", widget: color, required: false }
+              - { name: concert, label: "Concerts", widget: color, required: false }
+              - { name: fan, label: "Fan events", widget: color, required: false }
           - name: spotify
             label: Spotify streams (automatic)
             widget: object
@@ -395,6 +425,7 @@ collections:
               - { name: type, label: Category, widget: select, options: [{ label: Music show, value: musicshow }, { label: Award / ranking / competition, value: award }] }
               - { name: show, label: "Show or ceremony (e.g. Music Bank)", widget: string }
               - { name: short, label: "Short name for the calendar (optional, e.g. MKMA)", widget: string, required: false }
+              - { name: color, label: "Colour in the voting calendar (optional)", widget: color, required: false }
               - { name: title, label: "Song or nomination", widget: string, required: false }
               - { name: logo, label: Logo, widget: image, required: false }
               - { name: app, label: "Voting app name", widget: string, required: false }

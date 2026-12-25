@@ -38,6 +38,12 @@ export const safeUrl = u => /^https?:\/\//i.test(String(u || '').trim()) ? Strin
 const rawAsset = p => !p ? '' : /^https?:\/\//.test(p) ? p : String(p).replace(/^\//, '');
 export const asset = (p, size = 'm') => { const r = rawAsset(p), o = D.images?.[r]; return (o && o[size]) || r; };
 export const thumb = p => asset(p, 't');
+// member / app colours used as TEXT on the light background: darkened so pale colours (lime, yellow, mint) stay readable
+export const inkOf = c => `color-mix(in srgb, ${c || '#111'} 58%, #111)`;
+// text colour to write ON a coloured background: black on light colours (lime, yellow…), white on dark ones
+export const onColor = c => { const m = /^#?([0-9a-f]{6})$/i.exec(String(c || '').trim()); if (!m) return '#111';
+  const n = parseInt(m[1], 16), lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
+  const L = .2126 * lin(n >> 16) + .7152 * lin(n >> 8 & 255) + .0722 * lin(n & 255); return L > .36 ? '#111' : '#fff'; };
 export const original = p => rawAsset(p);
 export const member = id => D.memberList.find(m => m.id === id);
 export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;

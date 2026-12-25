@@ -23,6 +23,27 @@ export function ageOf(m) {
 
 const TABS = [['overview', 'Overview'], ['photos', 'Photos'], ['fancams', 'Fancams'], ['videos', 'Videos'], ['posts', 'Posts'], ['photocards', 'Photocards'], ['magazines', 'Magazines']];
 
+
+// ---- profile tags: zodiac signs are worked out from the birth date; others come from the admin (Members > Profile tags)
+const ZODIAC = [['Capricorn', '♑', 120], ['Aquarius', '♒', 219], ['Pisces', '♓', 320], ['Aries', '♈', 420], ['Taurus', '♉', 521], ['Gemini', '♊', 621], ['Cancer', '♋', 722], ['Leo', '♌', 823], ['Virgo', '♍', 923], ['Libra', '♎', 1023], ['Scorpio', '♏', 1122], ['Sagittarius', '♐', 1222], ['Capricorn', '♑', 1231]];
+const CNY = { 2000: '0205', 2001: '0124', 2002: '0212', 2003: '0201', 2004: '0122', 2005: '0209', 2006: '0129', 2007: '0218', 2008: '0207', 2009: '0126', 2010: '0214', 2011: '0203', 2012: '0123', 2013: '0210', 2014: '0131', 2015: '0219' };
+const ANIMALS = [['Rat', '🐀'], ['Ox', '🐂'], ['Tiger', '🐅'], ['Rabbit', '🐇'], ['Dragon', '🐉'], ['Snake', '🐍'], ['Horse', '🐎'], ['Goat', '🐐'], ['Monkey', '🐒'], ['Rooster', '🐓'], ['Dog', '🐕'], ['Pig', '🐖']];
+function profileTags(m) {
+  const out = [];
+  if (m.birthday && /^\d{4}-\d{2}-\d{2}$/.test(m.birthday)) {
+    const y = +m.birthday.slice(0, 4), md = +m.birthday.slice(5, 7) * 100 + +m.birthday.slice(8, 10);
+    // Chinese zodiac: lunar new year and the solar term Ipchun (about 4 Feb) can give different animals for
+    // births in late January / February — in that case the tag is left out rather than guessed.
+    if (CNY[y]) { const lunar = md < +CNY[y] ? y - 1 : y, ipchun = md < 204 ? y - 1 : md > 205 ? y : null;
+      if (ipchun === lunar) { const a = ANIMALS[((lunar - 2008) % 12 + 12) % 12]; out.push({ label: 'Chinese zodiac', value: a[0], icon: a[1] }); } }
+    // Western sign: left out within a day of a sign change (the exact change moves by a day from year to year)
+    const z = ZODIAC.find(z => md < z[2]) || ZODIAC[0], cusp = ZODIAC.some(z => Math.abs(md - z[2]) <= 1 || Math.abs(md - (z[2] - 1)) <= 1);
+    if (!cusp) out.push({ label: 'Zodiac sign', value: z[0], icon: z[1] });
+  }
+  (m.tags || []).filter(t => t && t.value).forEach(t => out.push(t));
+  return out;
+}
+
 export function memberPage(id) {
   const m = member(id);
   if (!m) return { title: 'Member not found', html: `<div class="empty"><b>Member not found</b><a href="#members" style="color:var(--neon)">See all members</a></div>` };
@@ -39,16 +60,24 @@ export function memberPage(id) {
   const fact = (label, val) => `<div class="fact"><span>${label}</span><b>${val || toAdd()}</b></div>`;
   return {
     title: m.stage_name,
-    html: `<a class="small" href="#members" style="color:var(--neon);font-weight:700">← All members</a>
-      <section class="mhero" style="--c:${esc(m.color)};margin-top:12px">
-        <div class="mhero-photo">${photo(m.cover || m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: 'Main photo to add' })}</div>
-        <div><p class="kicker" style="color:${esc(m.color)}">A2O LITE</p>
-          <h1>${esc(m.stage_name)}${heart(m.id)}<small>${m.native_name ? esc(m.native_name) + ' · ' : ''}${m.full_name ? esc(m.full_name) : 'Full name: ' + toAdd()}</small></h1>
-          <div class="facts">${fact('Birth date · Age', m.birthday ? `${esc(fmtKey(m.birthday, { day: 'numeric', month: 'long', year: 'numeric' }))}${ageOf(m) != null ? `<span class="small mute" style="display:block">${ageOf(m)} years old</span>` : ''}` : '')}
-            ${fact('Nationality', esc(m.nationality))}
-            ${fact('Position', m.position_confirmed && m.position ? esc(m.position) : '<span class="mute">Not officially confirmed</span>')}
-            ${fact('My bias', `<button class="bias-toggle ${getBias() === m.id ? 'on' : ''}" id="biasToggle" style="--c:${esc(m.color)}">${getBias() === m.id ? '♥ My bias' : '♡ Set as my bias'}</button>`)}
-            ${fact('Next birthday', bdNext ? `<span class="cd">${diffDays(todayKey(KST), bdNext) === 0 ? 'Today!' : 'D-' + diffDays(todayKey(KST), bdNext)}</span>` : '')}</div>
+    html: `<a class="mp-back" href="#members">← All members</a>
+      <section class="mp" style="--c:${esc(m.color)}">
+        <div class="mp-left"><span class="mp-v">A2O LITE · MEMBER PROFILE · ${String(D.memberList.indexOf(m) + 1).padStart(2, '0')}/${String(D.memberList.length).padStart(2, '0')}</span>
+          <div class="mp-photo">${photo(m.cover || m.photo, m.stage_name, { letter: m.stage_name[0], color: m.color, note: 'Main photo to add' })}</div></div>
+        <div class="mp-right">
+          <div class="mp-top">
+            <div class="mp-id"><h1 class="mp-name">${esc(m.stage_name)}${m.native_name ? `<sup>${esc(m.native_name)}</sup>` : ''}${heart(m.id)}</h1>
+              <p class="mp-full">${m.full_name ? esc(m.full_name) : 'Full name: ' + toAdd()}</p>
+              <div class="mp-tags">${profileTags(m).map(t => `<div class="mp-tag"><span class="mp-tag-l">${esc(t.label)}</span><span class="mp-tag-box">${esc(t.icon || '◆')}</span><b>${esc(t.value)}</b></div>`).join('')}</div></div>
+            <div class="mp-mini">${photo(m.photo, '', { letter: m.stage_name[0], color: m.color, note: '', size: 't' })}</div>
+          </div>
+          <div class="mp-mid"><div class="mp-logo">a2o lite</div>${D.site.group?.description ? `<p>${esc(D.site.group.description)}</p>` : ''}
+            <div class="mp-facts"><span><em>Born</em>${m.birthday ? esc(fmtKey(m.birthday, { day: 'numeric', month: 'short', year: 'numeric' })) + (ageOf(m) != null ? ` · ${ageOf(m)} y.o.` : '') : toAdd()}</span>
+              <span><em>From</em>${esc(m.nationality) || toAdd()}</span>
+              <span><em>Position</em>${m.position_confirmed && m.position ? esc(m.position) : '<i class="mute">Not confirmed</i>'}</span>
+              ${bdNext ? `<span><em>Birthday</em>${diffDays(todayKey(KST), bdNext) === 0 ? 'Today!' : 'D-' + diffDays(todayKey(KST), bdNext)}</span>` : ''}
+              <button class="bias-toggle ${getBias() === m.id ? 'on' : ''}" id="biasToggle" style="--c:${esc(m.color)}">${getBias() === m.id ? '♥ My bias' : '♡ Set as my bias'}</button></div></div>
+          <nav class="mp-strip" aria-label="Other members">${D.memberList.filter(x => x.id !== m.id).map(x => `<a href="#member-${esc(x.id)}" style="--c:${esc(x.color)}"><span class="mp-strip-l">${esc(x.stage_name)}</span><span class="mp-strip-p">${photo(x.photo, x.stage_name, { letter: x.stage_name[0], color: x.color, note: '', size: 't' })}</span></a>`).join('')}</nav>
         </div>
       </section>
       <div class="tabs" role="tablist" aria-label="${esc(m.stage_name)} profile sections" style="--c:${esc(m.color)}">

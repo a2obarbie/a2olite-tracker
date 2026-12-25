@@ -1,5 +1,5 @@
 import { D, esc, safeUrl, store, KST, getBias, heart, LOCAL_TZ, parts, ymd, dayKeyIn, todayKey, fromKey, addDays, diffDays, fmtTime, fmtDate, fmtKey,
-  nextYearly, member, photo, openModal, bigCountdown, toAdd, ICON } from '../core.js';
+  nextYearly, member, photo, openModal, bigCountdown, toAdd, ICON, inkOf } from '../core.js';
 
 export const CATS = [
   ['birthday', 'Member birthdays', '#ff7ad9'], ['anniversary', 'Group anniversaries', '#ffe14d'], ['release', 'Releases', '#39ff14'],
@@ -7,7 +7,9 @@ export const CATS = [
   ['vote_deadline', 'Vote deadlines', '#ff3d6e'], ['performance', 'Performances', '#ff8a3d'], ['interview', 'Interviews', '#8ec5ff'],
   ['live', 'Lives', '#ff5c5c'], ['official', 'Official events', '#c6ff3d'], ['concert', 'Concerts', '#ffb86b'], ['fan', 'Fan events', '#b9a8ff'],
 ];
-export const cat = id => CATS.find(c => c[0] === id) || ['other', 'Event', '#8d978f'];
+// a colour chosen in the admin (Site settings > Calendar colours) replaces the default one
+export const cat = id => { const c = CATS.find(c => c[0] === id) || ['other', 'Event', '#8d978f'], o = D.site.category_colors?.[c[0]]; return o ? [c[0], c[1], o] : c; };
+const evColor = e => e.color || cat(e.cat)[2];
 
 const ord = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
 const kstMidnight = k => new Date(`${k}T00:00:00+09:00`);
@@ -19,7 +21,7 @@ export function allEvents() {
   (D.events.events || []).forEach(e => {
     if (!e.start) return;
     const allDay = e.all_day || /^\d{4}-\d{2}-\d{2}$/.test(e.start);
-    const base = { id: e.id || e.start + e.title, title: e.title, cat: e.category || 'official', allDay, important: !!e.important,
+    const base = { id: e.id || e.start + e.title, title: e.title, cat: e.category || 'official', color: e.color || '', allDay, important: !!e.important,
       location: e.location, description: e.description, link: e.link, members: e.members || [] };
     if (allDay) { const k = String(e.start).slice(0, 10); out.push({ ...base, date: k, endKey: e.end ? String(e.end).slice(0, 10) : k, start: kstMidnight(k) }); }
     else { const fx = t => new Date(String(t).trim().replace(/T(\d)(?=:)/, 'T0$1')), s = fx(e.start); if (isNaN(s)) return; const en = e.end ? fx(e.end) : null; out.push({ ...base, start: s, end: en && !isNaN(en) ? en : null }); }
@@ -78,9 +80,9 @@ export function evRow(ev, tz = LOCAL_TZ) {
   const p = ev.allDay ? (() => { const d = fromKey(ev.date); return { d: d.getUTCDate(), m: fmtKey(ev.date, { month: 'short' }), wd: fmtKey(ev.date, { weekday: 'short' }) }; })()
     : { d: parts(ev.start, tz).d, m: fmtDate(ev.start, tz, { month: 'short' }), wd: fmtDate(ev.start, tz, { weekday: 'short' }) };
   const when = ev.allDay ? 'All day' : `${fmtTime(ev.start, tz)} ${tz === KST ? 'KST' : 'your time'}${tz === KST ? '' : ` · ${fmtTime(ev.start, KST)} KST`}`;
-  return `<div class="ev" data-ev="${esc(ev.id)}" role="button" tabindex="0" style="--c:${c[2]}">
+  return `<div class="ev" data-ev="${esc(ev.id)}" role="button" tabindex="0" style="--c:${ev.color || c[2]}">
     <div class="ev-date"><span>${esc(p.m)}</span><b>${p.d}</b><span>${esc(p.wd)}</span></div>
-    <div><div class="row" style="gap:8px"><span class="pill" style="color:${c[2]}"><i></i>${esc(c[1])}</span>
+    <div><div class="row" style="gap:8px"><span class="pill" style="color:${inkOf(c[2])}"><i></i>${esc(c[1])}</span>
       ${(() => { const t = cdTarget(ev); if (!t) return ''; if (t.ongoing) return `<span class="pill" style="color:var(--neon)">● Ongoing</span><span class="small mute">ends in <span class="cd" data-cd="${t.iso}"></span></span>`;
         return ev.important ? `<span class="small cd" data-cd="${t.iso}"></span>` : ''; })()}</div>
       <div class="ev-title" style="margin-top:5px">${esc(ev.title)}${(ev.members || []).includes(getBias()) ? heart(getBias()) : ''}</div><div class="small mute">${esc(when)}${ev.location ? ' · ' + esc(ev.location) : ''}</div></div></div>`;
@@ -102,12 +104,12 @@ export function eventModal(ev) {
     const dates = ev.allDay ? `${ev.date.replace(/-/g, '')}/${addDays(ev.endKey, 1).replace(/-/g, '')}` : `${f(ev.start)}/${f(ev.end || new Date(+ev.start + 36e5))}`;
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('A2O LITE · ' + ev.title)}&dates=${dates}&details=${encodeURIComponent(ev.description || '')}&location=${encodeURIComponent(ev.location || '')}`;
   })();
-  openModal(`<span class="pill" style="color:${c[2]}"><i></i>${esc(c[1])}</span>
+  openModal(`<span class="pill" style="color:${inkOf(c[2])}"><i></i>${esc(c[1])}</span>
     <h2 style="margin:12px 40px 16px 0">${esc(ev.title)}</h2>
     ${(() => { const t = cdTarget(ev); return t ? `<p class="small mute" style="margin-bottom:6px">${t.ongoing ? '● In progress — ends in' : 'Starts in'}</p><div style="margin-bottom:16px">${bigCountdown(t.iso)}</div>` : '<p class="small mute" style="margin-bottom:12px">This event has passed.</p>'; })()}
     <dl class="info-table" style="margin:0">${when}
       ${ev.location ? `<div class="info-row"><dt>Where</dt><dd>${esc(ev.location)}</dd></div>` : ''}
-      ${mem.length ? `<div class="info-row"><dt>Members</dt><dd>${mem.map(m => `<a href="#member-${esc(m.id)}" style="color:${esc(m.color)}">${esc(m.stage_name)}</a>`).join(', ')}</dd></div>` : ''}
+      ${mem.length ? `<div class="info-row"><dt>Members</dt><dd>${mem.map(m => `<a href="#member-${esc(m.id)}" style="color:${inkOf(m.color)}">${esc(m.stage_name)}</a>`).join(', ')}</dd></div>` : ''}
     </dl>
     ${ev.description ? `<p style="margin-top:14px;color:#d3dbd4">${esc(ev.description)}</p>` : ''}
     <div class="row" style="margin-top:18px">${link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">More info ↗</a>` : ''}
@@ -170,7 +172,7 @@ function mount(root) {
     const feat = upcoming(2, e => e.important && visible(e));
     root.querySelector('#featured').innerHTML = feat.map(e => { const c = cat(e.cat);
       return `<div class="card hover" data-ev="${esc(e.id)}" role="button" tabindex="0" style="cursor:pointer;border-color:${c[2]}55">
-        <div class="spread"><span class="pill" style="color:${c[2]}"><i></i>${esc(c[1])}</span><span class="small mute">${e.allDay ? fmtKey(e.date, { day: 'numeric', month: 'short' }) : fmtDate(e.start, TZ(), { day: 'numeric', month: 'short' }) + ' · ' + fmtTime(e.start, TZ())}</span></div>
+        <div class="spread"><span class="pill" style="color:${inkOf(c[2])}"><i></i>${esc(c[1])}</span><span class="small mute">${e.allDay ? fmtKey(e.date, { day: 'numeric', month: 'short' }) : fmtDate(e.start, TZ(), { day: 'numeric', month: 'short' }) + ' · ' + fmtTime(e.start, TZ())}</span></div>
         <h3 style="margin:10px 0 4px;font-size:1.1rem">${esc(e.title)}</h3>${(() => { const t = cdTarget(e); return t ? `<p class="small mute" style="margin-bottom:10px">${t.ongoing ? '● In progress — ends in' : 'Starts in'}</p>${bigCountdown(t.iso)}` : ''; })()}</div>`; }).join('');
   }
   function eventsByDay(fromK, toK) {
@@ -192,7 +194,7 @@ function mount(root) {
     for (let i = 0; i < 42; i++) {
       const k = addDays(start, i), evs = (map[k] || []).sort((a, b) => b.allDay - a.allDay || a.start - b.start);
       cells += `<div class="cal-day ${+k.slice(5, 7) !== m ? 'other' : ''} ${k === today ? 'today' : ''} ${k === S.sel ? 'sel' : ''}" data-day="${k}">
-        <span class="n">${+k.slice(8)}</span>${evs.slice(0, 3).map(e => `<button class="ep" data-ev="${esc(e.id)}" style="--c:${cat(e.cat)[2]}" title="${esc(e.title)}">${e.allDay ? '' : fmtTime(e.start, TZ()) + ' '}${esc(e.title)}</button>`).join('')}
+        <span class="n">${+k.slice(8)}</span>${evs.slice(0, 3).map(e => `<button class="ep" data-ev="${esc(e.id)}" style="--c:${evColor(e)}" title="${esc(e.title)}">${e.allDay ? '' : fmtTime(e.start, TZ()) + ' '}${esc(e.title)}</button>`).join('')}
         ${evs.length > 3 ? `<span class="more">+${evs.length - 3} more</span>` : ''}</div>`;
     }
     const selEvs = S.sel ? (map[S.sel] || []) : [];
@@ -205,7 +207,7 @@ function mount(root) {
     const map = eventsByDay(start, end), today = todayKey(TZ());
     const cols = Array.from({ length: 7 }, (_, i) => { const k = addDays(start, i), evs = (map[k] || []).sort((a, b) => b.allDay - a.allDay || a.start - b.start);
       return `<div class="week-col ${k === today ? 'today' : ''}"><h4>${fmtKey(k, { weekday: 'short' })}<b>${+k.slice(8)}</b></h4><div>
-        ${evs.map(e => `<button class="wev" data-ev="${esc(e.id)}" style="--c:${cat(e.cat)[2]}"><b>${e.allDay ? 'All day' : fmtTime(e.start, TZ())}</b>${esc(e.title)}</button>`).join('') || '<span class="tiny mute">—</span>'}</div></div>`; }).join('');
+        ${evs.map(e => `<button class="wev" data-ev="${esc(e.id)}" style="--c:${evColor(e)}"><b>${e.allDay ? 'All day' : fmtTime(e.start, TZ())}</b>${esc(e.title)}</button>`).join('') || '<span class="tiny mute">—</span>'}</div></div>`; }).join('');
     return header(`${fmtKey(start, { day: 'numeric', month: 'short' })} – ${fmtKey(end, { day: 'numeric', month: 'short', year: 'numeric' })}`) + `<div class="week">${cols}</div>`;
   }
   const draw = () => { root.querySelector('#cal').innerHTML = S.view === 'month' ? drawMonth() : drawWeek(); drawSide(); };
