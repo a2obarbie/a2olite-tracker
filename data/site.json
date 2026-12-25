@@ -5,6 +5,7 @@
     "agency": "A2O Entertainment",
     "debut_date": "2026-10-13",
     "debut_song": "NEON",
+    "description": "A2O LITE is A2O's girl group, telling the story of girls with different colors who come together to create a new light. Each girl's color begins with a special moment that shaped her — the first thing she liked, the first thing she loved.",
     "era": "NEON",
     "fandom_name": "",
     "search_terms": [
@@ -12,8 +13,7 @@
       "A2OLITE",
       "에이투오 라이트",
       "에이투오라이트"
-    ],
-    "description": "A2O LITE is A2O's girl group, telling the story of girls with different colors who come together to create a new light. Each girl's color begins with a special moment that shaped her — the first thing she liked, the first thing she loved."
+    ]
   },
   "feedback": {
     "endpoint": "https://form.typeform.com/to/U5oKSk3W",
@@ -120,8 +120,19 @@
   "home": {
     "alert_bar": true,
     "show_on_this_day": true,
-    "featured_video": "https://www.youtube.com/watch?v=D968qfUZMUE"
+    "featured_video": "https://www.youtube.com/watch?v=D968qfUZMUE",
+    "stage_title_color": "",
+    "stage_label_color": "",
+    "stage": {
+      "video": "https://youtu.be/br9WbCke2aI?si=KdRL-U2078lqNejq",
+      "title": "",
+      "label": "",
+      "date": "",
+      "fancams": []
+    }
   },
+  "category_colors": null,
+  "spotify": null,
   "analytics": {
     "endpoint": "https://lite-counter.safatimdiop.workers.dev/",
     "timezone": "Asia/Seoul"
