@@ -1,337 +1,346 @@
 {
- "members": [
-  {
-   "id": "young",
-   "stage_name": "Young",
-   "native_name": "영",
-   "full_name": "Jeong Si-young",
-   "birthday": "2008-10-27",
-   "nationality": "South Korea",
-   "position": "Main vocalist",
-   "position_confirmed": false,
-   "color": "#ff5fd2",
-   "photo": "/assets/uploads/pasted-image-1797741150681.png",
-   "cover": "/assets/uploads/pasted-image-1797741115678.png",
-   "signature": "/assets/uploads/pasted-image-1797741165228.png",
-   "bio": "Young is a South Korean singer and the oldest member of the rookie K-pop girl group A2O LITE . She officially debuted with the group on October 13, 2026, under A2O Entertainment , a agency founded by the legendary producer Lee Soo-man. Her singing style is said to resemble Bada's, with Yoo Young-jin-style vocal techniques.",
-   "facts": [
+  "members": [
     {
-     "text": "Young goes by the nickname Baby Fox.",
-     "source": ""
+      "id": "young",
+      "stage_name": "Young",
+      "native_name": "영",
+      "full_name": "Jeong Si-young",
+      "birthday": "2008-10-27",
+      "nationality": "South Korea",
+      "position": "Main vocalist",
+      "position_confirmed": false,
+      "color": "#ff5fd2",
+      "photo": "/assets/uploads/pasted-image-1797741150681.png",
+      "cover": "/assets/uploads/pasted-image-1797741115678.png",
+      "signature": "/assets/uploads/pasted-image-1797741165228.png",
+      "tags": [],
+      "bio": "Young is a South Korean singer and the oldest member of the rookie K-pop girl group A2O LITE . She officially debuted with the group on October 13, 2026, under A2O Entertainment , a agency founded by the legendary producer Lee Soo-man. Her singing style is said to resemble Bada's, with Yoo Young-jin-style vocal techniques.",
+      "facts": [
+        {
+          "text": "Young goes by the nickname Baby Fox.",
+          "source": ""
+        },
+        {
+          "text": "She attended Hanlim Arts School",
+          "source": ""
+        }
+      ],
+      "gallery": [
+        {
+          "image": "/assets/uploads/pasted-image-1797742836563.png",
+          "caption": "",
+          "source": ""
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1797742887168.png",
+          "caption": "",
+          "source": ""
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1797742913524.png",
+          "caption": "181226 at KBS GLOBAL FESTIVAL",
+          "source": ""
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1797742969420.png",
+          "caption": "",
+          "source": ""
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1797742997040.png",
+          "caption": "",
+          "source": ""
+        }
+      ],
+      "photocards": [],
+      "search_names": [
+        "Young"
+      ]
     },
     {
-     "text": "She attended Hanlim Arts School",
-     "source": ""
+      "id": "vora",
+      "stage_name": "Vora",
+      "native_name": "이은지",
+      "full_name": "Lee Eun-ji",
+      "birthday": "2010-02-10",
+      "nationality": "South Korea",
+      "position": "Main dancer",
+      "position_confirmed": false,
+      "color": "#9b30ff",
+      "photo": "/assets/uploads/pasted-image-1797741399227.png",
+      "cover": "/assets/uploads/pasted-image-1797741418125.png",
+      "signature": "/assets/uploads/pasted-image-1797741453411.png",
+      "tags": [],
+      "bio": "Lee Eun-ji, better known as Vora is a South Korean singer under A2O Entertainment. She is a member of the girl group A2O LITE.",
+      "facts": [
+        {
+          "text": "Vora appeared in a pre-debut Capri-Sun brand commercial.",
+          "source": ""
+        }
+      ],
+      "gallery": [],
+      "photocards": [],
+      "search_names": [
+        "Vora"
+      ]
+    },
+    {
+      "id": "ayune",
+      "stage_name": "Ayune",
+      "native_name": "아윤",
+      "full_name": "Shim Ah-yun",
+      "birthday": "2013-01-29",
+      "nationality": "South Korea",
+      "position": "Visual",
+      "position_confirmed": false,
+      "color": "#2f55ff",
+      "photo": "/assets/uploads/pasted-image-1797741599676.png",
+      "cover": "/assets/uploads/pasted-image-1797741627502.png",
+      "signature": "/assets/uploads/pasted-image-1797741637562.png",
+      "tags": [],
+      "bio": "Shim Ah-yun, better known as Ayune is a South Korean singer under A2O Entertainment. She is a member of the girl group A2O LITE.",
+      "facts": [
+        {
+          "text": "She served as the student body vice president during her time at Samga Elementary School before debuting in A2O LITE.",
+          "source": ""
+        },
+        {
+          "text": "Before debuting in A2O LITE, Ayune did a dance cover to the song 'MAGNETIC' by Illit.",
+          "source": ""
+        },
+        {
+          "text": "Ayune did a song cover to 'HEYA' by IVE.",
+          "source": ""
+        },
+        {
+          "text": "Ayune did a dance cover to the song 'HYPE BOY' by Newjeans.",
+          "source": ""
+        },
+        {
+          "text": "Ayune is known to strongly dislike onions.",
+          "source": ""
+        }
+      ],
+      "gallery": [],
+      "photocards": [],
+      "search_names": [
+        "Ayune"
+      ]
+    },
+    {
+      "id": "himeki",
+      "stage_name": "Himeki",
+      "native_name": "히메키",
+      "full_name": "Yamamoto Himeki",
+      "birthday": "2009-10-05",
+      "nationality": "Japan",
+      "position": "",
+      "position_confirmed": false,
+      "color": "#7fe8c4",
+      "photo": "/assets/uploads/pasted-image-1797741763008.png",
+      "cover": "/assets/uploads/pasted-image-1797741779030.png",
+      "signature": "/assets/uploads/pasted-image-1797741796409.png",
+      "tags": [],
+      "bio": "Himeki is a Japanese singer and member of the rookie multinational K-pop girl group A2O LITE under Lee Soo-man's newly launched agency, A2O Entertainment .",
+      "facts": [
+        {
+          "text": "She introduced herself to fans using the nickname \"Princess\".",
+          "source": ""
+        }
+      ],
+      "gallery": [],
+      "photocards": [],
+      "search_names": [
+        "Himeki"
+      ]
+    },
+    {
+      "id": "xili",
+      "stage_name": "Xili",
+      "native_name": "시리",
+      "full_name": "Liáng Xīlì",
+      "birthday": "2010-11-06",
+      "nationality": "China",
+      "position": "Main dancer",
+      "position_confirmed": false,
+      "color": "#ff2b2b",
+      "photo": "/assets/uploads/pasted-image-1797741858907.png",
+      "cover": "/assets/uploads/pasted-image-1797741867536.png",
+      "signature": "/assets/uploads/pasted-image-1797741875775.png",
+      "tags": [],
+      "bio": "Liáng Xīlì, better known as Xili is a Chinese singer under A2O Entertainment. She is a member of the girl group A2O LITE.",
+      "facts": [
+        {
+          "text": "Xili called herself the Dancing Machine of the group.",
+          "source": ""
+        },
+        {
+          "text": "Before officially debuting in A2O LITE, Xili appeared in the 2025 music video for \"B.B.B (Bigger Badder Better)\" by labelmates A2O MAY. She was credited alongside her pre-debut sub-team, A2O LTG.",
+          "source": ""
+        }
+      ],
+      "gallery": [],
+      "photocards": [],
+      "search_names": [
+        "Xili",
+        "시리"
+      ]
+    },
+    {
+      "id": "merci",
+      "stage_name": "Merci",
+      "native_name": "메르시",
+      "full_name": "Mǎ Xītóng",
+      "birthday": "2011-05-31",
+      "nationality": "China",
+      "position": "",
+      "position_confirmed": false,
+      "color": "#ff8a1f",
+      "photo": "/assets/uploads/pasted-image-1797741961123.png",
+      "cover": "/assets/uploads/pasted-image-1797741968929.png",
+      "signature": "/assets/uploads/pasted-image-1797741978259.png",
+      "tags": [],
+      "bio": "",
+      "facts": [
+        {
+          "text": "Before debuting with A2O LITE, Merci worked as a child model.",
+          "source": ""
+        },
+        {
+          "text": "Before she debuted in A2O LITE, Merci and other A2O LTG members such as Xili appeared in the MV for the song B.B.B by A2O MAY.",
+          "source": ""
+        }
+      ],
+      "gallery": [
+        {
+          "image": "/assets/uploads/pasted-image-1797741997499.png",
+          "caption": "261201 Merci at Ralph Lauren 'HOLIDAY' Photowall at COEX Plaza",
+          "source": "fan-taken"
+        },
+        {
+          "image": "/assets/uploads/pasted-image-1797742046221.png",
+          "caption": "261201 Merci at Ralph Lauren 'HOLIDAY' Photowall at COEX Plaza",
+          "source": ""
+        }
+      ],
+      "photocards": [],
+      "search_names": [
+        "Merci"
+      ]
+    },
+    {
+      "id": "aijing",
+      "stage_name": "Aijing",
+      "native_name": "아이찡",
+      "full_name": "Shèng Àijìng",
+      "birthday": "2013-04-24",
+      "nationality": "China",
+      "position": "Main dancer",
+      "position_confirmed": false,
+      "color": "#46dcd6",
+      "photo": "/assets/uploads/pasted-image-1797742184155.png",
+      "cover": "/assets/uploads/pasted-image-1797742192243.png",
+      "signature": "/assets/uploads/pasted-image-1797742202640.png",
+      "tags": [],
+      "bio": "Shèng Àijìng, better known as Aijing is a Chinese singer under A2O Entertainment. She is the maknae of the girl group A2O LITE.",
+      "facts": [
+        {
+          "text": "Aijing won the China regional championship at the CID International Street Dance Invitational with a solo freestyle performance set to the song \"Ye Zi\" (《野子》).",
+          "source": ""
+        },
+        {
+          "text": "Before Aijing debuted, she was a champion long-distance runner in Beijing.",
+          "source": ""
+        },
+        {
+          "text": "Before joining A2O Entertainment, Aijing was a member of the competitive hip-hop and street dance team called Triple.S 少年团, and won the youth division at World Of Dance China at 2024.",
+          "source": ""
+        },
+        {
+          "text": "Aijing is known to strongly dislike onions.",
+          "source": ""
+        }
+      ],
+      "gallery": [],
+      "photocards": [],
+      "search_names": [
+        "Aijing",
+        "아이찡"
+      ]
+    },
+    {
+      "id": "rada",
+      "stage_name": "Rada",
+      "native_name": "라다",
+      "full_name": "Tananrada Tanachaimongkonsiri",
+      "birthday": "2011-04-11",
+      "nationality": "Thailand",
+      "position": "Main vocalist",
+      "position_confirmed": false,
+      "color": "#ffe500",
+      "photo": "/assets/uploads/pasted-image-1797742347123.png",
+      "cover": "/assets/uploads/pasted-image-1797742360190.png",
+      "signature": "/assets/uploads/pasted-image-1797742370473.png",
+      "tags": [],
+      "bio": "Tananrada Tanachaimongkonsiri, better known as Rada is a Thai singer under A2O Entertainment. She is a member of the girl group A2O LITE.",
+      "facts": [
+        {
+          "text": "She worked as a child voice actress for Thai-dubbed movies—voicing Young Anna in Frozen 2 and Young Estella in Cruella—and served as a main host for the children's show Pinkie Friends on Channel 3 Family.",
+          "source": ""
+        },
+        {
+          "text": "She is talented at playing the piano.",
+          "source": ""
+        },
+        {
+          "text": "Before debuting in A2O LITE, Rada did a singing cover to the song \"WE GO UP\" by Babymonster.",
+          "source": ""
+        },
+        {
+          "text": "She began taking singing lessons at just 4 years old and has loved music ever since.",
+          "source": ""
+        }
+      ],
+      "gallery": [],
+      "photocards": [],
+      "search_names": [
+        "Rada"
+      ]
+    },
+    {
+      "id": "oa",
+      "stage_name": "Oa",
+      "native_name": "오아",
+      "full_name": "Olivia Angel",
+      "birthday": "2013-02-08",
+      "nationality": "United States / Japan",
+      "position": "Visual",
+      "position_confirmed": false,
+      "color": "#7cff1f",
+      "photo": "/assets/uploads/pasted-image-1798231505695.png",
+      "cover": "/assets/uploads/idol_portrait_cutout_transparent.png",
+      "signature": "/assets/uploads/pasted-image-1797742570941.png",
+      "tags": [],
+      "bio": "Olivia Angel, better known by her stage name OA, is a Japanese-American singer and member of the nine-member girl group A2O LITE, under A2O Entertainment. She was born on February 8, 2013, in Osaka, Japan. Her mother is Japanese, and her father is American. Before debuting, she worked as a child model and participated in the song \"Summer Night\" with A2O Rookies member David in 2025. She debuted with A2O LITE in October 2026 with the digital single \"NEON\".",
+      "facts": [
+        {
+          "text": "During A2O LITE's October 21, 2026 appearance on MBC FM4U's Kim Shin Young's Noon Song of Hope, OA shared that she views facial expressions as the most important part of performing on stage. To master them, she regularly practiced switching between different expressions in front of a mirror.",
+          "source": ""
+        },
+        {
+          "text": "Before debuting in A2O LITE, Oa performed 'SUMMER NIGHT' with pre-debut group, A2O LTB, David.",
+          "source": ""
+        },
+        {
+          "text": "Oa describes herself as \"fresh and tangy\" like a lemon, noting that while she may look cold at first glance, but she is very easy to talk to once people get to know about her.",
+          "source": ""
+        }
+      ],
+      "gallery": [],
+      "photocards": [],
+      "search_names": [
+        "Oa"
+      ]
     }
-   ],
-   "gallery": [
-    {
-     "image": "/assets/uploads/pasted-image-1797742836563.png",
-     "caption": "",
-     "source": ""
-    },
-    {
-     "image": "/assets/uploads/pasted-image-1797742887168.png",
-     "caption": "",
-     "source": ""
-    },
-    {
-     "image": "/assets/uploads/pasted-image-1797742913524.png",
-     "caption": "181226 at KBS GLOBAL FESTIVAL",
-     "source": ""
-    },
-    {
-     "image": "/assets/uploads/pasted-image-1797742969420.png",
-     "caption": "",
-     "source": ""
-    },
-    {
-     "image": "/assets/uploads/pasted-image-1797742997040.png",
-     "caption": "",
-     "source": ""
-    }
-   ],
-   "photocards": [],
-   "search_names": [
-    "Young"
-   ]
-  },
-  {
-   "id": "vora",
-   "stage_name": "Vora",
-   "native_name": "이은지",
-   "full_name": "Lee Eun-ji",
-   "birthday": "2010-02-10",
-   "nationality": "South Korea",
-   "position": "Main dancer",
-   "position_confirmed": false,
-   "color": "#9b30ff",
-   "photo": "/assets/uploads/pasted-image-1797741399227.png",
-   "cover": "/assets/uploads/pasted-image-1797741418125.png",
-   "signature": "/assets/uploads/pasted-image-1797741453411.png",
-   "bio": "Lee Eun-ji, better known as Vora is a South Korean singer under A2O Entertainment. She is a member of the girl group A2O LITE.",
-   "facts": [
-    {
-     "text": "Vora appeared in a pre-debut Capri-Sun brand commercial.",
-     "source": ""
-    }
-   ],
-   "gallery": [],
-   "photocards": [],
-   "search_names": [
-    "Vora"
-   ]
-  },
-  {
-   "id": "ayune",
-   "stage_name": "Ayune",
-   "native_name": "아윤",
-   "full_name": "Shim Ah-yun",
-   "birthday": "2013-01-29",
-   "nationality": "South Korea",
-   "position": "Visual",
-   "position_confirmed": false,
-   "color": "#2f55ff",
-   "photo": "/assets/uploads/pasted-image-1797741599676.png",
-   "cover": "/assets/uploads/pasted-image-1797741627502.png",
-   "signature": "/assets/uploads/pasted-image-1797741637562.png",
-   "bio": "Shim Ah-yun, better known as Ayune is a South Korean singer under A2O Entertainment. She is a member of the girl group A2O LITE.",
-   "facts": [
-    {
-     "text": "She served as the student body vice president during her time at Samga Elementary School before debuting in A2O LITE.",
-     "source": ""
-    },
-    {
-     "text": "Before debuting in A2O LITE, Ayune did a dance cover to the song 'MAGNETIC' by Illit.",
-     "source": ""
-    },
-    {
-     "text": "Ayune did a song cover to 'HEYA' by IVE.",
-     "source": ""
-    },
-    {
-     "text": "Ayune did a dance cover to the song 'HYPE BOY' by Newjeans.",
-     "source": ""
-    },
-    {
-     "text": "Ayune is known to strongly dislike onions.",
-     "source": ""
-    }
-   ],
-   "gallery": [],
-   "photocards": [],
-   "search_names": [
-    "Ayune"
-   ]
-  },
-  {
-   "id": "himeki",
-   "stage_name": "Himeki",
-   "native_name": "히메키",
-   "full_name": "Yamamoto Himeki",
-   "birthday": "2009-10-05",
-   "nationality": "Japan",
-   "position": "",
-   "position_confirmed": false,
-   "color": "#7fe8c4",
-   "photo": "/assets/uploads/pasted-image-1797741763008.png",
-   "cover": "/assets/uploads/pasted-image-1797741779030.png",
-   "signature": "/assets/uploads/pasted-image-1797741796409.png",
-   "bio": "Himeki is a Japanese singer and member of the rookie multinational K-pop girl group A2O LITE under Lee Soo-man's newly launched agency, A2O Entertainment .",
-   "facts": [
-    {
-     "text": "She introduced herself to fans using the nickname \"Princess\".",
-     "source": ""
-    }
-   ],
-   "gallery": [],
-   "photocards": [],
-   "search_names": [
-    "Himeki"
-   ]
-  },
-  {
-   "id": "xili",
-   "stage_name": "Xili",
-   "native_name": "시리",
-   "full_name": "Liáng Xīlì",
-   "birthday": "2010-11-06",
-   "nationality": "China",
-   "position": "Main dancer",
-   "position_confirmed": false,
-   "color": "#ff2b2b",
-   "photo": "/assets/uploads/pasted-image-1797741858907.png",
-   "cover": "/assets/uploads/pasted-image-1797741867536.png",
-   "signature": "/assets/uploads/pasted-image-1797741875775.png",
-   "bio": "Liáng Xīlì, better known as Xili is a Chinese singer under A2O Entertainment. She is a member of the girl group A2O LITE.",
-   "facts": [
-    {
-     "text": "Xili called herself the Dancing Machine of the group.",
-     "source": ""
-    },
-    {
-     "text": "Before officially debuting in A2O LITE, Xili appeared in the 2025 music video for \"B.B.B (Bigger Badder Better)\" by labelmates A2O MAY. She was credited alongside her pre-debut sub-team, A2O LTG.",
-     "source": ""
-    }
-   ],
-   "gallery": [],
-   "photocards": [],
-   "search_names": [
-    "Xili",
-    "시리"
-   ]
-  },
-  {
-   "id": "merci",
-   "stage_name": "Merci",
-   "native_name": "메르시",
-   "full_name": "Mǎ Xītóng",
-   "birthday": "2011-05-31",
-   "nationality": "China",
-   "position": "",
-   "position_confirmed": false,
-   "color": "#ff8a1f",
-   "photo": "/assets/uploads/pasted-image-1797741961123.png",
-   "cover": "/assets/uploads/pasted-image-1797741968929.png",
-   "signature": "/assets/uploads/pasted-image-1797741978259.png",
-   "bio": "",
-   "facts": [
-    {
-     "text": "Before debuting with A2O LITE, Merci worked as a child model.",
-     "source": ""
-    },
-    {
-     "text": "Before she debuted in A2O LITE, Merci and other A2O LTG members such as Xili appeared in the MV for the song B.B.B by A2O MAY.",
-     "source": ""
-    }
-   ],
-   "gallery": [
-    {
-     "image": "/assets/uploads/pasted-image-1797741997499.png",
-     "caption": "261201 Merci at Ralph Lauren 'HOLIDAY' Photowall at COEX Plaza",
-     "source": "fan-taken"
-    },
-    {
-     "image": "/assets/uploads/pasted-image-1797742046221.png",
-     "caption": "261201 Merci at Ralph Lauren 'HOLIDAY' Photowall at COEX Plaza",
-     "source": ""
-    }
-   ],
-   "photocards": [],
-   "search_names": [
-    "Merci"
-   ]
-  },
-  {
-   "id": "aijing",
-   "stage_name": "Aijing",
-   "native_name": "아이찡",
-   "full_name": "Shèng Àijìng",
-   "birthday": "2013-04-24",
-   "nationality": "China",
-   "position": "Main dancer",
-   "position_confirmed": false,
-   "color": "#46dcd6",
-   "photo": "/assets/uploads/pasted-image-1797742184155.png",
-   "cover": "/assets/uploads/pasted-image-1797742192243.png",
-   "signature": "/assets/uploads/pasted-image-1797742202640.png",
-   "bio": "Shèng Àijìng, better known as Aijing is a Chinese singer under A2O Entertainment. She is the maknae of the girl group A2O LITE.",
-   "facts": [
-    {
-     "text": "Aijing won the China regional championship at the CID International Street Dance Invitational with a solo freestyle performance set to the song \"Ye Zi\" (《野子》).",
-     "source": ""
-    },
-    {
-     "text": "Before Aijing debuted, she was a champion long-distance runner in Beijing.",
-     "source": ""
-    },
-    {
-     "text": "Before joining A2O Entertainment, Aijing was a member of the competitive hip-hop and street dance team called Triple.S 少年团, and won the youth division at World Of Dance China at 2024.",
-     "source": ""
-    },
-    {
-     "text": "Aijing is known to strongly dislike onions.",
-     "source": ""
-    }
-   ],
-   "gallery": [],
-   "photocards": [],
-   "search_names": [
-    "Aijing",
-    "아이찡"
-   ]
-  },
-  {
-   "id": "rada",
-   "stage_name": "Rada",
-   "native_name": "라다",
-   "full_name": "Tananrada Tanachaimongkonsiri",
-   "birthday": "2011-04-11",
-   "nationality": "Thailand",
-   "position": "Main vocalist",
-   "position_confirmed": false,
-   "color": "#ffe500",
-   "photo": "/assets/uploads/pasted-image-1797742347123.png",
-   "cover": "/assets/uploads/pasted-image-1797742360190.png",
-   "signature": "/assets/uploads/pasted-image-1797742370473.png",
-   "bio": "Tananrada Tanachaimongkonsiri, better known as Rada is a Thai singer under A2O Entertainment. She is a member of the girl group A2O LITE.",
-   "facts": [
-    {
-     "text": "She worked as a child voice actress for Thai-dubbed movies—voicing Young Anna in Frozen 2 and Young Estella in Cruella—and served as a main host for the children's show Pinkie Friends on Channel 3 Family.",
-     "source": ""
-    },
-    {
-     "text": "She is talented at playing the piano.",
-     "source": ""
-    },
-    {
-     "text": "Before debuting in A2O LITE, Rada did a singing cover to the song \"WE GO UP\" by Babymonster.",
-     "source": ""
-    },
-    {
-     "text": "She began taking singing lessons at just 4 years old and has loved music ever since.",
-     "source": ""
-    }
-   ],
-   "gallery": [],
-   "photocards": [],
-   "search_names": [
-    "Rada"
-   ]
-  },
-  {
-   "id": "oa",
-   "stage_name": "Oa",
-   "native_name": "오아",
-   "full_name": "Olivia Angel",
-   "birthday": "2013-02-08",
-   "nationality": "United States / Japan",
-   "position": "Visual",
-   "position_confirmed": false,
-   "color": "#7cff1f",
-   "photo": "/assets/uploads/pasted-image-1797742527222.png",
-   "cover": "/assets/uploads/pasted-image-1797742546313.png",
-   "signature": "/assets/uploads/pasted-image-1797742570941.png",
-   "bio": "Olivia Angel, better known by her stage name OA, is a Japanese-American singer and member of the nine-member girl group A2O LITE, under A2O Entertainment. She was born on February 8, 2013, in Osaka, Japan. Her mother is Japanese, and her father is American. Before debuting, she worked as a child model and participated in the song \"Summer Night\" with A2O Rookies member David in 2025. She debuted with A2O LITE in October 2026 with the digital single \"NEON\".",
-   "facts": [
-    {
-     "text": "During A2O LITE's October 21, 2026 appearance on MBC FM4U's Kim Shin Young's Noon Song of Hope, OA shared that she views facial expressions as the most important part of performing on stage. To master them, she regularly practiced switching between different expressions in front of a mirror.",
-     "source": ""
-    },
-    {
-     "text": "Before debuting in A2O LITE, Oa performed 'SUMMER NIGHT' with pre-debut group, A2O LTB, David.",
-     "source": ""
-    },
-    {
-     "text": "Oa describes herself as \"fresh and tangy\" like a lemon, noting that while she may look cold at first glance, but she is very easy to talk to once people get to know about her.",
-     "source": ""
-    }
-   ],
-   "gallery": [],
-   "photocards": [],
-   "search_names": [
-    "Oa"
-   ]
-  }
- ]
+  ]
 }
