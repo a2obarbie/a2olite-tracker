@@ -111,6 +111,12 @@
         "handle": "@MnetM2",
         "channel_id": "",
         "type": "musicshow"
+      },
+      {
+        "label": "SBS ent",
+        "handle": "@SBSenter.official",
+        "channel_id": "",
+        "type": "musicshow"
       }
     ],
     "fancam_every_hours": 6,
@@ -128,7 +134,9 @@
       "title": "",
       "label": "",
       "date": "",
-      "fancams": []
+      "fancams": [
+        "https://youtu.be/2AU9opZrwlk?si=9fxk37T6i-Q7OgVb"
+      ]
     }
   },
   "category_colors": null,
