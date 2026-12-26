@@ -1,7 +1,7 @@
 {
   "sets": [
     {
-      "id": "neon-ver",
+      "id": "neon-ver-a",
       "published": true,
       "album": "neon",
       "version": "",
@@ -54,6 +54,120 @@
           "member": "oa",
           "label": "",
           "image": "/assets/uploads/pasted-image-1798133059547.png"
+        }
+      ]
+    },
+    {
+      "id": "neon-ver-b",
+      "published": true,
+      "album": "neon",
+      "version": "SBS Gayo Daejeon",
+      "source_type": "event",
+      "source_name": "SBS Gayo Daejeon",
+      "date": "2026-12-25",
+      "note": "",
+      "cards": [
+        {
+          "member": "young",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798245752703.png"
+        },
+        {
+          "member": "vora",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798245773462.png"
+        },
+        {
+          "member": "ayune",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798245790540.png"
+        },
+        {
+          "member": "himeki",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798245802316.png"
+        },
+        {
+          "member": "xili",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798245812451.png"
+        },
+        {
+          "member": "merci",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798245827652.png"
+        },
+        {
+          "member": "aijing",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798245841530.png"
+        },
+        {
+          "member": "rada",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798245859280.png"
+        },
+        {
+          "member": "oa",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798245868623.png"
+        }
+      ]
+    },
+    {
+      "id": "neon-ver-c",
+      "published": true,
+      "album": "neon",
+      "version": "Triple Crown Inkigayo",
+      "source_type": "event",
+      "source_name": "Inkigayo",
+      "date": "2026-11-12",
+      "note": "",
+      "cards": [
+        {
+          "member": "young",
+          "label": "",
+          "image": "/assets/uploads/01_YOUNG.png"
+        },
+        {
+          "member": "vora",
+          "label": "",
+          "image": "/assets/uploads/03_VORA.png"
+        },
+        {
+          "member": "ayune",
+          "label": "",
+          "image": "/assets/uploads/07_AYUNE.png"
+        },
+        {
+          "member": "himeki",
+          "label": "",
+          "image": "/assets/uploads/02_HIMEKI.png"
+        },
+        {
+          "member": "xili",
+          "label": "",
+          "image": "/assets/uploads/04_XILI.png"
+        },
+        {
+          "member": "merci",
+          "label": "",
+          "image": "/assets/uploads/06_MERCI.png"
+        },
+        {
+          "member": "aijing",
+          "label": "",
+          "image": "/assets/uploads/09_RUING.png"
+        },
+        {
+          "member": "rada",
+          "label": "",
+          "image": "/assets/uploads/05_RAON.png"
+        },
+        {
+          "member": "oa",
+          "label": "",
+          "image": "/assets/uploads/08_OA.png"
         }
       ]
     }
