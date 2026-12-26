@@ -1,5 +1,5 @@
 // LITE Tracker service worker: works offline with the last data seen, always tries the network first for data.
-const VERSION = 'lite-v5-5';
+const VERSION = 'lite-v5-6';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/css/main.css', 'assets/icon.svg', 'assets/icons/icon-192.png',
   'assets/js/app.js', 'assets/js/core.js', 'assets/js/overlays.js',
   ...['home', 'members', 'todo', 'calendar', 'videos', 'social', 'guides', 'support', 'voting', 'status', 'streaming', 'album', 'carousel', 'hub'].map(v => `assets/js/views/${v}.js`)];

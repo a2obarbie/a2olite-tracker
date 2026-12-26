@@ -667,7 +667,7 @@ details[open]>summary.fold h2::after{transform:rotate(45deg)}
 .pc-set-head>div{display:grid}
 .pc-count{font-family:var(--f-display);font-size:.85rem;color:var(--neon)}
 .pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr));gap:12px}
-.pc-img{display:block;width:100%;aspect-ratio:55/85;border-radius:10px;overflow:hidden;border:1px solid var(--line2);padding:0;background:var(--bg2);filter:grayscale(.75) brightness(.7);transition:filter .25s,transform .25s var(--ease)}
+.pc-img{display:block;width:100%;aspect-ratio:55/85;border-radius:10px;overflow:hidden;border:1px solid var(--line2);padding:0;background:var(--bg2);transition:filter .25s,transform .25s var(--ease)}
 .pc-img img,.pc-img .ph{width:100%;height:100%;object-fit:cover}
 .pc.have .pc-img{filter:none;border-color:var(--neon);box-shadow:0 0 0 1px var(--neon)}
 .pc-img:hover{transform:translateY(-3px)}
@@ -896,7 +896,7 @@ table.data th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;tex
 .lang-list button.on{background:#111;color:#fff;box-shadow:none}
 .fb-form .seg input:checked+span{background:#111;color:#fff}
 .pc.have .pc-img{border-color:#111;box-shadow:3px 3px 0 #111}
-.pc-img{filter:grayscale(1) opacity(.45)}
+.pc-img{filter:none}
 .ach-ic{border:var(--bw) solid var(--line2);border-radius:8px;background:#fff}
 .ach-tl{border-left:var(--bw) dashed var(--line2)}
 .ach-year{color:var(--ink);font-family:var(--f-mono)}
@@ -983,3 +983,9 @@ table.data th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;tex
 .stage-pill{background:#fff;color:#111;border:1.5px solid #111}
 .stage-cap b{color:var(--st-title,#fff)}
 .stage-pill{background:var(--st-label,#fff);color:var(--st-label-ink,#111)}
+
+/* photocards: always in full colour; owned ones get a black frame + a ✓ badge */
+.pc-img,.pc .pc-img{filter:none!important;position:relative}
+.pc.have .pc-img{border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+.pc.have .pc-img::after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:6px;background:#111;color:#fff;font-weight:800;font-size:.85rem;display:grid;place-items:center;z-index:2}
+.pc-have input{accent-color:#111}

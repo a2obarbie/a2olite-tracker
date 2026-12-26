@@ -53,7 +53,10 @@ export function bindPhotocards(root, onChange) {
   root.addEventListener('change', e => {
     const cb = e.target.closest('[data-have]'); if (!cb) return;
     const s = haveSet(); cb.checked ? s.add(cb.dataset.have) : s.delete(cb.dataset.have); store.set(PCKEY, [...s]);
-    cb.closest('.pc').classList.toggle('have', cb.checked); onChange?.();
+    cb.closest('.pc').classList.toggle('have', cb.checked);
+    const box = cb.closest('.pc-origin'), cnt = box?.querySelector('.pc-count');
+    if (cnt) cnt.textContent = `${box.querySelectorAll('.pc.have').length}/${box.querySelectorAll('.pc').length}`;
+    onChange?.();
   });
   root.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z && z.dataset.zoom) zoom(z.dataset.zoom, z.dataset.cap, esc(z.dataset.cap)); });
 }
