@@ -135,15 +135,7 @@
     "featured_video": "https://www.youtube.com/watch?v=D968qfUZMUE",
     "stage_title_color": "",
     "stage_label_color": "",
-    "stage": {
-      "video": "https://youtu.be/br9WbCke2aI?si=KdRL-U2078lqNejq",
-      "title": "",
-      "label": "",
-      "date": "",
-      "fancams": [
-        "https://youtu.be/2AU9opZrwlk?si=d8nYED0QOQKZKzT4"
-      ]
-    }
+    "stage": null
   },
   "category_colors": null,
   "spotify": null,
