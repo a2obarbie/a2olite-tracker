@@ -117,6 +117,12 @@
         "handle": "@SBSenter.official",
         "channel_id": "",
         "type": "musicshow"
+      },
+      {
+        "label": "MBC Entertainment",
+        "handle": "@MBCentertainment",
+        "channel_id": "",
+        "type": "musicshow"
       }
     ],
     "fancam_every_hours": 6,
