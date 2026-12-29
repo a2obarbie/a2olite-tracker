@@ -1,7 +1,7 @@
 {
  "source": "https://kworb.net/spotify/artist/0Vkn28k7P4K95Ce3knN0hQ_songs.html",
- "checked": "2026-12-29T04:00:36.245Z",
- "kworb_date": "2026-12-24",
+ "checked": "2026-12-29T07:14:29.497Z",
+ "kworb_date": "2026-12-28",
  "tracks": {
   "5PvLNQRNRj61y3CU4SFIY4": {
    "title": "NEON",
@@ -15,6 +15,11 @@
      "d": "2026-12-24",
      "total": 73905476,
      "daily": 754404
+    },
+    {
+     "d": "2026-12-28",
+     "total": 76775378,
+     "daily": 717475
     }
    ],
    "feature": false
