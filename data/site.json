@@ -147,7 +147,13 @@
     "featured_video": "https://www.youtube.com/watch?v=D968qfUZMUE",
     "stage_title_color": "",
     "stage_label_color": "",
-    "stage": null
+    "stage": {
+      "video": "https://www.youtube.com/watch?v=HQjoSFPHKng&list=WL&index=3",
+      "title": "2026 MBC 가요대제전] A2O LITE (에이투오 라이트) - ID; Peace B + NEON, MBC 261231 방송",
+      "label": "mbc gayo daejejeon",
+      "date": "2026-12-31",
+      "fancams": []
+    }
   },
   "category_colors": null,
   "spotify": null,
