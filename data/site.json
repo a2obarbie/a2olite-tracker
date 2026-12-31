@@ -123,6 +123,18 @@
         "handle": "@MBCentertainment",
         "channel_id": "",
         "type": "musicshow"
+      },
+      {
+        "label": "SBS Drama",
+        "handle": "@SBSdrama.official",
+        "channel_id": "",
+        "type": "musicshow"
+      },
+      {
+        "label": "MBC Kpop",
+        "handle": "@MBCkpop",
+        "channel_id": "",
+        "type": "musicshow"
       }
     ],
     "fancam_every_hours": 6,
