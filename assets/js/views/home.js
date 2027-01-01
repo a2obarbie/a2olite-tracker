@@ -31,15 +31,14 @@ function stages() {
   else if (c.title && auto[0]) auto[0] = { ...auto[0], title: c.title, channel: c.label || auto[0].channel };
   return [...(pin ? [pin] : []), ...auto].slice(0, 8);
 }
+// Fancams shown next to the stage: the ones picked in the admin for the pinned stage ("Fancams from this stage"),
+// otherwise simply the latest fancams — automatic matching by title was not reliable enough.
 function fancamsOf(st) {
-  // fancams chosen in the admin for the pinned stage come first
   const picked = st.pinned ? (D.site.home?.stage?.fancams || []).map(ytId).filter(Boolean).map(id => D.allVideos.find(v => v.id === id) || (D.allVideos.push({ id, title: 'Fancam', category: 'fancam', members: [], manualPin: true }), D.allVideos.at(-1))) : [];
-  if (picked.length) return picked.slice(0, 6);
-  const cams = D.allVideos.filter(v => ['fancam', 'groupcam'].includes(v.category));
-  const code = dateCode(st.title);
-  let l = code ? cams.filter(v => dateCode(v.title) === code) : [];
-  if (!l.length && st.published) { const t = new Date(st.published); l = cams.filter(v => v.published && new Date(v.published) - t >= -864e5 && new Date(v.published) - t < 3 * 864e5); }
-  return biasFirst(l).slice(0, 6);
+  if (picked.length) return { picked: true, list: picked.slice(0, 6) };
+  const latest = D.allVideos.filter(v => !v.manualPin && ['fancam', 'groupcam'].includes(v.category))
+    .sort((x, y) => String(y.published || '').localeCompare(String(x.published || '')));
+  return { picked: false, list: biasFirst(latest.slice(0, 12)).slice(0, 6) };
 }
 const thumbBtn = (v, big = false) => `<button class="vcard" data-vid="${esc(v.id)}" aria-label="Play ${esc(v.title)}">
   <div class="vthumb"><img src="${esc(thumbOf(v))}" alt="" loading="lazy"><div class="play"><span>${ICON.play}</span></div></div>
@@ -52,13 +51,13 @@ function stageColors() {
 function stageBlock(i) {
   const list = stages(), mv = D.allVideos.find(v => v.category === 'mv');
   if (!list.length && !mv) return emptyBox('No stage yet', 'The latest music show stage and its fancams will appear here after the automatic update.');
-  const st = list[i], cams = st ? fancamsOf(st) : [];
+  const st = list[i], fc = st ? fancamsOf(st) : { picked: false, list: [] }, cams = fc.list;
   return `<div class="stage">
     ${st ? `<div class="stage-main"><button class="vcard" data-vid="${esc(st.id)}" aria-label="Play ${esc(st.title)}"><div class="vthumb"><img src="${esc(thumbOf(st))}" alt="" loading="lazy"><div class="play"><span>${ICON.play}</span></div>
       <div class="stage-cap" style="${stageColors()}"><span class="pill stage-pill">${esc(st.channel || vcat(st.category)[1])}${st.published ? ' · ' + fmtKey(dayKeyIn(new Date(st.published), KST), { day: 'numeric', month: 'short' }) : ''}</span><b>${esc(st.title)}</b></div></div></button></div>` : ''}
     <div class="stage-side">
-      <div class="spread"><h3 class="small">Fancams from this stage</h3><a class="small" href="#videos-fancam" style="color:var(--neon)">All ›</a></div>
-      ${cams.length ? `<div class="stage-cams">${cams.slice(0, 4).map(v => thumbBtn(v)).join('')}</div>` : '<p class="small mute" style="margin:6px 0 10px">No fancam found for this stage yet.</p>'}
+      <div class="spread"><h3 class="small">${fc.picked ? 'Fancams from this stage' : 'Latest fancams'}</h3><a class="small" href="#videos-fancam" style="color:var(--neon)">All ›</a></div>
+      ${cams.length ? `<div class="stage-cams">${cams.slice(0, 4).map(v => thumbBtn(v)).join('')}</div>` : '<p class="small mute" style="margin:6px 0 10px">No fancam yet.</p>'}
       ${mv ? `<div class="spread" style="margin-top:12px"><h3 class="small">Latest MV</h3><a class="small" href="#videos-mv" style="color:var(--neon)">MV ›</a></div>
         <button class="vcard mv-row" data-vid="${esc(mv.id)}"><div class="vthumb"><img src="${esc(thumbOf(mv))}" alt="" loading="lazy"></div><span class="small" style="font-weight:600">${esc(mv.title)}</span></button>` : ''}
     </div></div>`;
