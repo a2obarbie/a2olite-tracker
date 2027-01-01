@@ -239,14 +239,29 @@
       "note": "",
       "cards": [
         {
+          "member": "young",
+          "label": "",
+          "image": ""
+        },
+        {
           "member": "vora",
           "label": "",
           "image": "/assets/uploads/pasted-image-1798842078640.png"
         },
         {
-          "member": "oa",
+          "member": "ayune",
           "label": "",
-          "image": "/assets/uploads/pasted-image-1798842099985.png"
+          "image": "/assets/uploads/Capture d’écran 2027-01-01 à 23.23.41.png"
+        },
+        {
+          "member": "himeki",
+          "label": "",
+          "image": "/assets/uploads/Capture d’écran 2027-01-01 à 23.23.58.png"
+        },
+        {
+          "member": "xili",
+          "label": "",
+          "image": ""
         },
         {
           "member": "merci",
@@ -259,14 +274,14 @@
           "image": "/assets/uploads/Capture d’écran 2027-01-01 à 23.22.38.png"
         },
         {
-          "member": "ayune",
+          "member": "rada",
           "label": "",
-          "image": "/assets/uploads/Capture d’écran 2027-01-01 à 23.23.41.png"
+          "image": ""
         },
         {
-          "member": "himeki",
+          "member": "oa",
           "label": "",
-          "image": "/assets/uploads/Capture d’écran 2027-01-01 à 23.23.58.png"
+          "image": "/assets/uploads/pasted-image-1798842099985.png"
         }
       ]
     }
