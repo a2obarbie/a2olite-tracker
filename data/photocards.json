@@ -227,6 +227,48 @@
           "image": "/assets/uploads/photo_8.png"
         }
       ]
+    },
+    {
+      "id": "sbs-gdj-26",
+      "published": true,
+      "album": "neon",
+      "version": "sbs gayo daejeon 26",
+      "source_type": "broadcast",
+      "source_name": "",
+      "date": "",
+      "note": "",
+      "cards": [
+        {
+          "member": "vora",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798842078640.png"
+        },
+        {
+          "member": "oa",
+          "label": "",
+          "image": "/assets/uploads/pasted-image-1798842099985.png"
+        },
+        {
+          "member": "merci",
+          "label": "",
+          "image": "/assets/uploads/Capture d’écran 2027-01-01 à 23.22.22.png"
+        },
+        {
+          "member": "aijing",
+          "label": "",
+          "image": "/assets/uploads/Capture d’écran 2027-01-01 à 23.22.38.png"
+        },
+        {
+          "member": "ayune",
+          "label": "",
+          "image": "/assets/uploads/Capture d’écran 2027-01-01 à 23.23.41.png"
+        },
+        {
+          "member": "himeki",
+          "label": "",
+          "image": "/assets/uploads/Capture d’écran 2027-01-01 à 23.23.58.png"
+        }
+      ]
     }
   ]
 }
